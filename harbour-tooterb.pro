@@ -66,6 +66,7 @@ DISTFILES += qml/harbour-tooterb.qml \
     qml/pages/ListMembersPage.qml \
     qml/pages/AddToListsPage.qml \
     qml/pages/AddMembersPage.qml \
+    qml/pages/TagStatsPage.qml \
     qml/pages/components/HashtagList.qml \
     qml/pages/components/ListsList.qml \
     qml/images/icon-m-hashtag.svg \

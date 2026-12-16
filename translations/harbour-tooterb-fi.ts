@@ -289,12 +289,12 @@
     <message>
         <location filename="../qml/pages/components/EmojiSelect.qml" line="30"/>
         <source>Emojis</source>
-        <translation type="unfinished"></translation>
+        <translation>Emojit</translation>
     </message>
     <message>
         <location filename="../qml/pages/components/EmojiSelect.qml" line="31"/>
         <source>Tap to insert</source>
-        <translation type="unfinished"></translation>
+        <translation>Näppäytä lisätäksesi</translation>
     </message>
 </context>
 <context>
@@ -323,8 +323,8 @@
         <translation type="unfinished">Lataa uudelleen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/HashtagList.qml" line="73"/>
-        <location filename="../qml/pages/components/HashtagList.qml" line="76"/>
+        <location filename="../qml/pages/components/HashtagList.qml" line="77"/>
+        <location filename="../qml/pages/components/HashtagList.qml" line="80"/>
         <source>Unfollow #%1</source>
         <translation>Lopeta seuraaminen #%1</translation>
     </message>
@@ -337,22 +337,27 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/HashtagList.qml" line="94"/>
+        <location filename="../qml/pages/components/HashtagList.qml" line="73"/>
+        <source>Show statistics for the hashtag</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/HashtagList.qml" line="98"/>
         <source>Could not load hashtags</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/HashtagList.qml" line="94"/>
+        <location filename="../qml/pages/components/HashtagList.qml" line="98"/>
         <source>No followed hashtags</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/HashtagList.qml" line="96"/>
+        <location filename="../qml/pages/components/HashtagList.qml" line="100"/>
         <source>Following hashtags needs Mastodon 4.0 or newer on your server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/HashtagList.qml" line="97"/>
+        <location filename="../qml/pages/components/HashtagList.qml" line="101"/>
         <source>Hashtags you follow on Mastodon are listed here</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1157,6 +1162,84 @@
         <location filename="../qml/pages/SettingsPage.qml" line="131"/>
         <source>Sample text</source>
         <translation>Esimerkkiteksti</translation>
+    </message>
+</context>
+<context>
+    <name>TagStatsPage</name>
+    <message>
+        <location filename="../qml/pages/TagStatsPage.qml" line="111"/>
+        <source>Reload</source>
+        <translation type="unfinished">Lataa uudelleen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TagStatsPage.qml" line="124"/>
+        <source>Statistics</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TagStatsPage.qml" line="130"/>
+        <source>Toots per day, the last 7 days</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TagStatsPage.qml" line="315"/>
+        <source>%1: %2 in all, %3 from people you follow, %4 by you</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TagStatsPage.qml" line="339"/>
+        <source>All toots</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TagStatsPage.qml" line="340"/>
+        <location filename="../qml/pages/TagStatsPage.qml" line="373"/>
+        <source>People you follow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TagStatsPage.qml" line="341"/>
+        <location filename="../qml/pages/TagStatsPage.qml" line="377"/>
+        <source>Your toots</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TagStatsPage.qml" line="369"/>
+        <source>Toots in all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TagStatsPage.qml" line="381"/>
+        <source>Average per day</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TagStatsPage.qml" line="387"/>
+        <source>Busiest day</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TagStatsPage.qml" line="398"/>
+        <source>All toots are the server&apos;s own figures for the toots it knows about with this hashtag. The days follow UTC, and today is not over yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TagStatsPage.qml" line="400"/>
+        <source>The toots from people you follow could not be counted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/TagStatsPage.qml" line="402"/>
+        <source>This hashtag has many toots, so the toots from people you follow are counted among the newest %n toots only.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TagStatsPage.qml" line="413"/>
+        <source>Could not load statistics</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

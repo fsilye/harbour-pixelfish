@@ -233,11 +233,11 @@
     <name>EmojiSelect</name>
     <message>
         <source>Emojis</source>
-        <translation type="unfinished"></translation>
+        <translation>Emojis</translation>
     </message>
     <message>
         <source>Tap to insert</source>
-        <translation type="unfinished"></translation>
+        <translation>Tap to insert</translation>
     </message>
 </context>
 <context>
@@ -287,6 +287,10 @@
     <message>
         <source>Unfollow #%1</source>
         <translation>Unfollow #%1</translation>
+    </message>
+    <message>
+        <source>Show statistics for the hashtag</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -430,11 +434,11 @@
     </message>
     <message>
         <source>The server did not create the list (error %1)</source>
-        <translation type="unfinished"></translation>
+        <translation>The server did not create the list (error %1)</translation>
     </message>
     <message>
         <source>No answer from the server. Check your lists before trying again.</source>
-        <translation type="unfinished"></translation>
+        <translation>No answer from the server. Check your lists before trying again.</translation>
     </message>
 </context>
 <context>
@@ -935,6 +939,68 @@
     <message>
         <source>Use context menu instead of button row.</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TagStatsPage</name>
+    <message>
+        <source>Reload</source>
+        <translation type="unfinished">Reload</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toots per day, the last 7 days</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toots in all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Average per day</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Busiest day</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not load statistics</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>All toots</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your toots</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1: %2 in all, %3 from people you follow, %4 by you</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>People you follow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>All toots are the server&apos;s own figures for the toots it knows about with this hashtag. The days follow UTC, and today is not over yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The toots from people you follow could not be counted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>This hashtag has many toots, so the toots from people you follow are counted among the newest %n toots only.</source>
+        <translation>
+            <numerusform>This hashtag has many toots, so the toots from people you follow are counted among the newest toot only.</numerusform>
+            <numerusform>This hashtag has many toots, so the toots from people you follow are counted among the newest %n toots only.</numerusform>
+        </translation>
     </message>
 </context>
 <context>

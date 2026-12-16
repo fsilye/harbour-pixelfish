@@ -233,11 +233,11 @@
     <name>EmojiSelect</name>
     <message>
         <source>Emojis</source>
-        <translation type="unfinished"></translation>
+        <translation>Emojis</translation>
     </message>
     <message>
         <source>Tap to insert</source>
-        <translation type="unfinished"></translation>
+        <translation>Trykk for å sette inn</translation>
     </message>
 </context>
 <context>
@@ -287,6 +287,10 @@
     <message>
         <source>Unfollow #%1</source>
         <translation>Slutt å følge #%1</translation>
+    </message>
+    <message>
+        <source>Show statistics for the hashtag</source>
+        <translation>Vis statistikk for emnet</translation>
     </message>
 </context>
 <context>
@@ -430,11 +434,11 @@
     </message>
     <message>
         <source>The server did not create the list (error %1)</source>
-        <translation type="unfinished"></translation>
+        <translation>Serveren opprettet ikke listen (feil %1)</translation>
     </message>
     <message>
         <source>No answer from the server. Check your lists before trying again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ikke noe svar fra serveren. Sjekk listene dine før du prøver igjen.</translation>
     </message>
 </context>
 <context>
@@ -935,6 +939,68 @@
     <message>
         <source>Use context menu instead of button row.</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TagStatsPage</name>
+    <message>
+        <source>Reload</source>
+        <translation>Last på nytt</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>Statistikk</translation>
+    </message>
+    <message>
+        <source>Toots per day, the last 7 days</source>
+        <translation>Toots per dag, de siste 7 dagene</translation>
+    </message>
+    <message>
+        <source>Toots in all</source>
+        <translation>Toots totalt</translation>
+    </message>
+    <message>
+        <source>Average per day</source>
+        <translation>Snitt per dag</translation>
+    </message>
+    <message>
+        <source>Busiest day</source>
+        <translation>Mest aktive dag</translation>
+    </message>
+    <message>
+        <source>Could not load statistics</source>
+        <translation>Kunne ikke laste statistikk</translation>
+    </message>
+    <message>
+        <source>All toots</source>
+        <translation>Alle toots</translation>
+    </message>
+    <message>
+        <source>Your toots</source>
+        <translation>Dine toots</translation>
+    </message>
+    <message>
+        <source>%1: %2 in all, %3 from people you follow, %4 by you</source>
+        <translation>%1: %2 i alt, %3 fra dem du følger, %4 fra deg</translation>
+    </message>
+    <message>
+        <source>People you follow</source>
+        <translation>Dem du følger</translation>
+    </message>
+    <message>
+        <source>All toots are the server&apos;s own figures for the toots it knows about with this hashtag. The days follow UTC, and today is not over yet.</source>
+        <translation>Alle toots er serverens egne tall for tootene den kjenner til med denne emneknaggen. Dagene følger UTC, og dagen i dag er ikke over ennå.</translation>
+    </message>
+    <message>
+        <source>The toots from people you follow could not be counted.</source>
+        <translation>Tootene fra dem du følger kunne ikke telles.</translation>
+    </message>
+    <message numerus="yes">
+        <source>This hashtag has many toots, so the toots from people you follow are counted among the newest %n toots only.</source>
+        <translation>
+            <numerusform>Denne emneknaggen har mange toots, så tootene fra dem du følger er bare telt blant den nyeste %n tooten.</numerusform>
+            <numerusform>Denne emneknaggen har mange toots, så tootene fra dem du følger er bare telt blant de %n nyeste tootene.</numerusform>
+        </translation>
     </message>
 </context>
 <context>

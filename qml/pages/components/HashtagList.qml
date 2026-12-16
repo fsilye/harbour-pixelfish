@@ -70,6 +70,10 @@ SilicaListView {
 
         menu: ContextMenu {
             MenuItem {
+                text: qsTr("Show statistics for the hashtag")
+                onClicked: pageStack.push(Qt.resolvedUrl("../TagStatsPage.qml"), { "tag": model.tag_name })
+            }
+            MenuItem {
                 text: qsTr("Unfollow #%1").arg(model.tag_name)
                 onClicked: {
                     remorseUnfollow.execute(delegate,

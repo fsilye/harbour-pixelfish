@@ -68,6 +68,133 @@ WorkerScript.onMessage = function(msg) {
     var API = mastodonAPI({ instance: account.instance, api_user_token: account.api_user_token});
 
     /*
+    * Statistics for a hashtag, per UTC day like the server's own figures,
+    * today first, for msg.days days.
+    *
+    * "tagStats": toots with the hashtag by accounts the user follows.
+    * Pages back through the tag timeline and asks the server, in batches,
+    * which of the authors the user follows. Stops at the first toot older
+    * than the days asked for, at the end of the timeline, or after
+    * msg.maxPages pages (then "complete" is false). Progress is sent
+    * after each page.
+    *
+    * "myTagStats": the user's own toots with the hashtag, from
+    * accounts/:id/statuses?tagged= (boosts left out).
+    */
+
+    if (msg.action === "tagStats" || msg.action === "myTagStats") {
+        var sDay = 24 * 60 * 60 * 1000
+        var sDays = msg.days || 7
+        var sMaxPages = msg.maxPages || 25
+        var sNow = new Date()
+        var sToday = Date.UTC(sNow.getUTCFullYear(), sNow.getUTCMonth(), sNow.getUTCDate())
+        var sOldest = sToday - (sDays - 1) * sDay
+        var sCounts = []
+        for (var sc = 0; sc < sDays; sc++) sCounts.push(0)
+        var sPages = 0
+        var sToots = 0
+        // Account id -> whether the user follows it
+        var sFollowing = {}
+
+        var sIndex = function(time) {
+            var d = new Date(time)
+            var start = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())
+            return Math.round((sToday - start) / sDay)
+        }
+        var sSend = function(mode, complete) {
+            WorkerScript.sendMessage({ 'action': msg.action, 'mode': mode, 'tag': msg.tag, 'success': true,
+                                       'complete': complete, 'counts': sCounts, 'pages': sPages,
+                                       'toots': sToots })
+        }
+        var sFail = function(status) {
+            WorkerScript.sendMessage({ 'action': msg.action, 'mode': msg.action, 'tag': msg.tag,
+                                       'success': false, 'status': status })
+        }
+
+        // Finds out which of the ids the user follows, 40 at a time
+        var sCheck = function(ids, done) {
+            var unknown = []
+            for (var u = 0; u < ids.length; u++)
+                if (!sFollowing.hasOwnProperty(ids[u]) && unknown.indexOf(ids[u]) < 0) unknown.push(ids[u])
+            var next = function() {
+                if (unknown.length === 0) {
+                    done()
+                    return
+                }
+                var batch = unknown.splice(0, 40)
+                var params = []
+                for (var b = 0; b < batch.length; b++) {
+                    sFollowing[batch[b]] = false
+                    params.push({ "name": "id[]", "data": batch[b] })
+                }
+                API.get("accounts/relationships", params, function(rels) {
+                    if (Array.isArray(rels))
+                        for (var r = 0; r < rels.length; r++)
+                            if (rels[r] && rels[r].id) sFollowing[rels[r].id] = rels[r].following === true
+                    next()
+                }, function() { next() })
+            }
+            next()
+        }
+
+        // One page of toots: counts those in range, then the next page or the end
+        var sPage = function(endpoint, params, maxId, byFollowed) {
+            var p = params.slice()
+            p.push({ "name": "limit", "data": 40 })
+            if (maxId) p.push({ "name": "max_id", "data": maxId })
+            API.get(endpoint, p, function(data) {
+                sPages++
+                var toots = Array.isArray(data) ? data : []
+                var inRange = []
+                var reachedOld = toots.length === 0
+                for (var k = 0; k < toots.length; k++) {
+                    var t = Date.parse(toots[k].created_at)
+                    if (isNaN(t)) continue
+                    if (t < sOldest) {
+                        reachedOld = true
+                        continue
+                    }
+                    var idx = sIndex(t)
+                    if (idx >= 0 && idx < sDays) inRange.push({ "idx": idx, "account": toots[k].account ? String(toots[k].account.id) : "" })
+                }
+                sToots += inRange.length
+                var finish = function() {
+                    for (var m = 0; m < inRange.length; m++)
+                        if (!byFollowed || sFollowing[inRange[m].account] === true) sCounts[inRange[m].idx]++
+                    if (reachedOld) sSend(msg.action, true)
+                    else if (sPages >= sMaxPages) sSend(msg.action, false)
+                    else {
+                        sSend(msg.action + "Progress", false)
+                        sPage(endpoint, params, toots[toots.length - 1].id, byFollowed)
+                    }
+                }
+                if (byFollowed) {
+                    var ids = []
+                    for (var a = 0; a < inRange.length; a++) if (inRange[a].account) ids.push(inRange[a].account)
+                    sCheck(ids, finish)
+                } else {
+                    finish()
+                }
+            }, sFail)
+        }
+
+        if (msg.action === "tagStats") {
+            sPage("timelines/tag/" + encodeURIComponent(msg.tag), [], "", true)
+        } else {
+            API.get("accounts/verify_credentials", [], function(me) {
+                if (!me || !me.id) {
+                    sFail(0)
+                    return
+                }
+                sPage("accounts/" + me.id + "/statuses",
+                      [{ "name": "tagged", "data": encodeURIComponent(msg.tag) },
+                       { "name": "exclude_reblogs", "data": "true" }], "", false)
+            }, sFail)
+        }
+        return
+    }
+
+    /*
     * HEAD call for some actions
     * we have to retrieve the Link header
     * this falls through and continues for GET
@@ -138,6 +265,8 @@ WorkerScript.onMessage = function(msg) {
                 'success': status === 200,
                 'status': status,
                 'tag': singleTagMatch[1],
+                // Uses per day for the last 7 days, newest first (for statistics)
+                'history': data && Array.isArray(data.history) ? data.history : [],
                 'following': data ? data.following === true : false
             });
         }, function(status) {
