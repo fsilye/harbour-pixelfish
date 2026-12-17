@@ -849,6 +849,11 @@
         <extracomment>Is a button. Keep it as short as possible.</extracomment>
         <translation>Blokkeren</translation>
     </message>
+    <message>
+        <source>Joined</source>
+        <extracomment>Below the year the account was made. Will show as: &quot;2022 Joined&quot;</extracomment>
+        <translation>Lid sinds</translation>
+    </message>
 </context>
 <context>
     <name>QuotedPost</name>

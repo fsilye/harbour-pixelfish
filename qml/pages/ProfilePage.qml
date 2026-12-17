@@ -29,6 +29,8 @@ Page {
     property bool muting: false
     property bool domain_blocking: false
     property date created_at
+    // The year the account was made, 0 until known
+    property int created_year: 0
     property bool debug: false
 
 
@@ -61,6 +63,7 @@ Page {
                     'conf'      : Logic.conf
                 };
                 worker.sendMessage(msg);
+                loadAccount()
                 // The list's own first load may still be waiting, and will do it
                 if (!list.initialLoadPending) list.loadData("prepend")
             }
@@ -85,6 +88,8 @@ Page {
                 break; */
             case 'created_at':
                 created_at = messageObject.data
+                // From the text, so the time zone cannot move it to another year
+                created_year = parseInt(String(messageObject.data).substring(0, 4), 10) || 0
                 break;
             case 'statuses_count':
                 statuses_count = messageObject.data
@@ -110,8 +115,23 @@ Page {
         }
     }
 
+    // Fetch the whole account: fresh numbers, and when it was made. The
+    // worker sends one message for each property, see the keys above
+    function loadAccount() {
+        worker.sendMessage({
+            'action'    : "accounts/" + user_id,
+            'conf'      : Logic.conf
+        })
+    }
+
+    // A number with the separators of the phone's language, e.g. 12 345
+    function formatCount(count) {
+        return Number(count).toLocaleString(Qt.locale(), 'f', 0)
+    }
+
     Component.onCompleted: {
         if (user_id) {
+            loadAccount()
             worker.sendMessage({
                 'action'    : "accounts/relationships/",
                 'params'    : [ {name: "id[]", data: user_id} ],
@@ -176,6 +196,50 @@ Page {
             content.sourceComponent: Column {
                 spacing: Theme.paddingLarge
 
+                // The numbers in boxes: two on each row, or all four on one
+                // row in landscape, where there is little height
+                Grid {
+                    id: statsGrid
+                    property real boxWidth: (width - (columns - 1) * spacing) / columns
+
+                    columns: profilePage.isPortrait ? 2 : 4
+                    spacing: Theme.paddingMedium
+                    width: parent.width - 2 * Theme.horizontalPageMargin
+                    anchors.horizontalCenter: parent.horizontalCenter
+
+                    ProfileStat {
+                        width: statsGrid.boxWidth
+                        value: profilePage.formatCount(followers_count)
+                        label:
+                            //: Will show as: "35 Followers"
+                            qsTr("Followers")
+                    }
+
+                    ProfileStat {
+                        width: statsGrid.boxWidth
+                        value: profilePage.formatCount(following_count)
+                        label:
+                            //: Will show as: "23 Following"
+                            qsTr("Following")
+                    }
+
+                    ProfileStat {
+                        width: statsGrid.boxWidth
+                        value: profilePage.formatCount(statuses_count)
+                        label:
+                            //: Will show as: "115 Statuses"
+                            qsTr("Statuses")
+                    }
+
+                    ProfileStat {
+                        width: statsGrid.boxWidth
+                        value: created_year > 0 ? created_year : "…"
+                        label:
+                            //: Below the year the account was made. Will show as: "2022 Joined"
+                            qsTr("Joined")
+                    }
+                }
+
                 Item {
                     id: txtContainer
                     width: parent.width
@@ -232,52 +296,6 @@ Page {
                                 }
                             }
                         }
-                    }
-                }
-
-                Item {  // dummy item for spacing
-                    height: Theme.paddingSmall
-                }
-
-                Row {
-                    id: statsRow
-                    spacing: Theme.paddingLarge
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.leftMargin: Theme.paddingLarge
-                    anchors.rightMargin: Theme.paddingLarge
-
-                    Label {
-                        id: txtFollowers
-                        visible: true //followers_count ? true : false
-                        text: followers_count+" "+
-                              //: Will show as: "35 Followers"
-                              qsTr("Followers")
-                        font.pixelSize: Theme.fontSizeExtraSmall
-                        color: Theme.highlightColor
-                        wrapMode: Text.Wrap
-                    }
-
-                    Label {
-                        id: txtFollowing
-                        visible: true //following_count ? true : false
-                        text: following_count+" "+
-                              //: Will show as: "23 Following"
-                              qsTr("Following")
-                        font.pixelSize: Theme.fontSizeExtraSmall
-                        color: Theme.highlightColor
-                        wrapMode: Text.Wrap
-                    }
-
-                   Label {
-                        id: txtStatuses
-                        visible: true //statuses_count ? true : false
-                        text: statuses_count+" "+
-                              //: Will show as: "115 Statuses"
-                              qsTr("Statuses")
-                        font.pixelSize: Theme.fontSizeExtraSmall
-                        color: Theme.highlightColor
-                        wrapMode: Text.Wrap
-
                     }
                 }
 
