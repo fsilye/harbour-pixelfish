@@ -1,7 +1,8 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 
-
+// The top of a profile: the banner image in its own colours, with the
+// avatar on it, and under it the name, the username and the badges.
 Item {
     id: profileHeader
 
@@ -12,65 +13,69 @@ Item {
     property string bg: ""
 
     width: parent.width
-    height: isPortrait ? (avatarImage.height + Theme.paddingLarge*4 + infoLbl.height) : (avatarImage.height + Theme.paddingLarge*3.5 + infoLbl.height)
+    height: banner.height + infoColumn.height + Theme.paddingLarge * 2
 
-    Rectangle {
-        id: bgImage
-        opacity: 0.7
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: Theme.highlightDimmerColor }
-            GradientStop { position: 2.0; color: Theme.highlightBackgroundColor }
+    // The banner: the image as it is, with no tint over it
+    Item {
+        id: banner
+        width: parent.width
+        height: isPortrait ? Math.round(width / 3) : Math.round(width / 6)
+        clip: true
+
+        // Shown only while there is no banner image
+        Rectangle {
+            anchors.fill: parent
+            visible: bgImage.status !== Image.Ready
+            gradient: Gradient {
+                GradientStop { position: 0.0; color: Theme.rgba(Theme.highlightBackgroundColor, 0.3) }
+                GradientStop { position: 1.0; color: Theme.rgba(Theme.highlightDimmerColor, 0.3) }
+            }
         }
-        anchors.fill: parent
 
         Image {
+            id: bgImage
             asynchronous: true
             fillMode: Image.PreserveAspectCrop
             source: bg
-            opacity: 0.6
             anchors.fill: parent
         }
-    }
 
-    Image {
-        id: avatarImage
-        asynchronous: true
-        source: if (avatarImage.status === Image.Error)
-                    source = "../../images/icon-l-profile.svg?" + Theme.primaryColor
-                else image
-        width: isPortrait ? Theme.iconSizeExtraLarge : Theme.iconSizeExtraLarge
-        height: width
-        anchors {
-            left: parent.left
-            leftMargin: Theme.horizontalPageMargin
-            verticalCenter: parent.verticalCenter
-        }
-
-        Button {
-            id: imageButton
-            opacity: 0
-            width: Theme.iconSizeExtraLarge * 1.2
+        Image {
+            id: avatarImage
+            asynchronous: true
+            source: if (avatarImage.status === Image.Error)
+                        source = "../../images/icon-l-profile.svg?" + Theme.primaryColor
+                    else image
+            width: Math.min(Theme.iconSizeExtraLarge, banner.height - 2 * Theme.paddingMedium)
+            height: width
             anchors {
-                top: parent.top
                 left: parent.left
-                bottom: parent.bottom
+                leftMargin: Theme.horizontalPageMargin
+                verticalCenter: parent.verticalCenter
             }
-            onClicked: {
-                pageStack.push(Qt.resolvedUrl("ProfileImage.qml"), {
-                                   "image": image
-                               })
+
+            MouseArea {
+                anchors.fill: parent
+                onClicked: {
+                    pageStack.push(Qt.resolvedUrl("ProfileImage.qml"), {
+                                       "image": image
+                                   })
+                }
             }
         }
     }
 
     Column {
+        id: infoColumn
         anchors {
-            left: avatarImage.right
+            top: banner.bottom
+            topMargin: Theme.paddingMedium
+            left: parent.left
             leftMargin: Theme.horizontalPageMargin
             right: parent.right
             rightMargin: Theme.horizontalPageMargin
-            verticalCenter: parent.verticalCenter
         }
+        spacing: Theme.paddingSmall
 
         Label {
             id: profileTitle
@@ -80,108 +85,96 @@ Item {
             color: Theme.highlightColor
             truncationMode: TruncationMode.Fade
             width: parent.width
-            height: contentHeight
-            horizontalAlignment: Text.AlignRight
         }
 
         Label {
             id: profileDescription
-            text: "@"+description
+            text: "@" + description
             font.pixelSize: Theme.fontSizeSmall
-            font.family: Theme.fontFamilyHeading
             color: Theme.secondaryHighlightColor
             truncationMode: TruncationMode.Fade
             width: parent.width
-            height: contentHeight
-            horizontalAlignment: Text.AlignRight
-        }
-    }
-
-    Row {
-        id: infoLbl
-        spacing: Theme.paddingLarge
-        layoutDirection: Qt.RightToLeft
-        height: followed_by || locked || bot || group ? Theme.iconSizeSmall + Theme.paddingSmall : 0
-        anchors {
-            top: avatarImage.bottom
-            topMargin: isPortrait ? Theme.paddingMedium : 0
-            left: parent.left
-            leftMargin: Theme.horizontalPageMargin
-            right: parent.right
-            rightMargin: Theme.horizontalPageMargin
         }
 
-        Rectangle {
-            id: groupBg
-            visible: (group ? true : false)
-            radius: Theme.paddingSmall
-            color: Theme.secondaryHighlightColor
-            width: groupLbl.width + 2*Theme.paddingLarge
-            height: parent.height
+        // Badges: group, follows you, locked, bot
+        Row {
+            id: infoLbl
+            spacing: Theme.paddingMedium
+            visible: followed_by || locked || bot || group
+            height: visible ? Theme.iconSizeSmall + Theme.paddingSmall : 0
 
-            Label {
-                id: groupLbl
-                text: qsTr("Group")
-                font.pixelSize: Theme.fontSizeExtraSmall
-                color: Theme.primaryColor
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.verticalCenter: parent.verticalCenter
+            Rectangle {
+                id: groupBg
+                visible: (group ? true : false)
+                radius: Theme.paddingSmall
+                color: Theme.secondaryHighlightColor
+                width: groupLbl.width + 2*Theme.paddingLarge
+                height: parent.height
+
+                Label {
+                    id: groupLbl
+                    text: qsTr("Group")
+                    font.pixelSize: Theme.fontSizeExtraSmall
+                    color: Theme.primaryColor
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.verticalCenter: parent.verticalCenter
+                }
             }
-        }
 
-        Rectangle {
-            id: followingBg
-            visible: (followed_by ? true : false)
-            radius: Theme.paddingSmall
-            color: Theme.secondaryHighlightColor
-            width: followingLbl.width + 2*Theme.paddingLarge
-            height: parent.height
+            Rectangle {
+                id: followingBg
+                visible: (followed_by ? true : false)
+                radius: Theme.paddingSmall
+                color: Theme.secondaryHighlightColor
+                width: followingLbl.width + 2*Theme.paddingLarge
+                height: parent.height
 
-            Label {
-                id: followingLbl
-                text: qsTr("Follows you")
-                font.pixelSize: Theme.fontSizeExtraSmall
-                color: Theme.primaryColor
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.verticalCenter: parent.verticalCenter
+                Label {
+                    id: followingLbl
+                    text: qsTr("Follows you")
+                    font.pixelSize: Theme.fontSizeExtraSmall
+                    color: Theme.primaryColor
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.verticalCenter: parent.verticalCenter
+                }
             }
-        }
 
-        Rectangle {
-            id: lockedBg
-            visible: (locked ? true : false)
-            radius: Theme.paddingSmall
-            color: Theme.secondaryHighlightColor
-            width: lockedImg.width + 2*Theme.paddingLarge
-            height: parent.height
+            Rectangle {
+                id: lockedBg
+                visible: (locked ? true : false)
+                radius: Theme.paddingSmall
+                color: Theme.secondaryHighlightColor
+                width: lockedImg.width + 2*Theme.paddingLarge
+                height: parent.height
 
-            HighlightImage {
-                id: lockedImg
-                source: "image://theme/icon-s-secure?"
-                width: Theme.fontSizeExtraSmall
-                height: width
-                color: Theme.primaryColor
-                anchors.horizontalCenter: lockedBg.horizontalCenter
-                anchors.verticalCenter: lockedBg.verticalCenter
+                HighlightImage {
+                    id: lockedImg
+                    source: "image://theme/icon-s-secure?"
+                    width: Theme.fontSizeExtraSmall
+                    height: width
+                    color: Theme.primaryColor
+                    anchors.horizontalCenter: lockedBg.horizontalCenter
+                    anchors.verticalCenter: lockedBg.verticalCenter
+                }
             }
-        }
 
-        Rectangle {
-            id: botBg
-            visible: (bot ? true : false)
-            radius: Theme.paddingSmall
-            color: Theme.secondaryHighlightColor
-            width: botLbl.width + 2*Theme.paddingLarge
-            height: parent.height
+            Rectangle {
+                id: botBg
+                visible: (bot ? true : false)
+                radius: Theme.paddingSmall
+                color: Theme.secondaryHighlightColor
+                width: botLbl.width + 2*Theme.paddingLarge
+                height: parent.height
 
-            Label {
-                id: botLbl
-                text: qsTr("Bot")
-                font.pixelSize: Theme.fontSizeExtraSmall
-                color: Theme.primaryColor
-                anchors {
-                    horizontalCenter: parent.horizontalCenter
-                    verticalCenter: parent.verticalCenter
+                Label {
+                    id: botLbl
+                    text: qsTr("Bot")
+                    font.pixelSize: Theme.fontSizeExtraSmall
+                    color: Theme.primaryColor
+                    anchors {
+                        horizontalCenter: parent.horizontalCenter
+                        verticalCenter: parent.verticalCenter
+                    }
                 }
             }
         }
