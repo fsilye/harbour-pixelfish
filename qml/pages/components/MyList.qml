@@ -41,6 +41,8 @@ SilicaListView {
     property var locale: Qt.locale()
     property bool autoLoadMore: true
     property bool loadStarted: false
+    // The first load, shortly after the list was made, has not started yet
+    property alias initialLoadPending: initialLoadTimer.running
     property int scrollOffset
     property string action: ""
     // should consider better names or
@@ -132,7 +134,8 @@ SilicaListView {
                     pageStack.push(Qt.resolvedUrl("../ProfilePage.qml"), {
                         "display_name": user.account_display_name,
                         "username": user.account_acct || user.account_username,
-                        "user_id": user.account_id,
+                        // Empty until the server has told who we are: then looked up by name
+                        "user_id": activeAccount.accountId || "",
                         "profileImage": user.account_avatar,
                         "profileBackground": user.account_header,
                         "note": user.account_note,

@@ -29,7 +29,7 @@ Page {
     property bool muting: false
     property bool domain_blocking: false
     property date created_at
-    property bool debug: true
+    property bool debug: false
 
 
     // The effective value will be restricted by ApplicationWindow.allowedOrientations
@@ -41,7 +41,12 @@ Page {
 
             if (debug) console.log(JSON.stringify(messageObject.action))
 
-            if(messageObject.action === "accounts/search/" ){
+            // Some messages from the worker have no action
+            if (!messageObject.action) return
+
+            // The account was looked up by name: the action is the whole
+            // request, "accounts/search?limit=1&q=..."
+            if (messageObject.action.indexOf("accounts/search") === 0 && messageObject.data) {
                 user_id = messageObject.data.id
                 followers_count = messageObject.data.followers_count
                 following_count = messageObject.data.following_count
@@ -56,7 +61,8 @@ Page {
                     'conf'      : Logic.conf
                 };
                 worker.sendMessage(msg);
-                list.loadData("prepend")
+                // The list's own first load may still be waiting, and will do it
+                if (!list.initialLoadPending) list.loadData("prepend")
             }
 
             if(messageObject.action === "accounts/relationships/"){
@@ -141,7 +147,8 @@ Page {
         }
         clip: true
         mdl: ListModel {}
-        type: "accounts/"+user_id+"/statuses"
+        // Nothing to ask for until the account is known
+        type: user_id !== "" ? "accounts/" + user_id + "/statuses" : ""
         vars: {}
         conf: Logic.conf
         // Only accounts the user follows can be added to a list

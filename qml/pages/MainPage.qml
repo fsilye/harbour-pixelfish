@@ -561,6 +561,8 @@ Page {
             if (messageObject.action === "accounts/verify_credentials") {
                 Logic.getActiveAccount().userInfo = messageObject.data
                 Logic.getActiveAccount().userInfo.account_acct += "@" + (Logic.getActiveAccount()['instance'].split("//")[1])
+                // Only valid on the account's own server, so kept apart from userInfo
+                Logic.getActiveAccount().accountId = messageObject.data.account_id
                 delete Logic.getActiveAccount().userInfo.account_id
             }
             // Handle URL resolution results
