@@ -121,7 +121,8 @@ var mastodonAPI = function(config) {
                 if (http.readyState === 4) {
                     if (http.status === 200) {
                         try {
-                            callback(JSON.parse(http.response),http.status)
+                            // The Link header tells where the next page starts
+                            callback(JSON.parse(http.response),http.status,http.getResponseHeader("Link"))
                             if (debug) console.log("Successful GET API request to " +apiBase+endpoint);
                         } catch(e) {
                             if (debug) console.log("GET error:", e)

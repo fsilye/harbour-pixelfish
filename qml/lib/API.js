@@ -161,6 +161,81 @@ function splitLeadingEmoji(title) {
     return { emoji: m[1], text: rest.length ? rest : s }
 }
 
+/*
+ * The text of a toot for a short preview, as StyledText without links, line
+ * breaks or pictures. A content warning is shown instead of the text.
+ */
+function plainPreview(content, spoiler) {
+    if (spoiler)
+        return String(spoiler).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    return String(content || "").replace(/<br\s*\/?>|<\/p>/gi, " ").replace(/<[^>]*>/g, "")
+                                .replace(/\s+/g, " ").trim()
+}
+
+/*
+* Adds notifications (newest first) to the list, with one row per toot for
+* likes: the latest like. A new like on a toot that already has a row moves
+* the row to the top. Returns the number of rows added.
+*/
+function addNotifications(model, mode, items) {
+    var likeKey = function(item) {
+        return item.type === "favourite" && item.status_id ? String(item.status_id) : ""
+    }
+    var ids = {}
+    var liked = {}
+    var i, key
+    for (i = 0; i < model.count; i++) {
+        var row = model.get(i)
+        ids[row.id] = true
+        key = likeKey(row)
+        if (key && mode === "append") liked[key] = true
+    }
+
+    var rows = []
+    for (i = 0; i < items.length; i++) {
+        if (ids[items[i].id]) continue
+        key = likeKey(items[i])
+        if (key) {
+            // A newer like on the same toot is shown already
+            if (liked[key]) continue
+            liked[key] = true
+        }
+        rows.push(items[i])
+    }
+
+    if (mode === "append") {
+        for (i = 0; i < rows.length; i++) model.append(rows[i])
+    } else {
+        for (i = rows.length - 1; i >= 0; i--) model.insert(0, rows[i])
+        // The rows these likes had before
+        for (i = model.count - 1; i >= rows.length; i--) {
+            key = likeKey(model.get(i))
+            if (key && liked[key]) model.remove(i)
+        }
+    }
+    return rows.length
+}
+
+/*
+ * A copy of a toot in a list, to add to another list. The attachments are a
+ * list of their own in the model: they are copied too, because the two lists
+ * would otherwise share it, and it would be gone when one of them is.
+ */
+function copyRow(row) {
+    var copy = {}
+    for (var key in row) {
+        if (key !== "objectName" && key !== "attachments" && typeof row[key] !== "function")
+            copy[key] = row[key]
+    }
+    copy.attachments = []
+    for (var i = 0; row.attachments && i < row.attachments.count; i++) {
+        var a = row.attachments.get(i)
+        copy.attachments.push({ id: a.id, type: a.type, url: a.url,
+                                preview_url: a.preview_url, description: a.description })
+    }
+    return copy
+}
+
 function clearModels() {
     [modelTLhome, modelTLpublic, modelTLlocal, modelTLnotifications, modelTLsearch, modelTLbookmarks]
         .forEach(function(m) { m.clear() })

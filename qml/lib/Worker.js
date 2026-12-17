@@ -195,6 +195,58 @@ WorkerScript.onMessage = function(msg) {
     }
 
     /*
+    * "favouritedBy": the accounts that liked the toot msg.statusId, with
+    * whether each one follows the user ("yes", "no", or "" when not known).
+    * One page at a time: msg.maxId is where to start, and the answer's
+    * nextMaxId is where the next page starts ("" after the last one).
+    */
+
+    if (msg.action === "favouritedBy") {
+        var fParams = [{ "name": "limit", "data": 80 }]
+        if (msg.maxId) fParams.push({ "name": "max_id", "data": msg.maxId })
+
+        API.get("statuses/" + msg.statusId + "/favourited_by", fParams, function(data, status, link) {
+            var accounts = Array.isArray(data) ? data : []
+            var nextLink = /[?&]max_id=([^&>]+)[^>]*>;\s*rel="?next/.exec(link || "")
+            var unchecked = accounts.map(function(a) { return a.id })
+            var follows = {}
+
+            var fDone = function() {
+                if (!msg.maxId) msg.model.clear()
+                for (var f = 0; f < accounts.length; f++) {
+                    var liker = parseAccounts({}, '', accounts[f])
+                    liker['id'] = liker['account_id']
+                    liker['follows_you'] = String(accounts[f].id) === String(account.accountId)
+                                           ? "" : (follows[accounts[f].id] || "")
+                    msg.model.append(liker)
+                }
+                msg.model.sync()
+                WorkerScript.sendMessage({ 'action': msg.action, 'success': true,
+                                           'nextMaxId': nextLink && accounts.length ? nextLink[1] : "" })
+            }
+
+            // Asks who follows the user, 40 at a time
+            var fCheck = function() {
+                if (unchecked.length === 0) {
+                    fDone()
+                    return
+                }
+                var ids = unchecked.splice(0, 40).map(function(id) { return { "name": "id[]", "data": id } })
+                API.get("accounts/relationships", ids, function(rels) {
+                    if (Array.isArray(rels))
+                        for (var r = 0; r < rels.length; r++)
+                            follows[rels[r].id] = rels[r].followed_by ? "yes" : "no"
+                    fCheck()
+                }, function() { fCheck() })
+            }
+            fCheck()
+        }, function(status) {
+            WorkerScript.sendMessage({ 'action': msg.action, 'success': false, 'status': status })
+        })
+        return
+    }
+
+    /*
     * HEAD call for some actions
     * we have to retrieve the Link header
     * this falls through and continues for GET
@@ -547,15 +599,21 @@ WorkerScript.onMessage = function(msg) {
             }
         }
 
+        // The list adds these itself: likes on the same toot share a row
+        // there, see addNotifications in API.js
+        if (msg.action === "notifications") {
+            orderNotifications(items)
+            WorkerScript.sendMessage({ 'updatedAll': true, 'itemsCount': items.length, 'mode': msg.mode,
+                                       'notifications': items })
+            return
+        }
+
         if(msg.model && items.length) {
             addDataToModel(msg.model, msg.mode, items)
         } else {
 	   // for some reason, home chokes.
             if (debug) console.log( "items.length = " + items.length)
         }
-
-        if(msg.action === "notifications")
-            orderNotifications(items)
 
         if (debug) console.log("Get em all?")
 

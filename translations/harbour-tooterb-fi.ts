@@ -387,6 +387,48 @@
     </message>
 </context>
 <context>
+    <name>FavouritedByPage</name>
+    <message>
+        <source>Favourited by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n account(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Conversation</source>
+        <translation>Keskustelu</translation>
+    </message>
+    <message>
+        <source>Open toot</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Lataa uudelleen</translation>
+    </message>
+    <message>
+        <source>Follows you</source>
+        <translation>Seuraa sinua</translation>
+    </message>
+    <message>
+        <source>Does not follow you</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not load accounts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No favourites</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ListMembersPage</name>
     <message>
         <location filename="../qml/pages/ListMembersPage.qml" line="25"/>
@@ -714,6 +756,22 @@
         <location filename="../qml/pages/components/MyList.qml" line="193"/>
         <source>Follow #%1</source>
         <translation>Seuraa #%1</translation>
+    </message>
+</context>
+<context>
+    <name>NotificationLikes</name>
+    <message numerus="yes">
+        <source>%1 and %n other(s) favourited</source>
+        <extracomment>%1 is the name of the account that liked the toot last</extracomment>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 favourited</source>
+        <extracomment>%1 is the name of the only account that liked the toot</extracomment>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

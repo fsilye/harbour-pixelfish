@@ -315,6 +315,48 @@
     </message>
 </context>
 <context>
+    <name>FavouritedByPage</name>
+    <message>
+        <source>Favourited by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n account(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Conversation</source>
+        <translation>Gespräch</translation>
+    </message>
+    <message>
+        <source>Open toot</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Neu laden</translation>
+    </message>
+    <message>
+        <source>Follows you</source>
+        <translation>Folgt dir</translation>
+    </message>
+    <message>
+        <source>Does not follow you</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not load accounts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No favourites</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ListMembersPage</name>
     <message>
         <source>No toots yet</source>
@@ -580,6 +622,22 @@
     </message>
     <message>
         <source>Add user to list</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>NotificationLikes</name>
+    <message numerus="yes">
+        <source>%1 and %n other(s) favourited</source>
+        <extracomment>%1 is the name of the account that liked the toot last</extracomment>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 favourited</source>
+        <extracomment>%1 is the name of the only account that liked the toot</extracomment>
         <translation type="unfinished"></translation>
     </message>
 </context>

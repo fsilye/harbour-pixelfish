@@ -54,6 +54,9 @@ SilicaListView {
     property bool notifier: false
     property bool deduping: false
     property bool reachedEnd: false  // Flag to stop loading when timeline ends
+    // Notifications: pages loaded in a row because likes shared rows and
+    // too little was added to the list
+    property int extraLoads: 0
 
     model:  mdl
 
@@ -208,7 +211,30 @@ SilicaListView {
         }
     }
 
-    delegate: VisualContainer {}
+    // Notifications: the likes on a toot share one row, see NotificationLikes
+    delegate: type === "notifications" ? notificationDelegate : tootDelegate
+
+    Component {
+        id: tootDelegate
+        VisualContainer {}
+    }
+
+    Component {
+        id: notificationDelegate
+        Loader {
+            width: myList.width
+            sourceComponent: model.type === "favourite" && model.status_id ? likesDelegate : otherDelegate
+
+            Component {
+                id: likesDelegate
+                NotificationLikes { width: myList.width }
+            }
+            Component {
+                id: otherDelegate
+                VisualContainer { width: myList.width }
+            }
+        }
+    }
 
     add: Transition {
         NumberAnimation { property: "opacity"; from: 0; to: 1.0; duration: 800 }
@@ -330,6 +356,16 @@ SilicaListView {
                     if (debug) console.log(title + ": Reached end of timeline")
                     reachedEnd = true
                 }
+                if (messageObject.notifications && messageObject.itemsCount > 0) {
+                    var items = messageObject.notifications
+                    fillTimer.addedRows = Logic.addNotifications(model, messageObject.mode, items)
+                    fillTimer.restart()
+                    // The last row need not be the oldest notification, so
+                    // remember where the next page starts
+                    if (messageObject.mode === "append" || linkprev === "")
+                        linkprev = items[items.length - 1].id
+                }
+
                 // Reset reachedEnd on successful prepend (user refreshed)
                 if (messageObject.mode === "prepend" && messageObject.itemsCount > 0) {
                     reachedEnd = false
@@ -365,6 +401,24 @@ SilicaListView {
                 "params": [],
                 "action": "tags/" + encodeURIComponent(currentTag)
             })
+        }
+    }
+
+    // Loads more notifications when many likes became few rows, so that the
+    // list fills the page and can be scrolled
+    Timer {
+        id: fillTimer
+        property int addedRows: 0
+        interval: 300
+        onTriggered: {
+            if (loadStarted || deduping || model.count === 0) return
+            if ((addedRows === 0 || contentHeight < myList.height) && extraLoads < 5) {
+                extraLoads++
+                loadStarted = true
+                loadData("append")
+            } else {
+                extraLoads = 0
+            }
         }
     }
 
@@ -475,6 +529,9 @@ SilicaListView {
         // Convert to array only when needed for passing to worker
         var currentIds = Object.keys(idsSet)
 
+        // An emptied list (account changed) starts from the newest again
+        if (type === "notifications" && model.count === 0) linkprev = ""
+
         var p = []
         if (params.length) {
             for(i = 0; i<params.length; i++)
@@ -524,6 +581,9 @@ SilicaListView {
             'mode'      : mode,
             'conf'      : Logic.conf
         }
+
+        // Notifications are added here and not by the worker, see onMessage
+        if (type === "notifications") delete msg.model
 
         //if (debug) console.log(JSON.stringify(msg))
         if (type !== "")
