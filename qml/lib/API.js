@@ -174,12 +174,13 @@ function plainPreview(content, spoiler) {
 
 /*
 * Adds notifications (newest first) to the list, with one row per toot for
-* likes: the latest like. A new like on a toot that already has a row moves
-* the row to the top. Returns the number of rows added.
+* likes and boosts: the latest of them. A new like or boost on a toot that
+* already has a row moves the row to the top. Returns the number of rows added.
 */
 function addNotifications(model, mode, items) {
     var likeKey = function(item) {
-        return item.type === "favourite" && item.status_id ? String(item.status_id) : ""
+        return (item.type === "favourite" || item.type === "reblog") && item.status_id
+                ? String(item.status_id) : ""
     }
     var ids = {}
     var liked = {}
@@ -196,7 +197,7 @@ function addNotifications(model, mode, items) {
         if (ids[items[i].id]) continue
         key = likeKey(items[i])
         if (key) {
-            // A newer like on the same toot is shown already
+            // A newer like or boost on the same toot is shown already
             if (liked[key]) continue
             liked[key] = true
         }

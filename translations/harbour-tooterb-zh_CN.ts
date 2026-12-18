@@ -352,6 +352,14 @@
         <source>No favourites</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Boosted by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No boosts</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>ListMembersPage</name>
@@ -623,6 +631,13 @@
 <context>
     <name>NotificationLikes</name>
     <message numerus="yes">
+        <source>%1 and %n other(s) favourited or boosted</source>
+        <extracomment>%1 is the name of the account that liked or boosted the toot last</extracomment>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>%1 and %n other(s) favourited</source>
         <extracomment>%1 is the name of the account that liked the toot last</extracomment>
         <translation type="unfinished">
@@ -632,6 +647,18 @@
     <message>
         <source>%1 favourited</source>
         <extracomment>%1 is the name of the only account that liked the toot</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 and %n other(s) boosted</source>
+        <extracomment>%1 is the name of the account that boosted the toot last</extracomment>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 boosted</source>
+        <extracomment>%1 is the name of the only account that boosted the toot</extracomment>
         <translation type="unfinished"></translation>
     </message>
 </context>

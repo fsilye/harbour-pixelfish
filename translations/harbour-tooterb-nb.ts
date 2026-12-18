@@ -355,6 +355,14 @@
         <source>No favourites</source>
         <translation>Ingen likes</translation>
     </message>
+    <message>
+        <source>Boosted by</source>
+        <translation>Boostet av</translation>
+    </message>
+    <message>
+        <source>No boosts</source>
+        <translation>Ingen boosts</translation>
+    </message>
 </context>
 <context>
     <name>ListMembersPage</name>
@@ -628,6 +636,14 @@
 <context>
     <name>NotificationLikes</name>
     <message numerus="yes">
+        <source>%1 and %n other(s) favourited or boosted</source>
+        <extracomment>%1 is the name of the account that liked or boosted the toot last</extracomment>
+        <translation>
+            <numerusform>%1 og %n annen likte eller boostet</numerusform>
+            <numerusform>%1 og %n andre likte eller boostet</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>%1 and %n other(s) favourited</source>
         <extracomment>%1 is the name of the account that liked the toot last</extracomment>
         <translation>
@@ -639,6 +655,19 @@
         <source>%1 favourited</source>
         <extracomment>%1 is the name of the only account that liked the toot</extracomment>
         <translation>%1 likte</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 and %n other(s) boosted</source>
+        <extracomment>%1 is the name of the account that boosted the toot last</extracomment>
+        <translation>
+            <numerusform>%1 og %n annen boostet</numerusform>
+            <numerusform>%1 og %n andre boostet</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 boosted</source>
+        <extracomment>%1 is the name of the only account that boosted the toot</extracomment>
+        <translation>%1 boostet</translation>
     </message>
 </context>
 <context>

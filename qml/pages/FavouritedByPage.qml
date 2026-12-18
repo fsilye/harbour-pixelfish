@@ -2,9 +2,10 @@ import QtQuick 2.2
 import Sailfish.Silica 1.0
 import "../lib/API.js" as Logic
 
-// Everyone who liked one toot (GET /api/v1/statuses/:id/favourited_by), with
-// their profile picture and whether they follow the user. Opened from the
-// likes in Notifications; the toot itself is at the top and opens the thread.
+// Everyone who liked or boosted one toot (GET /api/v1/statuses/:id/favourited_by
+// and reblogged_by), one tab each, with their profile picture and whether they
+// follow the user. Opened from the likes and boosts in Notifications; the toot
+// itself is at the top and opens the thread.
 Page {
     id: favouritedByPage
 
@@ -14,12 +15,22 @@ Page {
     property string username: ""
     property string preview: ""
     property int favouritesCount: 0
+    property int reblogsCount: 0
+    // The tab shown: "favourited_by" or "reblogged_by"
+    property string list: "favourited_by"
+    readonly property bool showsBoosts: list === "reblogged_by"
     property ListModel tootModel
 
     property bool loading: false
     property bool loadFailed: false
     // Where the next page of accounts starts, "" when all are loaded
     property string nextMaxId: ""
+    // Answers to an earlier request, for the other tab, are left out
+    property int request: 0
+
+    property bool ready: false
+
+    onListChanged: if (ready) load(false)
 
     allowedOrientations: Orientation.All
 
@@ -32,9 +43,12 @@ Page {
             width: accountList.width
 
             PageHeader {
-                title: qsTr("Favourited by")
-                description: favouritedByPage.favouritesCount > 0
-                             ? qsTr("%n account(s)", "", favouritedByPage.favouritesCount) : ""
+                title: favouritedByPage.showsBoosts ? qsTr("Boosted by") : qsTr("Favourited by")
+                description: {
+                    var n = favouritedByPage.showsBoosts ? favouritedByPage.reblogsCount
+                                                         : favouritedByPage.favouritesCount
+                    return n > 0 ? qsTr("%n account(s)", "", n) : ""
+                }
             }
 
             BackgroundItem {
@@ -85,6 +99,52 @@ Page {
                         horizontalAlignment: Text.AlignRight
                         font.pixelSize: Theme.fontSizeExtraSmall
                         color: Theme.highlightColor
+                    }
+                }
+            }
+
+            // The two tabs: likes and boosts, with their numbers
+            Row {
+                width: parent.width
+
+                Repeater {
+                    model: [
+                        { "list": "favourited_by", "icon": "image://theme/icon-s-favorite",
+                          "count": favouritedByPage.favouritesCount },
+                        { "list": "reblogged_by", "icon": "image://theme/icon-s-retweet",
+                          "count": favouritedByPage.reblogsCount }
+                    ]
+
+                    BackgroundItem {
+                        id: tab
+                        readonly property bool current: favouritedByPage.list === modelData.list
+                        width: parent.width / 2
+                        height: Theme.itemSizeSmall
+                        onClicked: favouritedByPage.list = modelData.list
+
+                        Row {
+                            anchors.centerIn: parent
+                            spacing: Theme.paddingSmall
+
+                            Icon {
+                                source: modelData.icon
+                                color: tab.current || tab.highlighted ? Theme.highlightColor : Theme.secondaryColor
+                                anchors.verticalCenter: parent.verticalCenter
+                            }
+                            Label {
+                                text: modelData.count
+                                color: tab.current || tab.highlighted ? Theme.highlightColor : Theme.secondaryColor
+                                anchors.verticalCenter: parent.verticalCenter
+                            }
+                        }
+
+                        Rectangle {
+                            visible: tab.current
+                            width: parent.width
+                            height: Theme.paddingSmall / 2
+                            color: Theme.highlightColor
+                            anchors.bottom: parent.bottom
+                        }
                     }
                 }
             }
@@ -202,7 +262,8 @@ Page {
 
         ViewPlaceholder {
             enabled: accountList.count === 0 && !favouritedByPage.loading
-            text: favouritedByPage.loadFailed ? qsTr("Could not load accounts") : qsTr("No favourites")
+            text: favouritedByPage.loadFailed ? qsTr("Could not load accounts")
+                                                   : (favouritedByPage.showsBoosts ? qsTr("No boosts") : qsTr("No favourites"))
         }
 
         BusyIndicator {
@@ -218,28 +279,40 @@ Page {
         id: likesWorker
         source: "../lib/Worker.js"
         onMessage: {
-            if (messageObject.action !== "favouritedBy") return
+            if (messageObject.action !== "statusAccounts" || messageObject.request !== favouritedByPage.request)
+                return
             loadTimeout.stop()
             favouritedByPage.loading = false
             favouritedByPage.loadFailed = !messageObject.success
-            if (messageObject.success) {
-                favouritedByPage.nextMaxId = messageObject.nextMaxId
-                // All are loaded: the number is then exact
-                if (messageObject.nextMaxId === "")
-                    favouritedByPage.favouritesCount = accountModel.count
+            if (!messageObject.success) return
+            if (!messageObject.more) accountModel.clear()
+            for (var i = 0; i < messageObject.accounts.length; i++)
+                accountModel.append(messageObject.accounts[i])
+            favouritedByPage.nextMaxId = messageObject.nextMaxId
+            // All are loaded: the number is then exact
+            if (messageObject.nextMaxId === "") {
+                if (favouritedByPage.showsBoosts) favouritedByPage.reblogsCount = accountModel.count
+                else favouritedByPage.favouritesCount = accountModel.count
             }
         }
     }
 
+    // more: the next page of the same tab, else the tab from the start
     function load(more) {
-        if (loading) return
+        if (more && loading) return
+        if (!more) {
+            accountModel.clear()
+            nextMaxId = ""
+        }
+        request++
         loading = true
         loadTimeout.restart()
         likesWorker.sendMessage({
-                                    "action": "favouritedBy",
+                                    "action": "statusAccounts",
+                                    "list": list,
+                                    "request": request,
                                     "statusId": statusId,
                                     "maxId": more ? nextMaxId : "",
-                                    "model": accountModel,
                                     "conf": Logic.conf
                                 })
     }
@@ -251,5 +324,8 @@ Page {
         onTriggered: favouritedByPage.loading = false
     }
 
-    Component.onCompleted: load(false)
+    Component.onCompleted: {
+        ready = true
+        load(false)
+    }
 }

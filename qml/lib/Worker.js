@@ -195,33 +195,34 @@ WorkerScript.onMessage = function(msg) {
     }
 
     /*
-    * "favouritedBy": the accounts that liked the toot msg.statusId, with
-    * whether each one follows the user ("yes", "no", or "" when not known).
-    * One page at a time: msg.maxId is where to start, and the answer's
-    * nextMaxId is where the next page starts ("" after the last one).
+    * "statusAccounts": the accounts that liked (msg.list "favourited_by") or
+    * boosted ("reblogged_by") the toot msg.statusId, with whether each one
+    * follows the user ("yes", "no", or "" when not known). The list adds
+    * them itself. One page at a time: msg.maxId is where to start, and the
+    * answer's nextMaxId is where the next page starts ("" after the last one).
     */
 
-    if (msg.action === "favouritedBy") {
+    if (msg.action === "statusAccounts") {
         var fParams = [{ "name": "limit", "data": 80 }]
         if (msg.maxId) fParams.push({ "name": "max_id", "data": msg.maxId })
 
-        API.get("statuses/" + msg.statusId + "/favourited_by", fParams, function(data, status, link) {
+        API.get("statuses/" + msg.statusId + "/" + msg.list, fParams, function(data, status, link) {
             var accounts = Array.isArray(data) ? data : []
             var nextLink = /[?&]max_id=([^&>]+)[^>]*>;\s*rel="?next/.exec(link || "")
             var unchecked = accounts.map(function(a) { return a.id })
             var follows = {}
 
             var fDone = function() {
-                if (!msg.maxId) msg.model.clear()
+                var rows = []
                 for (var f = 0; f < accounts.length; f++) {
                     var liker = parseAccounts({}, '', accounts[f])
                     liker['id'] = liker['account_id']
                     liker['follows_you'] = String(accounts[f].id) === String(account.accountId)
                                            ? "" : (follows[accounts[f].id] || "")
-                    msg.model.append(liker)
+                    rows.push(liker)
                 }
-                msg.model.sync()
-                WorkerScript.sendMessage({ 'action': msg.action, 'success': true,
+                WorkerScript.sendMessage({ 'action': msg.action, 'list': msg.list, 'request': msg.request,
+                                           'more': msg.maxId ? true : false, 'accounts': rows, 'success': true,
                                            'nextMaxId': nextLink && accounts.length ? nextLink[1] : "" })
             }
 
@@ -241,7 +242,8 @@ WorkerScript.onMessage = function(msg) {
             }
             fCheck()
         }, function(status) {
-            WorkerScript.sendMessage({ 'action': msg.action, 'success': false, 'status': status })
+            WorkerScript.sendMessage({ 'action': msg.action, 'list': msg.list, 'request': msg.request,
+                                       'success': false, 'status': status })
         })
         return
     }

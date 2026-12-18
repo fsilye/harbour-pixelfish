@@ -211,7 +211,7 @@ SilicaListView {
         }
     }
 
-    // Notifications: the likes on a toot share one row, see NotificationLikes
+    // Notifications: the likes and boosts on a toot share one row, see NotificationLikes
     delegate: type === "notifications" ? notificationDelegate : tootDelegate
 
     Component {
@@ -223,7 +223,8 @@ SilicaListView {
         id: notificationDelegate
         Loader {
             width: myList.width
-            sourceComponent: model.type === "favourite" && model.status_id ? likesDelegate : otherDelegate
+            sourceComponent: (model.type === "favourite" || model.type === "reblog") && model.status_id
+                             ? likesDelegate : otherDelegate
 
             Component {
                 id: likesDelegate
