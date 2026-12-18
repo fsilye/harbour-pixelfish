@@ -85,10 +85,12 @@ Page {
 
             Item {
                 width: parent.width
-                height: fontSizeColumn.height
+                // Room above the font size, and under the sample text
+                height: fontSizeColumn.y + fontSizeColumn.height + sampleText.height + Theme.paddingLarge
 
                 Column {
                     id: fontSizeColumn
+                    y: Theme.paddingLarge
                     width: parent.width
                     spacing: Theme.paddingSmall
 
@@ -128,6 +130,7 @@ Page {
                         }
 
                         Label {
+                            id: sampleText
                             text: qsTr("Sample text")
                             font.pixelSize: Theme.fontSizeSmall * appWindow.fontScale
                             color: Theme.primaryColor
@@ -141,8 +144,8 @@ Page {
             }
 
             SectionHeader {
-                //: Section in Settings: which feeds the main page shows
-                text: qsTr("Show")
+                //: Section in Settings: which feeds the bottom navigation shows
+                text: qsTr("Show in Bottom Navigation")
             }
 
             // The feeds on the main page; Home, Notifications, Local and

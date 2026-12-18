@@ -278,8 +278,27 @@ function updateStatus(item, extraModels) {
             if (String(model.get(i).status_id) !== String(item.status_id)) continue
             for (var k = 0; k < keys.length; k++)
                 if (typeof item[keys[k]] !== "undefined") model.setProperty(i, keys[k], item[keys[k]])
-            model.setProperty(i, "attachments", item.attachments || [])
+            setAttachments(model, i, item.attachments || [])
         }
+    })
+}
+
+/*
+ * Puts the attachments into the row's own list of them: a list given with
+ * setProperty would not replace that list, and the toot kept the old media.
+ */
+function setAttachments(model, i, attachments) {
+    var list = model.get(i).attachments
+    if (!list || typeof list.clear !== "function") {
+        model.setProperty(i, "attachments", attachments)
+        return
+    }
+    list.clear()
+    attachments.forEach(function(a) {
+        var row = {}
+        for (var k in a)
+            if (a[k] !== null && typeof a[k] !== "object") row[k] = a[k]
+        list.append(row)
     })
 }
 

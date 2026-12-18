@@ -1096,9 +1096,9 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Show</source>
-        <extracomment>Section in Settings: which feeds the main page shows</extracomment>
-        <translation type="unfinished"></translation>
+        <source>Show in Bottom Navigation</source>
+        <extracomment>Section in Settings: which feeds the bottom navigation shows</extracomment>
+        <translation>Show in Bottom Navigation</translation>
     </message>
     <message>
         <source>Home</source>

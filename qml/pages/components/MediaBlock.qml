@@ -15,7 +15,33 @@ Item {
     property string type:""
 
     property bool debug: false
-    Component.onCompleted: {
+    Component.onCompleted: layout()
+
+    // An edited toot gets its new media: lay them out again
+    Connections {
+        target: holder.model
+        onCountChanged: relayout.restart()
+    }
+    Timer {
+        id: relayout
+        interval: 0
+        onTriggered: {
+            var places = [placeholder1, placeholder2, placeholder3, placeholder4]
+            for (var i = 0; i < places.length; i++) {
+                places[i].x = places[i].y = 0
+                if (model && i < model.count) {
+                    var m = model.get(i)
+                    places[i].type = m.type
+                    places[i].previewURL = m.preview_url
+                    places[i].url = places[i].mediaURL = m.url
+                    places[i].description = m.description || ''
+                }
+            }
+            layout()
+        }
+    }
+
+    function layout() {
         //if(debug) console.log("MB: " + JSON.stringify(model.get(0)))
 
         if (model && model.count && model.get(0).type === "video") {
