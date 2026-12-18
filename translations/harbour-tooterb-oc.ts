@@ -1037,6 +1037,51 @@
         <source>Use context menu instead of button row.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Show</source>
+        <extracomment>Section in Settings: which feeds the main page shows</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Home</source>
+        <translation>Acuèlh</translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation>Notificacions</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Local</translation>
+    </message>
+    <message>
+        <source>Federated</source>
+        <translation>Federat</translation>
+    </message>
+    <message>
+        <source>Bookmarks</source>
+        <translation>Marca-paginas</translation>
+    </message>
+    <message>
+        <source>Hashtags</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lists</source>
+        <translation>Listas</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Cercar</translation>
+    </message>
+    <message>
+        <source>Trending</source>
+        <translation>En tendéncia</translation>
+    </message>
+    <message>
+        <source>Always shown</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>TagStatsPage</name>

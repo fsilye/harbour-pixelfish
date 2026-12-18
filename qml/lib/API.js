@@ -237,6 +237,31 @@ function copyRow(row) {
     return copy
 }
 
+/*
+ * The feeds on the main page, in their order, by slug. Those in requiredFeeds
+ * are always shown; the others can be hidden in Settings (conf.hiddenFeeds).
+ */
+var feeds = ["home", "notifications", "local", "federated", "bookmarks", "hashtags", "lists", "search", "trending"]
+var requiredFeeds = ["home", "notifications", "local", "search"]
+
+function feedShown(slug) {
+    if (requiredFeeds.indexOf(slug) !== -1) return true
+    var hidden = conf.hiddenFeeds || []
+    return hidden.indexOf(slug) === -1
+}
+
+function shownFeeds() {
+    return feeds.filter(feedShown)
+}
+
+function setFeedShown(slug, shown) {
+    if (requiredFeeds.indexOf(slug) !== -1) return
+    var hidden = (conf.hiddenFeeds || []).filter(function(s) { return s !== slug })
+    if (!shown) hidden.push(slug)
+    conf.hiddenFeeds = hidden
+    saveData()
+}
+
 function clearModels() {
     [modelTLhome, modelTLpublic, modelTLlocal, modelTLnotifications, modelTLsearch, modelTLbookmarks]
         .forEach(function(m) { m.clear() })

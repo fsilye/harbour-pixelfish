@@ -1260,6 +1260,51 @@
         <source>Sample text</source>
         <translation>Esimerkkiteksti</translation>
     </message>
+    <message>
+        <source>Show</source>
+        <extracomment>Section in Settings: which feeds the main page shows</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Home</source>
+        <translation>Etusivu</translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation>Ilmoitukset</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Paikallinen</translation>
+    </message>
+    <message>
+        <source>Federated</source>
+        <translation>Federointi</translation>
+    </message>
+    <message>
+        <source>Bookmarks</source>
+        <translation>Kirjanmerkit</translation>
+    </message>
+    <message>
+        <source>Hashtags</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lists</source>
+        <translation>Listat</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Haku</translation>
+    </message>
+    <message>
+        <source>Trending</source>
+        <translation>Suosittu</translation>
+    </message>
+    <message>
+        <source>Always shown</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>TagStatsPage</name>

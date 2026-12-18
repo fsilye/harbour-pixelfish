@@ -114,9 +114,9 @@ Page {
             }
             onScrollToTop: {
                 // Scroll the corresponding list to top
-                var lists = [tlHome, tlNotifications, tlLocal, tlPublic, tlBookmarks, tlHashtags, tlLists, null, tlTrending]
-                if (lists[vIndex]) {
-                    lists[vIndex].positionViewAtBeginning()
+                var list = feedItem(shownFeeds[vIndex])
+                if (list && list.positionViewAtBeginning) {
+                    list.positionViewAtBeginning()
                 }
             }
         }
@@ -442,9 +442,9 @@ Page {
         onCurrentIndexChanged: {
             navigation.slideshowIndexChanged(currentIndex)
             // Hashtags: pick up hashtags followed elsewhere
-            if (currentIndex === 5) tlHashtags.reloadIfStale()
+            if (currentFeed() === "hashtags") tlHashtags.reloadIfStale()
             // Lists: pick up lists made or changed elsewhere
-            if (currentIndex === 6) tlLists.reloadIfStale()
+            if (currentFeed() === "lists") tlLists.reloadIfStale()
         }
         anchors {
             fill: parent
@@ -452,8 +452,60 @@ Page {
             rightMargin: isPortrait ? 0 : infoPanel.visibleSize
             bottomMargin: isPortrait ? infoPanel.visibleSize : 0
         }
-        Component.onCompleted: {
+        Component.onCompleted: applyFeeds()
+    }
+
+    // Feeds hidden in Settings are kept here, out of the slideshow
+    Item {
+        id: hiddenFeeds
+        visible: false
+    }
+
+    // The slugs of the feeds shown, in their order (see Logic.feeds)
+    property var shownFeeds: []
+
+    function feedItem(slug) {
+        return { "home": tlHome, "notifications": tlNotifications, "local": tlLocal,
+                 "federated": tlPublic, "bookmarks": tlBookmarks, "hashtags": tlHashtags,
+                 "lists": tlLists, "search": tlSearch, "trending": tlTrending }[slug] || null
+    }
+
+    function currentFeed() {
+        return shownFeeds[slideshow.currentIndex] || "home"
+    }
+
+    function showFeed(slug) {
+        var index = shownFeeds.indexOf(slug)
+        if (index === -1) return
+        slideshow.positionViewAtIndex(index, ListView.SnapToItem)
+        navigation.navigateTo(slug)
+    }
+
+    // Shows the feeds chosen in Settings, and stays on the feed shown before
+    // when it is still there
+    function applyFeeds() {
+        var current = shownFeeds.length ? currentFeed() : "home"
+        var slugs = Logic.shownFeeds()
+        var items = []
+        for (var i = 0; i < Logic.feeds.length; i++) {
+            var item = feedItem(Logic.feeds[i])
+            var shown = slugs.indexOf(Logic.feeds[i]) !== -1
+            if (typeof item.paused !== "undefined") {
+                item.paused = !shown
+                if (shown && item.count === 0) item.loadData("prepend")
+            }
+            if (shown) {
+                items.push(item)
+                item.visible = true
+            } else {
+                item.parent = hiddenFeeds
+            }
         }
+        shownFeeds = slugs
+        visualModel.children = items
+        if (slugs.indexOf(current) === -1) current = "home"
+        navigation.setFeeds(slugs, slugs.indexOf(current))
+        slideshow.positionViewAtIndex(slugs.indexOf(current), ListView.SnapToItem)
     }
 
     IconButton {
@@ -461,9 +513,7 @@ Page {
         width: Theme.iconSizeLarge
         height: width
         visible: ( !isPortrait ? true : !infoPanel.open ) &&
-                 slideshow.currentIndex !== 6 &&
-                 slideshow.currentIndex !== 7 &&
-                 slideshow.currentIndex !== 5
+                 ["hashtags", "lists", "search"].indexOf(currentFeed()) === -1
         icon.source: "image://theme/icon-l-add"
         anchors {
             right: (mainPage.isPortrait ? parent.right : infoPanel.left)
@@ -489,14 +539,12 @@ Page {
         }
         if (test.length === 5 && (test[3] === "tags" || test[3] === "tag") ) {
             tlSearch.search = "#"+decodeURIComponent(test[4])
-            slideshow.positionViewAtIndex(7, ListView.SnapToItem)
-            navigation.navigateTo('search')
+            showFeed("search")
             if (debug) console.log("search tag")
 
         } else if (test.length === 4 && test[3][0] === "@" ) {
             tlSearch.search = decodeURIComponent("@"+test[3].substring(1)+"@"+test[2])
-            slideshow.positionViewAtIndex(7, ListView.SnapToItem)
-            navigation.navigateTo('search')
+            showFeed("search")
 
         } else {
             Qt.openUrlExternally(href)
@@ -514,15 +562,13 @@ Page {
         case "tag":
             // Navigate to tag timeline
             tlSearch.search = "#" + parsed.tag
-            slideshow.positionViewAtIndex(7, ListView.SnapToItem)
-            navigation.navigateTo('search')
+            showFeed("search")
             break
 
         case "profile":
             // Search for profile with full acct
             tlSearch.search = "@" + parsed.acct
-            slideshow.positionViewAtIndex(7, ListView.SnapToItem)
-            navigation.navigateTo('search')
+            showFeed("search")
             break
 
         case "status":

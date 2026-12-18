@@ -1037,6 +1037,51 @@
         <source>Use context menu instead of button row.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Show</source>
+        <extracomment>Section in Settings: which feeds the main page shows</extracomment>
+        <translation>Vis</translation>
+    </message>
+    <message>
+        <source>Home</source>
+        <translation>Hjem</translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation>Varsler</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Lokalt</translation>
+    </message>
+    <message>
+        <source>Federated</source>
+        <translation>Federt</translation>
+    </message>
+    <message>
+        <source>Bookmarks</source>
+        <translation>Bokmerker</translation>
+    </message>
+    <message>
+        <source>Hashtags</source>
+        <translation>Emneknagger</translation>
+    </message>
+    <message>
+        <source>Lists</source>
+        <translation>Lister</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Søk</translation>
+    </message>
+    <message>
+        <source>Trending</source>
+        <translation>Populært</translation>
+    </message>
+    <message>
+        <source>Always shown</source>
+        <translation>Vises alltid</translation>
+    </message>
 </context>
 <context>
     <name>TagStatsPage</name>

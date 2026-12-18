@@ -11,6 +11,31 @@ SilicaGridView {
     signal slideshowIndexChanged(int vIndex)
     signal scrollToTop(int vIndex)
 
+    // All feeds, in their order; setFeeds() picks those that are shown
+    readonly property var allFeeds: [
+        { icon: "image://theme/icon-m-home?", slug: "home", name: "Home", showMenuOnPressAndHold: true },
+        { icon: "image://theme/icon-m-alarm?", slug: "notifications", name: "Notifications" },
+        { icon: "image://theme/icon-m-whereami?", slug: "local", name: "Local" },
+        { icon: "image://theme/icon-m-website?", slug: "federated", name: "Federated" },
+        { icon: "../../images/icon-m-bookmark.svg?", slug: "bookmarks", name: "Bookmarks" },
+        { icon: "../../images/icon-m-hashtag.svg?", slug: "hashtags", name: "Hashtags" },
+        { icon: "../../images/icon-m-lists.svg?", slug: "lists", name: "Lists" },
+        { icon: "image://theme/icon-m-search?", slug: "search", name: "Search" },
+        { icon: "../../images/icon-m-trending.svg?", slug: "trending", name: "Trending" }
+    ]
+
+    // Shows the icons of these feeds (slugs), with the one at activeIndex active
+    function setFeeds(slugs, activeIndex) {
+        listModel.clear()
+        for (var i = 0; i < allFeeds.length; i++) {
+            var feed = allFeeds[i]
+            if (slugs.indexOf(feed.slug) === -1) continue
+            listModel.append({ icon: feed.icon, slug: feed.slug, name: feed.name,
+                               active: listModel.count === activeIndex, unread: false,
+                               showMenuOnPressAndHold: feed.showMenuOnPressAndHold === true })
+        }
+    }
+
     property var dockedPanelMouseArea
     readonly property real menuHeight: headerItem.implicitHeight
     property bool showInteractionHintLabel
@@ -41,74 +66,10 @@ SilicaGridView {
 
     ListModel {
         id: listModel
-        ListElement {
-            icon: "image://theme/icon-m-home?"
-            slug: "home"
-            name: "Home"
-            active: true
-            unread: false
-            showMenuOnPressAndHold: true
-        }
-
-        ListElement {
-            icon: "image://theme/icon-m-alarm?"
-            slug: "notifications"
-            name: "Notifications"
-            active: false
-        }
-
-        ListElement {
-            icon: "image://theme/icon-m-whereami?"
-            slug: "local"
-            name: "Local"
-            active: false
-            unread: false
-        }
-        ListElement {
-            icon: "image://theme/icon-m-website?"
-            slug: "federated"
-            name: "Federated"
-            active: false
-            unread: false
-        }
-
-        ListElement {
-            icon: "../../images/icon-m-bookmark.svg?"
-            //icon: "image://theme/icon-m-bookmark"
-            slug: "bookmarks"
-            name: "Bookmarks"
-            active: false
-            unread: false
-        }
-        ListElement {
-            icon: "../../images/icon-m-hashtag.svg?"
-            slug: "hashtags"
-            name: "Hashtags"
-            active: false
-            unread: false
-        }
-        ListElement {
-            icon: "../../images/icon-m-lists.svg?"
-            slug: "lists"
-            name: "Lists"
-            active: false
-            unread: false
-        }
-        ListElement {
-            icon: "image://theme/icon-m-search?"
-            slug: "search"
-            name: "Search"
-            active: false
-            unread: false
-        }
-        ListElement {
-            icon: "../../images/icon-m-trending.svg?"
-            slug: "trending"
-            name: "Trending"
-            active: false
-            unread: false
-        }
     }
+
+    Component.onCompleted: setFeeds(Logic.shownFeeds(), 0)
+
     model: listModel
     currentIndex: -1
     cellWidth: isPortrait ? (gridView.width  - 1) / model.count  : gridView.width

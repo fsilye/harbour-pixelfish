@@ -54,6 +54,8 @@ SilicaListView {
     property bool notifier: false
     property bool deduping: false
     property bool reachedEnd: false  // Flag to stop loading when timeline ends
+    // A feed hidden in Settings loads nothing
+    property bool paused: false
     // Notifications: pages loaded in a row because likes shared rows and
     // too little was added to the list
     property int extraLoads: 0
@@ -520,6 +522,7 @@ SilicaListView {
     function loadData(mode) {
 
         if (debug) console.log('loadData called: ' + mode + " in " + title)
+        if (paused) return
         // Collect current model IDs using object for O(1) operations
         // This replaces the old approach that kept growing an array and deduping
         var idsSet = {}

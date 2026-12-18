@@ -140,6 +140,41 @@ Page {
                 }
             }
 
+            SectionHeader {
+                //: Section in Settings: which feeds the main page shows
+                text: qsTr("Show")
+            }
+
+            // The feeds on the main page; Home, Notifications, Local and
+            // Search are always shown
+            Repeater {
+                model: [
+                    { "slug": "home", "name": qsTr("Home"), "icon": "image://theme/icon-m-home" },
+                    { "slug": "notifications", "name": qsTr("Notifications"), "icon": "image://theme/icon-m-alarm" },
+                    { "slug": "local", "name": qsTr("Local"), "icon": "image://theme/icon-m-whereami" },
+                    { "slug": "federated", "name": qsTr("Federated"), "icon": "image://theme/icon-m-website" },
+                    { "slug": "bookmarks", "name": qsTr("Bookmarks"), "icon": "../images/icon-m-bookmark.svg" },
+                    { "slug": "hashtags", "name": qsTr("Hashtags"), "icon": "../images/icon-m-hashtag.svg" },
+                    { "slug": "lists", "name": qsTr("Lists"), "icon": "../images/icon-m-lists.svg" },
+                    { "slug": "search", "name": qsTr("Search"), "icon": "image://theme/icon-m-search" },
+                    { "slug": "trending", "name": qsTr("Trending"), "icon": "../images/icon-m-trending.svg" }
+                ]
+
+                IconTextSwitch {
+                    readonly property bool required: Logic.requiredFeeds.indexOf(modelData.slug) !== -1
+                    text: modelData.name
+                    description: required ? qsTr("Always shown") : ""
+                    icon.source: modelData.icon
+                    enabled: !required
+                    checked: Logic.feedShown(modelData.slug)
+                    onClicked: {
+                        Logic.setFeedShown(modelData.slug, checked)
+                        var main = pageStack.find(function(page) { return page.isFirstPage === true })
+                        if (main) main.applyFeeds()
+                    }
+                }
+            }
+
             SectionHeader { text: qsTr("Account") }
 
             signal activeAccountChanged
