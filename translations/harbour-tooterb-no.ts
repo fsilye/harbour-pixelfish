@@ -317,17 +317,6 @@
 <context>
     <name>FavouritedByPage</name>
     <message>
-        <source>Favourited by</source>
-        <translation>Likt av</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n account(s)</source>
-        <translation>
-            <numerusform>%n person</numerusform>
-            <numerusform>%n personer</numerusform>
-        </translation>
-    </message>
-    <message>
         <source>Conversation</source>
         <translation>Konversasjon</translation>
     </message>
@@ -352,16 +341,26 @@
         <translation>Kunne ikke laste kontoene</translation>
     </message>
     <message>
-        <source>No favourites</source>
-        <translation>Ingen likes</translation>
+        <source>Favourited and boosted</source>
+        <translation>Likt og boostet</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n favourited</source>
+        <translation>
+            <numerusform>%n har likt</numerusform>
+            <numerusform>%n har likt</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n boosted</source>
+        <translation>
+            <numerusform>%n har boostet</numerusform>
+            <numerusform>%n har boostet</numerusform>
+        </translation>
     </message>
     <message>
-        <source>Boosted by</source>
-        <translation>Boostet av</translation>
-    </message>
-    <message>
-        <source>No boosts</source>
-        <translation>Ingen boosts</translation>
+        <source>No favourites or boosts</source>
+        <translation>Ingen har likt eller boostet</translation>
     </message>
 </context>
 <context>
@@ -636,14 +635,6 @@
 <context>
     <name>NotificationLikes</name>
     <message numerus="yes">
-        <source>%1 and %n other(s) favourited or boosted</source>
-        <extracomment>%1 is the name of the account that liked or boosted the toot last</extracomment>
-        <translation>
-            <numerusform>%1 og %n annen likte eller boostet</numerusform>
-            <numerusform>%1 og %n andre likte eller boostet</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
         <source>%1 and %n other(s) favourited</source>
         <extracomment>%1 is the name of the account that liked the toot last</extracomment>
         <translation>
@@ -668,6 +659,20 @@
         <source>%1 boosted</source>
         <extracomment>%1 is the name of the only account that boosted the toot</extracomment>
         <translation>%1 boostet</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n favourited</source>
+        <translation>
+            <numerusform>%n har likt</numerusform>
+            <numerusform>%n har likt</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n boosted</source>
+        <translation>
+            <numerusform>%n har boostet</numerusform>
+            <numerusform>%n har boostet</numerusform>
+        </translation>
     </message>
 </context>
 <context>

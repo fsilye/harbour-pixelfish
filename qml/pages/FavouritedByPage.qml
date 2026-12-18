@@ -2,10 +2,11 @@ import QtQuick 2.2
 import Sailfish.Silica 1.0
 import "../lib/API.js" as Logic
 
-// Everyone who liked or boosted one toot (GET /api/v1/statuses/:id/favourited_by
-// and reblogged_by), one tab each, with their profile picture and whether they
-// follow the user. Opened from the likes and boosts in Notifications; the toot
-// itself is at the top and opens the thread.
+// Everyone who liked or boosted one toot, as one timeline, newest first: the
+// profile picture, whether they follow the user, when it happened, and a
+// star or boost icon. Opened from the likes and boosts in Notifications; the
+// toot itself is at the top and opens the thread. See "statusReactions" in
+// Worker.js for where the accounts and times come from.
 Page {
     id: favouritedByPage
 
@@ -14,40 +15,41 @@ Page {
     property string statusUri: ""
     property string username: ""
     property string preview: ""
+    // When the toot was made: older notifications are not looked at
+    property var statusCreatedAt
     property int favouritesCount: 0
     property int reblogsCount: 0
-    // The tab shown: "favourited_by" or "reblogged_by"
-    property string list: "favourited_by"
-    readonly property bool showsBoosts: list === "reblogged_by"
     property ListModel tootModel
 
     property bool loading: false
     property bool loadFailed: false
-    // Where the next page of accounts starts, "" when all are loaded
-    property string nextMaxId: ""
-    // Answers to an earlier request, for the other tab, are left out
+    // Answers to an earlier load are left out
     property int request: 0
 
-    property bool ready: false
-
-    onListChanged: if (ready) load(false)
-
     allowedOrientations: Orientation.All
+
+    // "5 min" for a time in milliseconds, "" when it is not known
+    function timeText(time) {
+        return time > 0 ? Format.formatDate(new Date(time), Formatter.DurationElapsedShort) : ""
+    }
 
     SilicaListView {
         id: accountList
         anchors.fill: parent
-        model: ListModel { id: accountModel }
+        model: ListModel { id: eventModel }
 
         header: Column {
             width: accountList.width
 
             PageHeader {
-                title: favouritedByPage.showsBoosts ? qsTr("Boosted by") : qsTr("Favourited by")
+                title: qsTr("Favourited and boosted")
                 description: {
-                    var n = favouritedByPage.showsBoosts ? favouritedByPage.reblogsCount
-                                                         : favouritedByPage.favouritesCount
-                    return n > 0 ? qsTr("%n account(s)", "", n) : ""
+                    var parts = []
+                    if (favouritedByPage.favouritesCount > 0)
+                        parts.push(qsTr("%n favourited", "", favouritedByPage.favouritesCount))
+                    if (favouritedByPage.reblogsCount > 0)
+                        parts.push(qsTr("%n boosted", "", favouritedByPage.reblogsCount))
+                    return parts.join(" · ")
                 }
             }
 
@@ -103,52 +105,6 @@ Page {
                 }
             }
 
-            // The two tabs: likes and boosts, with their numbers
-            Row {
-                width: parent.width
-
-                Repeater {
-                    model: [
-                        { "list": "favourited_by", "icon": "image://theme/icon-s-favorite",
-                          "count": favouritedByPage.favouritesCount },
-                        { "list": "reblogged_by", "icon": "image://theme/icon-s-retweet",
-                          "count": favouritedByPage.reblogsCount }
-                    ]
-
-                    BackgroundItem {
-                        id: tab
-                        readonly property bool current: favouritedByPage.list === modelData.list
-                        width: parent.width / 2
-                        height: Theme.itemSizeSmall
-                        onClicked: favouritedByPage.list = modelData.list
-
-                        Row {
-                            anchors.centerIn: parent
-                            spacing: Theme.paddingSmall
-
-                            Icon {
-                                source: modelData.icon
-                                color: tab.current || tab.highlighted ? Theme.highlightColor : Theme.secondaryColor
-                                anchors.verticalCenter: parent.verticalCenter
-                            }
-                            Label {
-                                text: modelData.count
-                                color: tab.current || tab.highlighted ? Theme.highlightColor : Theme.secondaryColor
-                                anchors.verticalCenter: parent.verticalCenter
-                            }
-                        }
-
-                        Rectangle {
-                            visible: tab.current
-                            width: parent.width
-                            height: Theme.paddingSmall / 2
-                            color: Theme.highlightColor
-                            anchors.bottom: parent.bottom
-                        }
-                    }
-                }
-            }
-
             Item {
                 width: 1
                 height: Theme.paddingMedium
@@ -158,7 +114,7 @@ Page {
         PullDownMenu {
             MenuItem {
                 text: qsTr("Reload")
-                onClicked: favouritedByPage.load(false)
+                onClicked: favouritedByPage.load()
             }
         }
 
@@ -195,8 +151,8 @@ Page {
                 anchors {
                     left: avatar.right
                     leftMargin: Theme.paddingLarge
-                    right: parent.right
-                    rightMargin: Theme.horizontalPageMargin
+                    right: reactionIcon.left
+                    rightMargin: Theme.paddingMedium
                     verticalCenter: parent.verticalCenter
                 }
 
@@ -217,15 +173,45 @@ Page {
                     truncationMode: TruncationMode.Fade
                 }
 
-                // Left out when the server did not tell, and for the user's own account
-                Label {
+                // Whether the account follows the user (left out for the
+                // user's own account), and when it liked or boosted
+                Row {
                     width: parent.width
-                    visible: model.follows_you !== ""
-                    text: model.follows_you === "yes" ? qsTr("Follows you") : qsTr("Does not follow you")
-                    color: model.follows_you === "yes" || delegate.highlighted
-                           ? Theme.highlightColor : Theme.secondaryColor
-                    font.pixelSize: Theme.fontSizeExtraSmall
-                    truncationMode: TruncationMode.Fade
+                    spacing: Theme.paddingSmall
+                    visible: followsLabel.visible || timeLabel.text.length > 0
+
+                    Label {
+                        id: followsLabel
+                        visible: model.follows_you !== ""
+                        text: model.follows_you === "yes" ? qsTr("Follows you") : qsTr("Does not follow you")
+                        color: model.follows_you === "yes" || delegate.highlighted
+                               ? Theme.highlightColor : Theme.secondaryColor
+                        font.pixelSize: Theme.fontSizeExtraSmall
+                    }
+                    Label {
+                        visible: followsLabel.visible && timeLabel.text.length > 0
+                        text: "·"
+                        color: Theme.secondaryColor
+                        font.pixelSize: Theme.fontSizeExtraSmall
+                    }
+                    Label {
+                        id: timeLabel
+                        text: favouritedByPage.timeText(model.reaction_time)
+                        color: delegate.highlighted ? Theme.secondaryHighlightColor : Theme.secondaryColor
+                        font.pixelSize: Theme.fontSizeExtraSmall
+                    }
+                }
+            }
+
+            // Liked or boosted
+            Icon {
+                id: reactionIcon
+                source: model.reaction === "reblog" ? "image://theme/icon-s-retweet" : "image://theme/icon-s-favorite"
+                color: Theme.highlightColor
+                anchors {
+                    right: parent.right
+                    rightMargin: Theme.horizontalPageMargin
+                    verticalCenter: parent.verticalCenter
                 }
             }
 
@@ -246,24 +232,9 @@ Page {
                                       })
         }
 
-        footer: Item {
-            width: accountList.width
-            height: Theme.itemSizeMedium
-
-            BusyIndicator {
-                size: BusyIndicatorSize.Small
-                anchors.centerIn: parent
-                running: favouritedByPage.loading && accountList.count > 0
-            }
-        }
-
-        // Load the next accounts when the end of the list is reached
-        onAtYEndChanged: if (atYEnd && count > 0 && favouritedByPage.nextMaxId !== "") favouritedByPage.load(true)
-
         ViewPlaceholder {
             enabled: accountList.count === 0 && !favouritedByPage.loading
-            text: favouritedByPage.loadFailed ? qsTr("Could not load accounts")
-                                                   : (favouritedByPage.showsBoosts ? qsTr("No boosts") : qsTr("No favourites"))
+            text: favouritedByPage.loadFailed ? qsTr("Could not load accounts") : qsTr("No favourites or boosts")
         }
 
         BusyIndicator {
@@ -276,45 +247,42 @@ Page {
     }
 
     WorkerScript {
-        id: likesWorker
+        id: reactionsWorker
         source: "../lib/Worker.js"
         onMessage: {
-            if (messageObject.action !== "statusAccounts" || messageObject.request !== favouritedByPage.request)
+            if (messageObject.request !== favouritedByPage.request) return
+            // Still loading: give it more time
+            if (messageObject.action === "statusReactionsProgress") {
+                loadTimeout.restart()
                 return
+            }
+            if (messageObject.action !== "statusReactions") return
             loadTimeout.stop()
             favouritedByPage.loading = false
             favouritedByPage.loadFailed = !messageObject.success
             if (!messageObject.success) return
-            if (!messageObject.more) accountModel.clear()
-            for (var i = 0; i < messageObject.accounts.length; i++)
-                accountModel.append(messageObject.accounts[i])
-            favouritedByPage.nextMaxId = messageObject.nextMaxId
-            // All are loaded: the number is then exact
-            if (messageObject.nextMaxId === "") {
-                if (favouritedByPage.showsBoosts) favouritedByPage.reblogsCount = accountModel.count
-                else favouritedByPage.favouritesCount = accountModel.count
+            eventModel.clear()
+            for (var i = 0; i < messageObject.events.length; i++)
+                eventModel.append(messageObject.events[i])
+            // All are loaded: the numbers are then exact
+            if (messageObject.complete) {
+                favouritedByPage.favouritesCount = messageObject.favourites
+                favouritedByPage.reblogsCount = messageObject.reblogs
             }
         }
     }
 
-    // more: the next page of the same tab, else the tab from the start
-    function load(more) {
-        if (more && loading) return
-        if (!more) {
-            accountModel.clear()
-            nextMaxId = ""
-        }
+    function load() {
         request++
         loading = true
         loadTimeout.restart()
-        likesWorker.sendMessage({
-                                    "action": "statusAccounts",
-                                    "list": list,
-                                    "request": request,
-                                    "statusId": statusId,
-                                    "maxId": more ? nextMaxId : "",
-                                    "conf": Logic.conf
-                                })
+        reactionsWorker.sendMessage({
+                                        "action": "statusReactions",
+                                        "request": request,
+                                        "statusId": statusId,
+                                        "createdAt": statusCreatedAt ? new Date(statusCreatedAt).getTime() : 0,
+                                        "conf": Logic.conf
+                                    })
     }
 
     // The worker sends no answer when no account is logged in
@@ -324,8 +292,5 @@ Page {
         onTriggered: favouritedByPage.loading = false
     }
 
-    Component.onCompleted: {
-        ready = true
-        load(false)
-    }
+    Component.onCompleted: load()
 }

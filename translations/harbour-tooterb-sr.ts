@@ -319,18 +319,6 @@
 <context>
     <name>FavouritedByPage</name>
     <message>
-        <source>Favourited by</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message numerus="yes">
-        <source>%n account(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
-    </message>
-    <message>
         <source>Conversation</source>
         <translation type="unfinished"></translation>
     </message>
@@ -355,15 +343,27 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>No favourites</source>
+        <source>Favourited and boosted</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <source>Boosted by</source>
-        <translation type="unfinished"></translation>
+    <message numerus="yes">
+        <source>%n favourited</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n boosted</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
     </message>
     <message>
-        <source>No boosts</source>
+        <source>No favourites or boosts</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -641,15 +641,6 @@
 <context>
     <name>NotificationLikes</name>
     <message numerus="yes">
-        <source>%1 and %n other(s) favourited or boosted</source>
-        <extracomment>%1 is the name of the account that liked or boosted the toot last</extracomment>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
         <source>%1 and %n other(s) favourited</source>
         <extracomment>%1 is the name of the account that liked the toot last</extracomment>
         <translation type="unfinished">
@@ -676,6 +667,22 @@
         <source>%1 boosted</source>
         <extracomment>%1 is the name of the only account that boosted the toot</extracomment>
         <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n favourited</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n boosted</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
     </message>
 </context>
 <context>

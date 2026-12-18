@@ -195,55 +195,138 @@ WorkerScript.onMessage = function(msg) {
     }
 
     /*
-    * "statusAccounts": the accounts that liked (msg.list "favourited_by") or
-    * boosted ("reblogged_by") the toot msg.statusId, with whether each one
-    * follows the user ("yes", "no", or "" when not known). The list adds
-    * them itself. One page at a time: msg.maxId is where to start, and the
-    * answer's nextMaxId is where the next page starts ("" after the last one).
+    * "statusReactions": everyone who liked or boosted the toot msg.statusId,
+    * as one timeline, newest first. Each event has the account, "favourite"
+    * or "reblog", when it happened (milliseconds, 0 when not known), and
+    * whether the account follows the user ("yes", "no", or "" when not
+    * known, and for the user's own account).
+    *
+    * Who: statuses/:id/favourited_by and reblogged_by, which have no times.
+    * When: the user's favourite and boost notifications, paged back until
+    * the toot was made (msg.createdAt), until every like and boost has a
+    * time, or after rMaxPages pages. Accounts without a time come last.
+    * "statusReactionsProgress" is sent after each request.
     */
 
-    if (msg.action === "statusAccounts") {
-        var fParams = [{ "name": "limit", "data": 80 }]
-        if (msg.maxId) fParams.push({ "name": "max_id", "data": msg.maxId })
+    if (msg.action === "statusReactions") {
+        var rMaxPages = 20
+        var rLists = { "favourite": [], "reblog": [] }
+        // Whether a list was loaded to its end (else it was cut off)
+        var rComplete = { "favourite": true, "reblog": true }
+        var rTimed = []
+        var rSeen = {}
+        var rFollows = {}
 
-        API.get("statuses/" + msg.statusId + "/" + msg.list, fParams, function(data, status, link) {
-            var accounts = Array.isArray(data) ? data : []
-            var nextLink = /[?&]max_id=([^&>]+)[^>]*>;\s*rel="?next/.exec(link || "")
-            var unchecked = accounts.map(function(a) { return a.id })
-            var follows = {}
+        var rSend = function(action, extra) {
+            var m = { 'action': action, 'request': msg.request }
+            for (var k in extra) m[k] = extra[k]
+            WorkerScript.sendMessage(m)
+        }
+        var rFail = function(status) { rSend(msg.action, { 'success': false, 'status': status }) }
+        var rNext = function(link) {
+            var m = /[?&]max_id=([^&>]+)[^>]*>;\s*rel="?next/.exec(link || "")
+            return m ? m[1] : ""
+        }
 
-            var fDone = function() {
+        // All accounts of one list, rMaxPages pages at most
+        var rList = function(type, endpoint, maxId, pages, done) {
+            var p = [{ "name": "limit", "data": 80 }]
+            if (maxId) p.push({ "name": "max_id", "data": maxId })
+            API.get("statuses/" + msg.statusId + "/" + endpoint, p, function(data, status, link) {
+                var accounts = Array.isArray(data) ? data : []
+                for (var i = 0; i < accounts.length; i++) rLists[type].push(accounts[i])
+                rSend(msg.action + "Progress", {})
+                var next = accounts.length ? rNext(link) : ""
+                if (next && pages + 1 >= rMaxPages) rComplete[type] = false
+                if (next && pages + 1 < rMaxPages) rList(type, endpoint, next, pages + 1, done)
+                else done()
+            }, rFail)
+        }
+
+        // The user's favourite and boost notifications, for the times
+        var rNotifications = function(maxId, pages, done) {
+            var wanted = rLists.favourite.length + rLists.reblog.length
+            if (rTimed.length >= wanted || pages >= rMaxPages) {
+                done()
+                return
+            }
+            var p = [{ "name": "limit", "data": 80 }, { "name": "types[]", "data": "favourite" },
+                     { "name": "types[]", "data": "reblog" }]
+            if (maxId) p.push({ "name": "max_id", "data": maxId })
+            API.get("notifications", p, function(data) {
+                var list = Array.isArray(data) ? data : []
+                var older = list.length === 0
+                for (var i = 0; i < list.length; i++) {
+                    var n = list[i]
+                    var time = Date.parse(n.created_at)
+                    if (msg.createdAt && time < msg.createdAt) older = true
+                    if (!n.status || String(n.status.id) !== String(msg.statusId) || !n.account) continue
+                    if (n.type !== "favourite" && n.type !== "reblog") continue
+                    var key = n.type + ":" + n.account.id
+                    if (rSeen[key]) continue
+                    rSeen[key] = true
+                    rTimed.push({ "type": n.type, "time": time, "account": n.account })
+                }
+                rSend(msg.action + "Progress", {})
+                if (older) done()
+                else rNotifications(list[list.length - 1].id, pages + 1, done)
+            }, function() { done() })
+        }
+
+        // Which of the accounts follow the user, 40 at a time
+        var rRelations = function(ids, done) {
+            if (ids.length === 0) {
+                done()
+                return
+            }
+            var batch = ids.splice(0, 40).map(function(id) { return { "name": "id[]", "data": id } })
+            API.get("accounts/relationships", batch, function(rels) {
+                if (Array.isArray(rels))
+                    for (var r = 0; r < rels.length; r++)
+                        rFollows[rels[r].id] = rels[r].followed_by ? "yes" : "no"
+                rRelations(ids, done)
+            }, function() { rRelations(ids, done) })
+        }
+
+        var rFinish = function() {
+            var inList = { "favourite": {}, "reblog": {} }
+            var t, i
+            for (t in rLists)
+                for (i = 0; i < rLists[t].length; i++) inList[t][rLists[t][i].id] = true
+            // Notifications for likes and boosts that were taken back are left out
+            var events = rTimed.filter(function(e) {
+                return inList[e.type][e.account.id] || !rComplete[e.type]
+            })
+            events.sort(function(a, b) { return b.time - a.time })
+            // The rest have no time: last, likes first, each newest first
+            for (t in rLists)
+                for (i = 0; i < rLists[t].length; i++)
+                    if (!rSeen[t + ":" + rLists[t][i].id])
+                        events.push({ "type": t, "time": 0, "account": rLists[t][i] })
+
+            var ids = []
+            for (i = 0; i < events.length; i++)
+                if (ids.indexOf(events[i].account.id) < 0) ids.push(events[i].account.id)
+            rRelations(ids, function() {
                 var rows = []
-                for (var f = 0; f < accounts.length; f++) {
-                    var liker = parseAccounts({}, '', accounts[f])
-                    liker['id'] = liker['account_id']
-                    liker['follows_you'] = String(accounts[f].id) === String(account.accountId)
-                                           ? "" : (follows[accounts[f].id] || "")
-                    rows.push(liker)
+                for (var e = 0; e < events.length; e++) {
+                    var row = parseAccounts({}, '', events[e].account)
+                    row['reaction'] = events[e].type
+                    row['reaction_time'] = events[e].time
+                    row['follows_you'] = String(events[e].account.id) === String(account.accountId)
+                                         ? "" : (rFollows[events[e].account.id] || "")
+                    rows.push(row)
                 }
-                WorkerScript.sendMessage({ 'action': msg.action, 'list': msg.list, 'request': msg.request,
-                                           'more': msg.maxId ? true : false, 'accounts': rows, 'success': true,
-                                           'nextMaxId': nextLink && accounts.length ? nextLink[1] : "" })
-            }
+                rSend(msg.action, { 'success': true, 'events': rows,
+                                    'favourites': rLists.favourite.length, 'reblogs': rLists.reblog.length,
+                                    'complete': rComplete.favourite && rComplete.reblog })
+            })
+        }
 
-            // Asks who follows the user, 40 at a time
-            var fCheck = function() {
-                if (unchecked.length === 0) {
-                    fDone()
-                    return
-                }
-                var ids = unchecked.splice(0, 40).map(function(id) { return { "name": "id[]", "data": id } })
-                API.get("accounts/relationships", ids, function(rels) {
-                    if (Array.isArray(rels))
-                        for (var r = 0; r < rels.length; r++)
-                            follows[rels[r].id] = rels[r].followed_by ? "yes" : "no"
-                    fCheck()
-                }, function() { fCheck() })
-            }
-            fCheck()
-        }, function(status) {
-            WorkerScript.sendMessage({ 'action': msg.action, 'list': msg.list, 'request': msg.request,
-                                       'success': false, 'status': status })
+        rList("favourite", "favourited_by", "", 0, function() {
+            rList("reblog", "reblogged_by", "", 0, function() {
+                rNotifications("", 0, rFinish)
+            })
         })
         return
     }
