@@ -269,7 +269,7 @@ function setFeedShown(slug, shown) {
 function updateStatus(item, extraModels) {
     var keys = ["content", "status_spoiler_text", "status_sensitive", "poll_json", "card_url",
                 "card_title", "card_description", "card_image", "card_type", "card_provider",
-                "status_mentions", "status_visibility"]
+                "status_mentions", "status_visibility", "status_language"]
     var models = [modelTLhome, modelTLpublic, modelTLlocal, modelTLtrending, modelTLnotifications,
                   modelTLsearch, modelTLbookmarks].concat(extraModels || [])
     models.forEach(function(model) {
@@ -292,6 +292,49 @@ function tootLength(text) {
         .replace(/https?:\/\/[^\s]+/g, "xxxxxxxxxxxxxxxxxxxxxxx")
         .replace(/(^|[^\w])@(\w+)@[\w.-]+\w/g, "$1@$2")
         .length
+}
+
+/*
+ * Languages a toot can be written in (ISO 639-1), with their own names.
+ * Used when the server does not list its languages (before Mastodon 4.0).
+ */
+var languages = [
+    ["ar", "العربية"], ["bg", "Български"], ["ca", "Català"], ["cs", "Čeština"],
+    ["cy", "Cymraeg"], ["da", "Dansk"], ["de", "Deutsch"], ["el", "Ελληνικά"],
+    ["en", "English"], ["eo", "Esperanto"], ["es", "Español"], ["et", "Eesti"],
+    ["eu", "Euskara"], ["fa", "فارسی"], ["fi", "Suomi"], ["fr", "Français"],
+    ["fy", "Frysk"], ["ga", "Gaeilge"], ["gl", "Galego"], ["he", "עברית"],
+    ["hi", "हिन्दी"], ["hr", "Hrvatski"], ["hu", "Magyar"], ["id", "Bahasa Indonesia"],
+    ["is", "Íslenska"], ["it", "Italiano"], ["ja", "日本語"], ["ko", "한국어"],
+    ["lt", "Lietuvių"], ["lv", "Latviešu"], ["nb", "Norsk bokmål"], ["nl", "Nederlands"],
+    ["nn", "Norsk nynorsk"], ["pl", "Polski"], ["pt", "Português"], ["ro", "Română"],
+    ["ru", "Русский"], ["se", "Davvisámegiella"], ["sk", "Slovenčina"], ["sl", "Slovenščina"],
+    ["sr", "Српски"], ["sv", "Svenska"], ["th", "ไทย"], ["tr", "Türkçe"],
+    ["uk", "Українська"], ["vi", "Tiếng Việt"], ["zh", "中文"]
+].map(function(l) { return { code: l[0], name: l[1] } })
+
+function languageName(code, list) {
+    var all = languages.concat(list || [])
+    for (var i = 0; i < all.length; i++)
+        if (all[i].code === code) return all[i].name
+    return code
+}
+
+/* The language of a new toot: the last one chosen, else the phone's */
+function postLanguage() {
+    if (conf.postLanguage) return conf.postLanguage
+    var code = Qt.locale().name.split("_")[0]
+    return code === "no" ? "nb" : code
+}
+
+/* Remembers the language chosen, and keeps the 5 last used first in the list */
+function setPostLanguage(code) {
+    if (!code) return
+    conf.postLanguage = code
+    conf.recentLanguages = [code].concat((conf.recentLanguages || []).filter(function(c) {
+        return c !== code
+    })).slice(0, 5)
+    saveData()
 }
 
 function clearModels() {

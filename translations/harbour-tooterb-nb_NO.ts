@@ -335,6 +335,29 @@
     </message>
 </context>
 <context>
+    <name>LanguagePage</name>
+    <message>
+        <source>Recently used</source>
+        <translation>Nylig brukt</translation>
+    </message>
+    <message>
+        <source>All languages</source>
+        <translation>Alle språk</translation>
+    </message>
+    <message>
+        <source>Language of the toot</source>
+        <translation>Språk for tooten</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Søk</translation>
+    </message>
+    <message>
+        <source>No language found</source>
+        <translation>Fant ingen språk</translation>
+    </message>
+</context>
+<context>
     <name>LicenseListPart</name>
     <message>
         <source>License text</source>

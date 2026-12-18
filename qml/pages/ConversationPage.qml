@@ -39,6 +39,8 @@ Page {
     property int sendRequest: 0
     // Sent along with a toot, so the server ignores it when it is sent again
     property string idempotencyKey: ""
+    // The language of the toot (ISO 639-1)
+    property string language: Logic.postLanguage()
     readonly property int tootLength: Logic.tootLength(toot.text)
     readonly property bool tooLong: tootLength > tootMaxChar
     // this looks completely wrong
@@ -376,8 +378,10 @@ Page {
     DockedPanel {
         id: panel
         width: parent.width
-        height: progressBar.height + toot.height + (mediaModel.count ? uploadedImages.height : 0) + btnContentWarning.height + Theme.paddingMedium + (warningContent.visible ? warningContent.height : 0)
+        height: progressBar.height + toot.height + (mediaModel.count ? uploadedImages.height : 0) + btnContentWarning.height + Theme.paddingMedium + (warningContent.visible ? warningContent.height : 0) + privacyMenu.height
         dock: Dock.Bottom
+        // The buttons under the text: narrow enough for all of them to fit on a phone
+        readonly property real buttonWidth: Theme.iconSizeMedium + Theme.paddingSmall
         open: type === "new" || editMode || quoted_status_id.length > 0 || openReplyPanel  // Auto-open for new toots, edits, quotes, and replies
 
         Rectangle {
@@ -606,25 +610,25 @@ Page {
 
         IconButton {
             id: btnContentWarning
+            width: panel.buttonWidth
             icon.source: "image://theme/icon-m-warning?" + ( pressed ? Theme.highlightColor : (warningContent.visible ? Theme.secondaryHighlightColor : Theme.primaryColor) )
             onClicked: warningContent.visible = !warningContent.visible
             anchors {
                 top: toot.bottom
                 topMargin: -Theme.paddingSmall * 1.5
-                left: parent.left
-                leftMargin: Theme.paddingMedium
+                left: btnLanguage.right
             }
         }
 
         IconButton {
             id: btnAddImage
+            width: panel.buttonWidth
             enabled: mediaModel.count < 4
             icon.source: "image://theme/icon-m-file-image?" + ( pressed ? Theme.highlightColor : (warningContent.visible ? Theme.secondaryHighlightColor : Theme.primaryColor) )
             anchors {
                 top: toot.bottom
                 topMargin: -Theme.paddingSmall * 1.5
                 left: btnContentWarning.right
-                leftMargin: Theme.paddingSmall
             }
             onClicked: {
                 btnAddImage.enabled = false
@@ -635,6 +639,7 @@ Page {
 
         IconButton {
             id: btnAddMusic
+            width: panel.buttonWidth
             visible: Logic.getActiveAccount().type !== 1
             enabled: mediaModel.count < 4
             icon.source: "image://theme/icon-m-file-audio?" + ( pressed ? Theme.highlightColor : (warningContent.visible ? Theme.secondaryHighlightColor : Theme.primaryColor) )
@@ -642,7 +647,6 @@ Page {
                 top: toot.bottom
                 topMargin: -Theme.paddingSmall * 1.5
                 left: btnAddImage.right
-                leftMargin: Theme.paddingSmall
             }
             onClicked: {
                 btnAddMusic.enabled = false
@@ -652,13 +656,13 @@ Page {
         }
         IconButton {
             id: btnAddVideo
+            width: panel.buttonWidth
             enabled: mediaModel.count < 4
             icon.source: "image://theme/icon-m-file-video?" + ( pressed ? Theme.highlightColor : (warningContent.visible ? Theme.secondaryHighlightColor : Theme.primaryColor) )
             anchors {
                 top: toot.bottom
                 topMargin: -Theme.paddingSmall * 1.5
                 left: btnAddMusic.visible ? btnAddMusic.right : btnAddMusic.left
-                leftMargin: Theme.paddingSmall
             }
             onClicked: {
                 btnAddVideo.enabled = false
@@ -724,27 +728,84 @@ Page {
             }
         }
 
-        ComboBox {
+        // Who can see the toot
+        IconButton {
             id: privacy
-            menu: ContextMenu {
-                MenuItem {
-                    text: qsTr("Public")
-                }
-                MenuItem {
-                    text: qsTr("Unlisted")
-                }
-                MenuItem {
-                    text: qsTr("Followers-only")
-                }
-                MenuItem {
-                    text: qsTr("Direct")
-                }
-            }
+            width: panel.buttonWidth
+            property int currentIndex: 0
+            readonly property var icons: ["region", "moon", "device-lock", "mail"]
+            icon.source: "image://theme/icon-m-" + icons[currentIndex] + "?" + (pressed || privacyMenu.active ? Theme.highlightColor : Theme.primaryColor)
             anchors {
                 top: toot.bottom
                 topMargin: -Theme.paddingSmall * 1.5
                 left: btnAddVideo.right
-                right: btnSend.left
+            }
+            onClicked: privacyMenu.open(privacyMenuHolder)
+        }
+
+        // The visibility menu opens here, under the buttons
+        Item {
+            id: privacyMenuHolder
+            width: parent.width
+            height: privacyMenu.height
+            anchors.top: btnContentWarning.bottom
+        }
+
+        ContextMenu {
+            id: privacyMenu
+            MenuItem {
+                text: qsTr("Public")
+                onClicked: privacy.currentIndex = 0
+            }
+            MenuItem {
+                text: qsTr("Unlisted")
+                onClicked: privacy.currentIndex = 1
+            }
+            MenuItem {
+                text: qsTr("Followers-only")
+                onClicked: privacy.currentIndex = 2
+            }
+            MenuItem {
+                text: qsTr("Direct")
+                onClicked: privacy.currentIndex = 3
+            }
+        }
+
+        // The language of the toot, first in the row: tap to choose another
+        BackgroundItem {
+            id: btnLanguage
+            width: Math.max(panel.buttonWidth, languageBox.width + Theme.paddingMedium)
+            height: btnSend.height
+            // Far from the send button, so it is not tapped by mistake
+            anchors {
+                verticalCenter: btnSend.verticalCenter
+                left: parent.left
+                leftMargin: Theme.paddingMedium
+            }
+            Rectangle {
+                id: languageBox
+                width: languageLabel.width + 2 * Theme.paddingSmall
+                height: languageLabel.height + Theme.paddingSmall
+                radius: Theme.paddingSmall / 2
+                color: "transparent"
+                border.width: Math.max(1, Theme.paddingSmall / 4)
+                border.color: languageLabel.color
+                anchors.centerIn: parent
+            }
+            Label {
+                id: languageLabel
+                text: language.toUpperCase()
+                font.pixelSize: Theme.fontSizeExtraSmall
+                font.bold: true
+                color: btnLanguage.highlighted ? Theme.highlightColor : Theme.primaryColor
+                anchors.centerIn: parent
+            }
+            onClicked: {
+                var page = pageStack.push(Qt.resolvedUrl("LanguagePage.qml"), { current: language })
+                page.chosen.connect(function(code) {
+                    language = code
+                    Logic.setPostLanguage(code)
+                })
             }
         }
 
@@ -757,6 +818,7 @@ Page {
 
         IconButton {
             id: btnSend
+            width: panel.buttonWidth
             visible: !sending
             icon.source: "image://theme/icon-m-send?" + (pressed ? Theme.highlightColor : Theme.primaryColor)
             // A toot that is too long can be tapped: it then says why it is not sent
@@ -800,7 +862,8 @@ Page {
                             "status": toot.text,
                             "visibility": visibility[privacy.currentIndex],
                             "media_ids": media_ids,
-                            "media_attributes": media_attributes
+                            "media_attributes": media_attributes,
+                            "language": language
                         },
                         "conf": Logic.conf
                     }
@@ -829,6 +892,7 @@ Page {
                             "status": toot.text,
                             "visibility": visibility[privacy.currentIndex],
                             "media_ids": media_ids,
+                            "language": language
                         },
                         "conf": Logic.conf
                     }
@@ -870,6 +934,13 @@ Page {
         toot.cursorPosition = toot.text.length
         if (notice) sentBanner.showText(notice)
         loadMaxChars()
+        // Nothing chosen yet: start with the language set in the account on the server
+        if (!editMode && !Logic.conf.postLanguage && Logic.api) {
+            Logic.api.get("accounts/verify_credentials", [], function(data) {
+                if (data && data.source && data.source.language && !Logic.conf.postLanguage)
+                    language = data.source.language
+            })
+        }
 
         if (editMode && status_id) {
             // Fetch source text for editing
@@ -892,6 +963,8 @@ Page {
                     if (data.visibility && visibilityMap[data.visibility] !== undefined) {
                         privacy.currentIndex = visibilityMap[data.visibility]
                     }
+                    // Keep the toot's own language
+                    if (data.language) language = data.language
                     // Load existing media attachments
                     if (data.media_attachments && data.media_attachments.length > 0) {
                         console.log("Edit mode: found " + data.media_attachments.length + " attachments")

@@ -68,6 +68,7 @@ DISTFILES += qml/harbour-tooterb.qml \
     qml/pages/AddMembersPage.qml \
     qml/pages/TagStatsPage.qml \
     qml/pages/FavouritedByPage.qml \
+    qml/pages/LanguagePage.qml \
     qml/pages/components/HashtagList.qml \
     qml/pages/components/ListsList.qml \
     qml/pages/components/ProfileStat.qml \
