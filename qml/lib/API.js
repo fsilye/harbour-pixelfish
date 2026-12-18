@@ -269,7 +269,7 @@ function setFeedShown(slug, shown) {
 function updateStatus(item, extraModels) {
     var keys = ["content", "status_spoiler_text", "status_sensitive", "poll_json", "card_url",
                 "card_title", "card_description", "card_image", "card_type", "card_provider",
-                "status_mentions", "status_visibility", "status_language"]
+                "status_mentions", "status_visibility", "status_language", "status_edited_at"]
     var models = [modelTLhome, modelTLpublic, modelTLlocal, modelTLtrending, modelTLnotifications,
                   modelTLsearch, modelTLbookmarks].concat(extraModels || [])
     models.forEach(function(model) {

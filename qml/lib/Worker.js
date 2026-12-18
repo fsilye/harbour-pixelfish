@@ -999,6 +999,8 @@ function parseToot (data) {
     item['status_in_reply_to_account_id'] = data["in_reply_to_account_id"]
     item['status_reblog'] = data["reblog"] ? true : false
     item['section'] = getDate(data["created_at"])
+    // When the toot was last edited: "" when never
+    item['status_edited_at'] = (data["reblog"] ? data["reblog"]["edited_at"] : data["edited_at"]) || ""
 
     /** If Toot is a Reblog */
     if(item['status_reblog']) {

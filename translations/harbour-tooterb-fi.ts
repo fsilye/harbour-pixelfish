@@ -754,6 +754,14 @@
     </message>
 </context>
 <context>
+    <name>MiniHeader</name>
+    <message>
+        <source>edited</source>
+        <extracomment>After the time of a toot that has been edited</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>MiniStatus</name>
     <message>
         <location filename="../qml/pages/components/MiniStatus.qml" line="34"/>
