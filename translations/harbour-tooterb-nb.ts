@@ -221,6 +221,33 @@
         <source>Direct</source>
         <translation>Direkte</translation>
     </message>
+    <message>
+        <source>Could not reach the server. Your text is kept.</source>
+        <translation>Fikk ikke kontakt med serveren. Teksten din er tatt vare på.</translation>
+    </message>
+    <message>
+        <source>The server answered %1.</source>
+        <translation>Serveren svarte %1.</translation>
+    </message>
+    <message>
+        <source>Your text is kept.</source>
+        <translation>Teksten din er tatt vare på.</translation>
+    </message>
+    <message>
+        <source>No answer from the server. Your text is kept; sending it again will not post it twice.</source>
+        <translation>Ingen svar fra serveren. Teksten din er tatt vare på, og sender du den igjen, blir den ikke publisert to ganger.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n character(s) too many. Your server allows %1.</source>
+        <translation>
+            <numerusform>%n tegn for mye. Serveren din tillater %1.</numerusform>
+            <numerusform>%n tegn for mye. Serveren din tillater %1.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Conversation</source>
+        <translation>Konversasjon</translation>
+    </message>
 </context>
 <context>
     <name>CoverPage</name>

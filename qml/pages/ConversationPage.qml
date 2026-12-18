@@ -30,6 +30,17 @@ Page {
     property string quoted_account_acct: ""
     property string quoted_content: ""
     property bool openReplyPanel: false  // Set to true to auto-open reply panel
+    // Edit: the list the toot was edited from, to show the new text there
+    property var sourceModel
+    // Shown when the page opens, e.g. "Toot sent!" after a new toot
+    property string notice: ""
+    // A toot is being sent: the text stays until the server has answered
+    property bool sending: false
+    property int sendRequest: 0
+    // Sent along with a toot, so the server ignores it when it is sent again
+    property string idempotencyKey: ""
+    readonly property int tootLength: Logic.tootLength(toot.text)
+    readonly property bool tooLong: tootLength > tootMaxChar
     // this looks completely wrong
     property string status_link:
         if (status_url !== "") {
@@ -90,7 +101,95 @@ Page {
         id: worker
         source: "../lib/Worker.js"
         onMessage: {
-            //console.log(JSON.stringify(messageObject))
+            if (messageObject.request !== sendRequest || !sending) return
+            if (messageObject.action === "statuses" && messageObject.method === "POST")
+                conversationPage.posted(messageObject)
+            else if (messageObject.method === "PUT" && messageObject.action === "statuses/" + status_id)
+                conversationPage.edited(messageObject)
+        }
+    }
+
+    // The reason a toot was not sent or edited, for a banner
+    function sendError(answer) {
+        if (!answer.status)
+            return qsTr("Could not reach the server. Your text is kept.")
+        var reason = answer.error ? answer.error : qsTr("The server answered %1.").arg(answer.status)
+        if (!/[.!?]$/.test(reason)) reason += "."
+        return reason + " " + qsTr("Your text is kept.")
+    }
+
+    // A new toot or reply was posted
+    function posted(answer) {
+        sendTimeout.stop()
+        sending = false
+        if (!answer.success) {
+            sentBanner.showText(sendError(answer))
+            return
+        }
+        idempotencyKey = ""
+        warningContent.text = ""
+        toot.text = ""
+        mediaModel.clear()
+        if (type === "reply" && mdl) {
+            // A reply: show it in the thread
+            mdl.append(answer.item)
+            panel.open = false
+            myList.positionViewAtEnd()
+            sentBanner.showText(qsTr("Toot sent!"))
+        } else {
+            // A new toot: open it
+            var m = Qt.createQmlObject('import QtQuick 2.0; ListModel { dynamicRoles:true }', appWindow, 'InternalQmlObject')
+            m.append(answer.item)
+            pageStack.replace(Qt.resolvedUrl("ConversationPage.qml"), {
+                                  headerTitle: qsTr("Conversation"),
+                                  "status_id": answer.item.status_id,
+                                  "status_url": answer.item.status_url,
+                                  "status_uri": answer.item.status_uri,
+                                  "username": "@" + answer.item.account_acct,
+                                  mdl: m,
+                                  type: "reply",
+                                  notice: qsTr("Toot sent!")
+                              })
+        }
+    }
+
+    // An edited toot was saved: show the new text, and go back
+    function edited(answer) {
+        sendTimeout.stop()
+        sending = false
+        if (!answer.success) {
+            sentBanner.showText(sendError(answer))
+            return
+        }
+        if (answer.item) Logic.updateStatus(answer.item, [sourceModel, mdl])
+        pageStack.pop()
+    }
+
+    // The limit of characters per toot on the user's server
+    function loadMaxChars() {
+        if (!Logic.api) return
+        Logic.api.get("v2/instance", [], function(data) {
+            var max = data && data.configuration && data.configuration.statuses
+                      ? data.configuration.statuses.max_characters : 0
+            if (max > 0) appWindow.instanceMaxChars = max
+        }, function() {
+            // Servers without v2 (e.g. older Mastodon, Pleroma)
+            Logic.api.get("instance", [], function(data) {
+                var max = data && data.configuration && data.configuration.statuses
+                          ? data.configuration.statuses.max_characters : (data ? data.max_toot_chars : 0)
+                if (max > 0) appWindow.instanceMaxChars = max
+            })
+        })
+    }
+
+    // No answer: the toot may still have been sent. Sending again is safe,
+    // the server ignores a toot with the same idempotency key
+    Timer {
+        id: sendTimeout
+        interval: 60 * 1000
+        onTriggered: {
+            sending = false
+            sentBanner.showText(qsTr("No answer from the server. Your text is kept; sending it again will not post it twice."))
         }
     }
 
@@ -296,10 +395,11 @@ Page {
 
         Rectangle {
             id: progressBar
-            width: toot.text.length ? panel.width * (toot.text.length / tootMaxChar) : 0
+            width: toot.text.length ? panel.width * Math.min(1, tootLength / tootMaxChar) : 0
             height: Theme.itemSizeSmall * 0.08
-            color: Theme.highlightBackgroundColor
-            opacity: 0.7
+            // Red when the toot is too long
+            color: tooLong ? Theme.errorColor : Theme.highlightBackgroundColor
+            opacity: tooLong ? 1 : 0.7
             anchors {
                 left: parent.left
                 top: parent.top
@@ -648,10 +748,19 @@ Page {
             }
         }
 
+        // Sending: the server has not answered yet
+        BusyIndicator {
+            size: BusyIndicatorSize.Small
+            running: sending
+            anchors.centerIn: btnSend
+        }
+
         IconButton {
             id: btnSend
+            visible: !sending
             icon.source: "image://theme/icon-m-send?" + (pressed ? Theme.highlightColor : Theme.primaryColor)
-            enabled: (toot.text !== "" || mediaModel.count > 0) && toot.text.length < tootMaxChar && uploadProgress.width == 0 && ((Logic.getActiveAccount().type === 1 && type !== "reply") ? (mediaModel.count > 0) : true)
+            // A toot that is too long can be tapped: it then says why it is not sent
+            enabled: !sending && (toot.text !== "" || mediaModel.count > 0) && uploadProgress.width == 0 && ((Logic.getActiveAccount().type === 1 && type !== "reply") ? (mediaModel.count > 0) : true)
             anchors {
                 top: toot.bottom
                 topMargin: -Theme.paddingSmall * 1.5
@@ -659,6 +768,11 @@ Page {
                 rightMargin: Theme.paddingSmall
             }
             onClicked: {
+                if (tooLong) {
+                    sentBanner.showText(qsTr("%n character(s) too many. Your server allows %1.", "",
+                                             tootLength - tootMaxChar).arg(tootMaxChar))
+                    return
+                }
                 var visibility = ["public", "unlisted", "private", "direct"]
                 var media_ids = []
                 for (var k = 0; k < mediaModel.count; k++) {
@@ -711,8 +825,6 @@ Page {
                     msg = {
                         "action": 'statuses',
                         "method": 'POST',
-                        "model": mdl,
-                        "mode": "append",
                         "params": {
                             "status": toot.text,
                             "visibility": visibility[privacy.currentIndex],
@@ -731,15 +843,15 @@ Page {
                     msg.params['spoiler_text'] = warningContent.text
                 }
 
+                // The text is cleared when the server has answered, see posted() and edited()
+                if (!idempotencyKey)
+                    idempotencyKey = Date.now().toString(36) + Math.random().toString(36).substring(2)
+                sendRequest++
+                msg.request = sendRequest
+                msg.idempotencyKey = idempotencyKey
+                sending = true
+                sendTimeout.restart()
                 worker.sendMessage(msg)
-
-                warningContent.text = ""
-                toot.text = ""
-                mediaModel.clear()
-                sentBanner.showText(editMode ? qsTr("Toot edited!") : qsTr("Toot sent!"))
-                if (editMode) {
-                    pageStack.pop()
-                }
             }
         }
 
@@ -756,6 +868,8 @@ Page {
 
     Component.onCompleted: {
         toot.cursorPosition = toot.text.length
+        if (notice) sentBanner.showText(notice)
+        loadMaxChars()
 
         if (editMode && status_id) {
             // Fetch source text for editing
@@ -910,10 +1024,10 @@ Page {
 
         Rectangle {
             id: progressBarHiddenPanel
-            width: toot.text.length ? panel.width * (toot.text.length / tootMaxChar) : 0
+            width: toot.text.length ? panel.width * Math.min(1, tootLength / tootMaxChar) : 0
             height: Theme.itemSizeSmall * 0.08
-            color: Theme.highlightBackgroundColor
-            opacity: 0.7
+            color: tooLong ? Theme.errorColor : Theme.highlightBackgroundColor
+            opacity: tooLong ? 1 : 0.7
             anchors {
                 top: parent.top
                 left: parent.left

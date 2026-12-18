@@ -259,6 +259,7 @@ ContextMenu {
                                headerTitle: qsTr("Edit"),
                                status_id: model.status_id,
                                editMode: true,
+                               sourceModel: mdl,
                                type: "edit"
                            })
         }

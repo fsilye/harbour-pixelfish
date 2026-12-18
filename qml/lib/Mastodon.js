@@ -139,17 +139,21 @@ var mastodonAPI = function(config) {
 
         post: function (endpoint) {
             // for POST API calls
-            // an optional last argument is called with the status when the request fails
-            var postData, callback, errorCallback;
+            // an optional argument after the callback is called with the status
+            // and the server's answer when the request fails; one after that
+            // has extra request headers, e.g. { "Idempotency-Key": "..." }
+            var postData, callback, errorCallback, headers;
             // check with which arguments we're supplied
             if (typeof arguments[1] === "function") {
                 postData = {};
                 callback = arguments[1];
                 errorCallback = arguments[2];
+                headers = arguments[3];
             } else {
                 postData = arguments[1];
                 callback = arguments[2];
                 errorCallback = arguments[3];
+                headers = arguments[4];
             }
 
             var http = new XMLHttpRequest()
@@ -162,6 +166,8 @@ var mastodonAPI = function(config) {
             http.setRequestHeader("Content-Type", "application/json");
             http.setRequestHeader("Content-length", params.length);
             http.setRequestHeader("Connection", "close");
+            for (var h in headers || {})
+                http.setRequestHeader(h, headers[h]);
 
             http.onreadystatechange = function() { // Call a function when the state changes.
                 if (http.readyState === 4) {
@@ -170,7 +176,7 @@ var mastodonAPI = function(config) {
                         callback(JSON.parse(http.response),http.status)
                     } else {
                         if (debug) console.log("error: " + http.status)
-                        if (errorCallback) errorCallback(http.status)
+                        if (errorCallback) errorCallback(http.status, http.responseText)
                     }
                 }
             }
@@ -235,7 +241,7 @@ var mastodonAPI = function(config) {
                         }
                     } else {
                         if (debug) console.log("PUT error: " + http.status);
-                        callback(null, http.status);
+                        callback(null, http.status, http.responseText);
                     }
                 }
             };

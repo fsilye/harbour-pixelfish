@@ -363,14 +363,40 @@ WorkerScript.onMessage = function(msg) {
     /** PUT statuses (edit) */
 
     if (msg.method === "PUT"){
-        API.put(msg.action, msg.params, function(data, status) {
+        API.put(msg.action, msg.params, function(data, status, answer) {
+            var edited = status === 200 && data && data.id && /^statuses\/[^\/]+$/.test(msg.action)
             WorkerScript.sendMessage({
                 'action': msg.action,
                 'method': 'PUT',
+                'request': msg.request,
                 'success': status === 200,
+                'status': status,
+                'error': serverError(answer),
+                // An edited toot, as the lists show it
+                'item': edited ? parseToot(data) : null,
                 'data': data
             });
         });
+        return;
+    }
+
+    /*
+    * POST statuses: a new toot or reply. The answer has the toot as the
+    * lists show it, or the server's reason when it was not posted. The same
+    * msg.idempotencyKey makes the server ignore a toot sent twice.
+    */
+
+    if (msg.method === "POST" && msg.action === "statuses") {
+        var sHeaders = msg.idempotencyKey ? { "Idempotency-Key": msg.idempotencyKey } : {}
+        API.post("statuses", msg.params, function(data) {
+            var posted = parseToot(data)
+            posted['id'] = posted['status_id']
+            WorkerScript.sendMessage({ 'action': msg.action, 'method': 'POST', 'request': msg.request,
+                                       'success': true, 'item': posted })
+        }, function(status, answer) {
+            WorkerScript.sendMessage({ 'action': msg.action, 'method': 'POST', 'request': msg.request,
+                                       'success': false, 'status': status, 'error': serverError(answer) })
+        }, sHeaders)
         return;
     }
 
@@ -764,6 +790,16 @@ function findDuplicate(arr,val) {
             }
         }
         return false;
+}
+
+/* The reason the server gave for a failed request ("error" in its answer), or "" */
+function serverError(answer) {
+    try {
+        var data = JSON.parse(answer)
+        return data && data.error ? String(data.error) : ""
+    } catch (e) {
+        return ""
+    }
 }
 
 /* Function: Get Account Data */

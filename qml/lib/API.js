@@ -262,6 +262,38 @@ function setFeedShown(slug, shown) {
     saveData()
 }
 
+/*
+ * Shows an edited toot (item, from parseToot) in the lists: the timelines
+ * here and the extra models given, e.g. the list the toot was edited from.
+ */
+function updateStatus(item, extraModels) {
+    var keys = ["content", "status_spoiler_text", "status_sensitive", "poll_json", "card_url",
+                "card_title", "card_description", "card_image", "card_type", "card_provider",
+                "status_mentions", "status_visibility"]
+    var models = [modelTLhome, modelTLpublic, modelTLlocal, modelTLtrending, modelTLnotifications,
+                  modelTLsearch, modelTLbookmarks].concat(extraModels || [])
+    models.forEach(function(model) {
+        if (!model || typeof model.count === "undefined") return
+        for (var i = 0; i < model.count; i++) {
+            if (String(model.get(i).status_id) !== String(item.status_id)) continue
+            for (var k = 0; k < keys.length; k++)
+                if (typeof item[keys[k]] !== "undefined") model.setProperty(i, keys[k], item[keys[k]])
+            model.setProperty(i, "attachments", item.attachments || [])
+        }
+    })
+}
+
+/*
+ * The length of a toot as Mastodon counts it: a link counts as 23
+ * characters, and @user@server as @user.
+ */
+function tootLength(text) {
+    return String(text || "")
+        .replace(/https?:\/\/[^\s]+/g, "xxxxxxxxxxxxxxxxxxxxxxx")
+        .replace(/(^|[^\w])@(\w+)@[\w.-]+\w/g, "$1@$2")
+        .length
+}
+
 function clearModels() {
     [modelTLhome, modelTLpublic, modelTLlocal, modelTLnotifications, modelTLsearch, modelTLbookmarks]
         .forEach(function(m) { m.clear() })
