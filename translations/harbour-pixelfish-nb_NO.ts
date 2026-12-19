@@ -586,10 +586,6 @@ Pixelfed er et fritt, åpent og reklamefritt nettverk for å dele bilder. Det er
         <translation>Innstillinger</translation>
     </message>
     <message>
-        <source>New Toot</source>
-        <translation>Ny toot</translation>
-    </message>
-    <message>
         <source>Reload</source>
         <translation>Last på nytt</translation>
     </message>
@@ -608,6 +604,10 @@ Pixelfed er et fritt, åpent og reklamefritt nettverk for å dele bilder. Det er
     <message>
         <source>Follow #%1</source>
         <translation>Følg #%1</translation>
+    </message>
+    <message>
+        <source>New post</source>
+        <translation>Ny post</translation>
     </message>
 </context>
 <context>

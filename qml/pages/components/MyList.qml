@@ -15,7 +15,7 @@ SilicaListView {
     // using list type should also help
     // Tag search mode: set on the search result views (#tag and word
     // searches both render a tag timeline). Exposes "Follow #tag" and
-    // hides the "New Toot" / "Open in Browser" menu items.
+    // hides the "New post" / "Open in Browser" menu items.
     property bool isTagSearch: false
     // Whether the current account follows the tag shown by this timeline
     property bool tagFollowing: false
@@ -156,7 +156,7 @@ SilicaListView {
                 }
             }
             MenuItem {
-                text: qsTr("New Toot")
+                text: qsTr("New post")
                     visible: !myList.isTagSearch
                 onClicked: {
                     pageStack.push(Qt.resolvedUrl("../NewPostPage.qml"))

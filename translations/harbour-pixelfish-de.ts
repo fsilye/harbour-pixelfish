@@ -584,10 +584,6 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         <translation>Einstellungen</translation>
     </message>
     <message>
-        <source>New Toot</source>
-        <translation>Neuer Toot</translation>
-    </message>
-    <message>
         <source>Reload</source>
         <translation>Neu laden</translation>
     </message>
@@ -606,6 +602,10 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     <message>
         <source>Follow #%1</source>
         <translation>Folgen #%1</translation>
+    </message>
+    <message>
+        <source>New post</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

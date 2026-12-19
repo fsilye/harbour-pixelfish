@@ -728,8 +728,8 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     </message>
     <message>
         <location filename="../qml/pages/components/MyList.qml" line="159"/>
-        <source>New Toot</source>
-        <translation>Uusi viesti</translation>
+        <source>New post</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/components/MyList.qml" line="176"/>
@@ -1277,99 +1277,99 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
 <context>
     <name>ProfilePage</name>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="285"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="313"/>
         <source>Followers</source>
         <extracomment>Will show as: &quot;35 Followers&quot;</extracomment>
         <translation>Seuraajat</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="292"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="320"/>
         <source>Following</source>
         <extracomment>Will show as: &quot;23 Following&quot;</extracomment>
         <translation>Seuraa</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="345"/>
-        <location filename="../qml/pages/ProfilePage.qml" line="348"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="373"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="376"/>
         <source>Mention</source>
         <translation>Maininta</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="334"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="362"/>
         <source>Unfollow</source>
         <extracomment>Is a button. Keep it as short as possible.</extracomment>
         <translation>Lopeta seuraaminen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="186"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="214"/>
         <source>Conversation</source>
         <translation type="unfinished">Keskustelu</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="222"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="250"/>
         <source>Open in Browser</source>
         <translation type="unfinished">Avaa selaimessa</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="245"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="273"/>
         <source>Reload</source>
         <translation type="unfinished">Lataa uudelleen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="278"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="306"/>
         <source>Posts</source>
         <extracomment>Will show as: &quot;115 Posts&quot;</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="316"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="344"/>
         <source>Joined %1</source>
         <extracomment>Below the about text. Will show as: &quot;Joined 2022&quot;</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="318"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="346"/>
         <source>Follows you</source>
         <extracomment>Below the about text, when this account follows the user</extracomment>
         <translation type="unfinished">Seuraa sinua</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="336"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="364"/>
         <source>Requested</source>
         <extracomment>Is a button. Keep it as short as possible.</extracomment>
         <translation>Pyydetty</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="338"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="366"/>
         <source>Follow</source>
         <extracomment>Is a button. Keep it as short as possible.</extracomment>
         <translation>Seuraa</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="481"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="505"/>
         <source>No posts yet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="239"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="267"/>
         <source>Unmute</source>
         <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Poista mykistys</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="241"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="269"/>
         <source>Mute</source>
         <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Mykistä</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="230"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="258"/>
         <source>Unblock</source>
         <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Poista estäminen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="232"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="260"/>
         <source>Block</source>
         <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Estä</translation>
