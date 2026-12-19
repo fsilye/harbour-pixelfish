@@ -446,9 +446,10 @@ WorkerScript.onMessage = function(msg) {
         return;
     }
 
-    /** GET: Discover, the photos people like most (Pixelfed v1.1). Only
-     *  posts with a picture or a video are kept */
-    if (msg.mode === "discover") {
+    /** GET: posts as a plain list, e.g. Discover's most liked photos or the
+     *  posts in a collection (Pixelfed v1.1). Only posts with a picture or
+     *  a video are kept */
+    if (msg.mode === "discover" || msg.mode === "mediaPosts") {
         API.get(msg.action, msg.params, function(data) {
             var count = 0
             for (var di = 0; Array.isArray(data) && di < data.length; di++) {

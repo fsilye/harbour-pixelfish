@@ -19,6 +19,7 @@ SilicaGridView {
         { icon: "image://theme/icon-m-website?", slug: "federated", name: "Federated" },
         { icon: "../../images/icon-m-bookmark.svg?", slug: "bookmarks", name: "Bookmarks" },
         { icon: "../../images/icon-m-hashtag.svg?", slug: "hashtags", name: "Hashtags" },
+        { icon: "image://theme/icon-m-media-albums?", slug: "collections", name: "Collections" },
         { icon: "image://theme/icon-m-search?", slug: "search", name: "Discover" }
     ]
 

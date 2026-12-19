@@ -5,6 +5,12 @@
 var debug = false;
 var mastodonAPI = function(config) {
     var apiBase = config.instance + "/api/v1/";
+    // v2/ and Pixelfed's own v1.1/ endpoints are not under /api/v1/
+    var urlFor = function(endpoint) {
+        return endpoint.indexOf("v2/") === 0 || endpoint.indexOf("v1.1/") === 0
+                ? config.instance + "/api/" + endpoint
+                : apiBase + endpoint
+    }
     return {
         setConfig: function (key, value) {
             // modify initial config afterwards
@@ -104,10 +110,7 @@ var mastodonAPI = function(config) {
             // ajax function
             var http = new XMLHttpRequest()
 
-            // Support v2 endpoints, and Pixelfed's own v1.1, by checking prefix
-            var url = endpoint.indexOf("v2/") === 0 || endpoint.indexOf("v1.1/") === 0
-                ? config.instance + "/api/" + endpoint
-                : apiBase + endpoint;
+            var url = urlFor(endpoint);
 
             if (debug) console.log(apiBase + endpoint + queryStringAppend)
             http.open("GET", url + queryStringAppend, true);
@@ -157,7 +160,7 @@ var mastodonAPI = function(config) {
             }
 
             var http = new XMLHttpRequest()
-            var url = apiBase + endpoint;
+            var url = urlFor(endpoint);
             var params = JSON.stringify(postData);
             http.open("POST", url, true);
 
@@ -197,7 +200,7 @@ var mastodonAPI = function(config) {
         delete: function (endpoint, callback) {
             // for DELETE API calls
             var http = new XMLHttpRequest();
-            http.open("DELETE", apiBase + endpoint, true);
+            http.open("DELETE", urlFor(endpoint), true);
 
             http.setRequestHeader("Authorization", "Bearer " + config.api_user_token);
             http.setRequestHeader("Content-Type", "application/json");

@@ -191,6 +191,253 @@
     </message>
 </context>
 <context>
+    <name>CollectionEditPage</name>
+    <message>
+        <source>Edit collection</source>
+        <extracomment>The heading of the dialog to edit a collection</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <extracomment>The title of a collection</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <extracomment>The description of a collection</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Visible to</source>
+        <extracomment>Who sees a collection</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Everyone</source>
+        <extracomment>A collection everyone sees</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Followers only</source>
+        <extracomment>A collection only followers see</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Draft</source>
+        <extracomment>A collection that is not published</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <extracomment>Saves the changes to a collection</extracomment>
+        <translation type="unfinished">Zapisz</translation>
+    </message>
+    <message>
+        <source>The changes could not be saved</source>
+        <extracomment>Saving the changes to a collection failed</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CollectionPage</name>
+    <message>
+        <source>Conversation</source>
+        <translation type="unfinished">Rozmowa</translation>
+    </message>
+    <message>
+        <source>The last post of a collection cannot be taken out</source>
+        <extracomment>A collection&apos;s last post cannot be taken out of it</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The post could not be taken out</source>
+        <extracomment>Taking a post out of a collection failed</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The collection could not be deleted</source>
+        <extracomment>Deleting a collection failed</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <extracomment>Pulley menu of a collection</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <extracomment>Pulley menu of a collection</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deleting the collection</source>
+        <extracomment>While a collection is about to be deleted</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copy link</source>
+        <extracomment>Pulley menu of a collection</extracomment>
+        <translation type="unfinished">Kopiuj link</translation>
+    </message>
+    <message>
+        <source>Link copied</source>
+        <extracomment>The link to a collection is copied</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open in browser</source>
+        <extracomment>Pulley menu of a collection</extracomment>
+        <translation type="unfinished">Otwórz w przeglądarce</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation type="unfinished">Odśwież</translation>
+    </message>
+    <message>
+        <source>Untitled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n post(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Draft</source>
+        <extracomment>A collection that is not published</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Followers only</source>
+        <extracomment>A collection only followers see</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Taking the post out</source>
+        <extracomment>While a post is about to be taken out of a collection</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No posts to show</source>
+        <extracomment>A collection with no posts to show</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CollectionPickerPage</name>
+    <message>
+        <source>The last post of a collection cannot be taken out</source>
+        <extracomment>A collection&apos;s last post cannot be taken out of it</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The collection could not be changed</source>
+        <extracomment>Putting a post in a collection, or taking it out, failed</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New collection</source>
+        <extracomment>Opens the server&apos;s web page to make a collection</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation type="unfinished">Odśwież</translation>
+    </message>
+    <message>
+        <source>Add to collection</source>
+        <extracomment>The heading of the page to put a post in collections</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose the collections for this post</source>
+        <extracomment>Above the list of the user&apos;s collections, to put a post in</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Untitled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n post(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Could not load collections</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No collections yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pull down to make one on your server&apos;s web page</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CollectionsList</name>
+    <message>
+        <source>Collections</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New collection</source>
+        <extracomment>Opens the server&apos;s web page to make a collection</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation type="unfinished">Odśwież</translation>
+    </message>
+    <message>
+        <source>Untitled</source>
+        <extracomment>A collection with no title</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n post(s)</source>
+        <extracomment>Under a collection: how many posts it has</extracomment>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>draft</source>
+        <extracomment>Under a collection that is not published</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>followers only</source>
+        <extracomment>Under a collection only followers see</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not load collections</source>
+        <extracomment>The collections could not be fetched</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No collections yet</source>
+        <extracomment>The user has no collections</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pull down to make one on your server&apos;s web page</source>
+        <extracomment>Hint when the user has no collections</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ConversationPage</name>
     <message>
         <source>Copy Link to Clipboard</source>
@@ -1531,6 +1778,11 @@ Button in a follow request. Keep it short</extracomment>
         <source>Discover</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Collections</source>
+        <extracomment>The tab with the user&apos;s collections of posts</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>TootActionMenu</name>
@@ -1581,6 +1833,11 @@ Button in a follow request. Keep it short</extracomment>
     <message>
         <source>Mention</source>
         <translation type="unfinished">Wzmianka</translation>
+    </message>
+    <message>
+        <source>Add to collection</source>
+        <extracomment>In the menu of the user&apos;s own post</extracomment>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

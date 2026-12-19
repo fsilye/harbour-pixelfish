@@ -45,6 +45,10 @@ DISTFILES += qml/harbour-pixelfish.qml \
     qml/pages/ConversationPage.qml \
     qml/pages/ProfilePage.qml \
     qml/pages/AccountListPage.qml \
+    qml/pages/CollectionPage.qml \
+    qml/pages/CollectionEditPage.qml \
+    qml/pages/CollectionPickerPage.qml \
+    qml/pages/components/CollectionsList.qml \
     qml/pages/SettingsPage.qml \
     qml/pages/components/HoldInteractionHint.qml \
     qml/pages/components/InfoBanner.qml \

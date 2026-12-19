@@ -55,6 +55,16 @@ ApplicationWindow {
     property bool newNotifications: false
     // A hashtag was followed or unfollowed: the Hashtags tab reloads
     signal followedTagsChanged()
+    // A collection was changed, deleted or got a post: the Collections tab reloads
+    signal collectionsChanged()
+
+    // The user's server, for its web pages (e.g. a new collection)
+    function serverUrl(path) {
+        var a = Logic.getActiveAccount()
+        var base = String(a.instance || "")
+        if (base !== "" && base.indexOf("http") !== 0) base = "https://" + base
+        return base.replace(/\/$/, "") + path
+    }
 
     // The app was in the background: a tap on the cover brings it back
     property bool wasInBackground: false

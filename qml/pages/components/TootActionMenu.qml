@@ -244,6 +244,39 @@ ContextMenu {
     }
 
     MenuItem {
+        id: altCollection
+        // The user's own photos and videos can be put in their collections
+        visible: {
+            if (model.type === "follow") return false
+            if (typeof model.attachments === "undefined" || !model.attachments || !model.attachments.count) return false
+            var activeAccount = Logic.conf.accounts && Logic.conf.accounts[Logic.conf.activeAccount]
+            if (!activeAccount || !activeAccount.userInfo) return false
+            var myUsername = activeAccount.userInfo.account_username
+            return model.account_acct === myUsername || model.account_username === myUsername
+        }
+        //: In the menu of the user's own post
+        text: qsTr("Add to collection")
+        onClicked: {
+            var a = model.attachments.get(0)
+            pageStack.push(Qt.resolvedUrl("../CollectionPickerPage.qml"), {
+                               "statusId": String(model.status_id),
+                               "preview": a ? String(a.preview_url || a.url || "") : ""
+                           })
+        }
+
+        Icon {
+            source: "image://theme/icon-m-media-albums?" + Theme.highlightColor
+            width: Theme.iconSizeSmall
+            height: width
+            anchors {
+                left: parent.left
+                leftMargin: Theme.horizontalPageMargin
+                verticalCenter: parent.verticalCenter
+            }
+        }
+    }
+
+    MenuItem {
         id: altEdit
         // Only show for user's own posts
         visible: {

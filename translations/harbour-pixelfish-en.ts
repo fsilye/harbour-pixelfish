@@ -191,6 +191,250 @@
     </message>
 </context>
 <context>
+    <name>CollectionEditPage</name>
+    <message>
+        <source>Edit collection</source>
+        <extracomment>The heading of the dialog to edit a collection</extracomment>
+        <translation>Edit collection</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <extracomment>The title of a collection</extracomment>
+        <translation>Title</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <extracomment>The description of a collection</extracomment>
+        <translation>Description</translation>
+    </message>
+    <message>
+        <source>Visible to</source>
+        <extracomment>Who sees a collection</extracomment>
+        <translation>Visible to</translation>
+    </message>
+    <message>
+        <source>Everyone</source>
+        <extracomment>A collection everyone sees</extracomment>
+        <translation>Everyone</translation>
+    </message>
+    <message>
+        <source>Followers only</source>
+        <extracomment>A collection only followers see</extracomment>
+        <translation>Followers only</translation>
+    </message>
+    <message>
+        <source>Draft</source>
+        <extracomment>A collection that is not published</extracomment>
+        <translation>Draft</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <extracomment>Saves the changes to a collection</extracomment>
+        <translation>Save</translation>
+    </message>
+    <message>
+        <source>The changes could not be saved</source>
+        <extracomment>Saving the changes to a collection failed</extracomment>
+        <translation>The changes could not be saved</translation>
+    </message>
+</context>
+<context>
+    <name>CollectionPage</name>
+    <message>
+        <source>Conversation</source>
+        <translation>Conversation</translation>
+    </message>
+    <message>
+        <source>The last post of a collection cannot be taken out</source>
+        <extracomment>A collection&apos;s last post cannot be taken out of it</extracomment>
+        <translation>The last post of a collection cannot be taken out</translation>
+    </message>
+    <message>
+        <source>The post could not be taken out</source>
+        <extracomment>Taking a post out of a collection failed</extracomment>
+        <translation>The post could not be taken out</translation>
+    </message>
+    <message>
+        <source>The collection could not be deleted</source>
+        <extracomment>Deleting a collection failed</extracomment>
+        <translation>The collection could not be deleted</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <extracomment>Pulley menu of a collection</extracomment>
+        <translation>Edit</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <extracomment>Pulley menu of a collection</extracomment>
+        <translation>Delete</translation>
+    </message>
+    <message>
+        <source>Deleting the collection</source>
+        <extracomment>While a collection is about to be deleted</extracomment>
+        <translation>Deleting the collection</translation>
+    </message>
+    <message>
+        <source>Copy link</source>
+        <extracomment>Pulley menu of a collection</extracomment>
+        <translation>Copy link</translation>
+    </message>
+    <message>
+        <source>Link copied</source>
+        <extracomment>The link to a collection is copied</extracomment>
+        <translation>Link copied</translation>
+    </message>
+    <message>
+        <source>Open in browser</source>
+        <extracomment>Pulley menu of a collection</extracomment>
+        <translation>Open in browser</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Reload</translation>
+    </message>
+    <message>
+        <source>Untitled</source>
+        <translation>Untitled</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n post(s)</source>
+        <translation>
+           <numerusform>%n post</numerusform>
+           <numerusform>%n posts</numerusform>
+       </translation>
+    </message>
+    <message>
+        <source>Draft</source>
+        <extracomment>A collection that is not published</extracomment>
+        <translation>Draft</translation>
+    </message>
+    <message>
+        <source>Followers only</source>
+        <extracomment>A collection only followers see</extracomment>
+        <translation>Followers only</translation>
+    </message>
+    <message>
+        <source>Taking the post out</source>
+        <extracomment>While a post is about to be taken out of a collection</extracomment>
+        <translation>Taking the post out</translation>
+    </message>
+    <message>
+        <source>No posts to show</source>
+        <extracomment>A collection with no posts to show</extracomment>
+        <translation>No posts to show</translation>
+    </message>
+</context>
+<context>
+    <name>CollectionPickerPage</name>
+    <message>
+        <source>The last post of a collection cannot be taken out</source>
+        <extracomment>A collection&apos;s last post cannot be taken out of it</extracomment>
+        <translation>The last post of a collection cannot be taken out</translation>
+    </message>
+    <message>
+        <source>The collection could not be changed</source>
+        <extracomment>Putting a post in a collection, or taking it out, failed</extracomment>
+        <translation>The collection could not be changed</translation>
+    </message>
+    <message>
+        <source>New collection</source>
+        <extracomment>Opens the server&apos;s web page to make a collection</extracomment>
+        <translation>New collection</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Reload</translation>
+    </message>
+    <message>
+        <source>Add to collection</source>
+        <extracomment>The heading of the page to put a post in collections</extracomment>
+        <translation>Add to collection</translation>
+    </message>
+    <message>
+        <source>Choose the collections for this post</source>
+        <extracomment>Above the list of the user&apos;s collections, to put a post in</extracomment>
+        <translation>Choose the collections for this post</translation>
+    </message>
+    <message>
+        <source>Untitled</source>
+        <translation>Untitled</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n post(s)</source>
+        <translation>
+           <numerusform>%n post</numerusform>
+           <numerusform>%n posts</numerusform>
+       </translation>
+    </message>
+    <message>
+        <source>Could not load collections</source>
+        <translation>Could not load collections</translation>
+    </message>
+    <message>
+        <source>No collections yet</source>
+        <translation>No collections yet</translation>
+    </message>
+    <message>
+        <source>Pull down to make one on your server&apos;s web page</source>
+        <translation>Pull down to make one on your server&apos;s web page</translation>
+    </message>
+</context>
+<context>
+    <name>CollectionsList</name>
+    <message>
+        <source>Collections</source>
+        <translation>Collections</translation>
+    </message>
+    <message>
+        <source>New collection</source>
+        <extracomment>Opens the server&apos;s web page to make a collection</extracomment>
+        <translation>New collection</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Reload</translation>
+    </message>
+    <message>
+        <source>Untitled</source>
+        <extracomment>A collection with no title</extracomment>
+        <translation>Untitled</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n post(s)</source>
+        <extracomment>Under a collection: how many posts it has</extracomment>
+        <translation>
+           <numerusform>%n post</numerusform>
+           <numerusform>%n posts</numerusform>
+       </translation>
+    </message>
+    <message>
+        <source>draft</source>
+        <extracomment>Under a collection that is not published</extracomment>
+        <translation>draft</translation>
+    </message>
+    <message>
+        <source>followers only</source>
+        <extracomment>Under a collection only followers see</extracomment>
+        <translation>followers only</translation>
+    </message>
+    <message>
+        <source>Could not load collections</source>
+        <extracomment>The collections could not be fetched</extracomment>
+        <translation>Could not load collections</translation>
+    </message>
+    <message>
+        <source>No collections yet</source>
+        <extracomment>The user has no collections</extracomment>
+        <translation>No collections yet</translation>
+    </message>
+    <message>
+        <source>Pull down to make one on your server&apos;s web page</source>
+        <extracomment>Hint when the user has no collections</extracomment>
+        <translation>Pull down to make one on your server&apos;s web page</translation>
+    </message>
+</context>
+<context>
     <name>ConversationPage</name>
     <message>
         <source>Copy Link to Clipboard</source>
@@ -1524,6 +1768,11 @@ Button in a follow request. Keep it short</extracomment>
         <source>Discover</source>
         <translation>Discover</translation>
     </message>
+    <message>
+        <source>Collections</source>
+        <extracomment>The tab with the user&apos;s collections of posts</extracomment>
+        <translation>Collections</translation>
+    </message>
 </context>
 <context>
     <name>TootActionMenu</name>
@@ -1574,6 +1823,11 @@ Button in a follow request. Keep it short</extracomment>
     <message>
         <source>Mention</source>
         <translation>Mention</translation>
+    </message>
+    <message>
+        <source>Add to collection</source>
+        <extracomment>In the menu of the user&apos;s own post</extracomment>
+        <translation>Add to collection</translation>
     </message>
 </context>
 <context>

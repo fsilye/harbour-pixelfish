@@ -143,6 +143,8 @@ Page {
                     { "slug": "federated", "name": qsTr("Federated"), "icon": "image://theme/icon-m-website" },
                     { "slug": "bookmarks", "name": qsTr("Bookmarks"), "icon": "../images/icon-m-bookmark.svg" },
                     { "slug": "hashtags", "name": qsTr("Hashtags"), "icon": "../images/icon-m-hashtag.svg" },
+                    //: The tab with the user's collections of posts
+                    { "slug": "collections", "name": qsTr("Collections"), "icon": "image://theme/icon-m-media-albums" },
                     { "slug": "search", "name": qsTr("Discover"), "icon": "image://theme/icon-m-search" }
                 ]
 

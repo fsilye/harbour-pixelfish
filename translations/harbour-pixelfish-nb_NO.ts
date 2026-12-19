@@ -191,6 +191,250 @@
     </message>
 </context>
 <context>
+    <name>CollectionEditPage</name>
+    <message>
+        <source>Edit collection</source>
+        <extracomment>The heading of the dialog to edit a collection</extracomment>
+        <translation>Endre samling</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <extracomment>The title of a collection</extracomment>
+        <translation>Tittel</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <extracomment>The description of a collection</extracomment>
+        <translation>Beskrivelse</translation>
+    </message>
+    <message>
+        <source>Visible to</source>
+        <extracomment>Who sees a collection</extracomment>
+        <translation>Synlig for</translation>
+    </message>
+    <message>
+        <source>Everyone</source>
+        <extracomment>A collection everyone sees</extracomment>
+        <translation>Alle</translation>
+    </message>
+    <message>
+        <source>Followers only</source>
+        <extracomment>A collection only followers see</extracomment>
+        <translation>Bare følgere</translation>
+    </message>
+    <message>
+        <source>Draft</source>
+        <extracomment>A collection that is not published</extracomment>
+        <translation>Utkast</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <extracomment>Saves the changes to a collection</extracomment>
+        <translation>Lagre</translation>
+    </message>
+    <message>
+        <source>The changes could not be saved</source>
+        <extracomment>Saving the changes to a collection failed</extracomment>
+        <translation>Endringene kunne ikke lagres</translation>
+    </message>
+</context>
+<context>
+    <name>CollectionPage</name>
+    <message>
+        <source>Conversation</source>
+        <translation>Konversasjon</translation>
+    </message>
+    <message>
+        <source>The last post of a collection cannot be taken out</source>
+        <extracomment>A collection&apos;s last post cannot be taken out of it</extracomment>
+        <translation>Den siste posten i en samling kan ikke tas ut</translation>
+    </message>
+    <message>
+        <source>The post could not be taken out</source>
+        <extracomment>Taking a post out of a collection failed</extracomment>
+        <translation>Posten kunne ikke tas ut</translation>
+    </message>
+    <message>
+        <source>The collection could not be deleted</source>
+        <extracomment>Deleting a collection failed</extracomment>
+        <translation>Samlingen kunne ikke slettes</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <extracomment>Pulley menu of a collection</extracomment>
+        <translation>Endre</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <extracomment>Pulley menu of a collection</extracomment>
+        <translation>Slett</translation>
+    </message>
+    <message>
+        <source>Deleting the collection</source>
+        <extracomment>While a collection is about to be deleted</extracomment>
+        <translation>Sletter samlingen</translation>
+    </message>
+    <message>
+        <source>Copy link</source>
+        <extracomment>Pulley menu of a collection</extracomment>
+        <translation>Kopier lenken</translation>
+    </message>
+    <message>
+        <source>Link copied</source>
+        <extracomment>The link to a collection is copied</extracomment>
+        <translation>Lenken er kopiert</translation>
+    </message>
+    <message>
+        <source>Open in browser</source>
+        <extracomment>Pulley menu of a collection</extracomment>
+        <translation>Åpne i nettleseren</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Last på nytt</translation>
+    </message>
+    <message>
+        <source>Untitled</source>
+        <translation>Uten tittel</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n post(s)</source>
+        <translation>
+           <numerusform>%n post</numerusform>
+           <numerusform>%n poster</numerusform>
+       </translation>
+    </message>
+    <message>
+        <source>Draft</source>
+        <extracomment>A collection that is not published</extracomment>
+        <translation>Utkast</translation>
+    </message>
+    <message>
+        <source>Followers only</source>
+        <extracomment>A collection only followers see</extracomment>
+        <translation>Bare følgere</translation>
+    </message>
+    <message>
+        <source>Taking the post out</source>
+        <extracomment>While a post is about to be taken out of a collection</extracomment>
+        <translation>Tar posten ut</translation>
+    </message>
+    <message>
+        <source>No posts to show</source>
+        <extracomment>A collection with no posts to show</extracomment>
+        <translation>Ingen poster å vise</translation>
+    </message>
+</context>
+<context>
+    <name>CollectionPickerPage</name>
+    <message>
+        <source>The last post of a collection cannot be taken out</source>
+        <extracomment>A collection&apos;s last post cannot be taken out of it</extracomment>
+        <translation>Den siste posten i en samling kan ikke tas ut</translation>
+    </message>
+    <message>
+        <source>The collection could not be changed</source>
+        <extracomment>Putting a post in a collection, or taking it out, failed</extracomment>
+        <translation>Samlingen kunne ikke endres</translation>
+    </message>
+    <message>
+        <source>New collection</source>
+        <extracomment>Opens the server&apos;s web page to make a collection</extracomment>
+        <translation>Ny samling</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Last på nytt</translation>
+    </message>
+    <message>
+        <source>Add to collection</source>
+        <extracomment>The heading of the page to put a post in collections</extracomment>
+        <translation>Legg til i samling</translation>
+    </message>
+    <message>
+        <source>Choose the collections for this post</source>
+        <extracomment>Above the list of the user&apos;s collections, to put a post in</extracomment>
+        <translation>Velg samlingene for denne posten</translation>
+    </message>
+    <message>
+        <source>Untitled</source>
+        <translation>Uten tittel</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n post(s)</source>
+        <translation>
+           <numerusform>%n post</numerusform>
+           <numerusform>%n poster</numerusform>
+       </translation>
+    </message>
+    <message>
+        <source>Could not load collections</source>
+        <translation>Kunne ikke hente samlingene</translation>
+    </message>
+    <message>
+        <source>No collections yet</source>
+        <translation>Ingen samlinger ennå</translation>
+    </message>
+    <message>
+        <source>Pull down to make one on your server&apos;s web page</source>
+        <translation>Trekk ned for å lage en på serverens nettside</translation>
+    </message>
+</context>
+<context>
+    <name>CollectionsList</name>
+    <message>
+        <source>Collections</source>
+        <translation>Samlinger</translation>
+    </message>
+    <message>
+        <source>New collection</source>
+        <extracomment>Opens the server&apos;s web page to make a collection</extracomment>
+        <translation>Ny samling</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Last på nytt</translation>
+    </message>
+    <message>
+        <source>Untitled</source>
+        <extracomment>A collection with no title</extracomment>
+        <translation>Uten tittel</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n post(s)</source>
+        <extracomment>Under a collection: how many posts it has</extracomment>
+        <translation>
+           <numerusform>%n post</numerusform>
+           <numerusform>%n poster</numerusform>
+       </translation>
+    </message>
+    <message>
+        <source>draft</source>
+        <extracomment>Under a collection that is not published</extracomment>
+        <translation>utkast</translation>
+    </message>
+    <message>
+        <source>followers only</source>
+        <extracomment>Under a collection only followers see</extracomment>
+        <translation>bare følgere</translation>
+    </message>
+    <message>
+        <source>Could not load collections</source>
+        <extracomment>The collections could not be fetched</extracomment>
+        <translation>Kunne ikke hente samlingene</translation>
+    </message>
+    <message>
+        <source>No collections yet</source>
+        <extracomment>The user has no collections</extracomment>
+        <translation>Ingen samlinger ennå</translation>
+    </message>
+    <message>
+        <source>Pull down to make one on your server&apos;s web page</source>
+        <extracomment>Hint when the user has no collections</extracomment>
+        <translation>Trekk ned for å lage en på serverens nettside</translation>
+    </message>
+</context>
+<context>
     <name>ConversationPage</name>
     <message>
         <source>Copy Link to Clipboard</source>
@@ -1524,6 +1768,11 @@ Button in a follow request. Keep it short</extracomment>
         <source>Discover</source>
         <translation>Utforsk</translation>
     </message>
+    <message>
+        <source>Collections</source>
+        <extracomment>The tab with the user&apos;s collections of posts</extracomment>
+        <translation>Samlinger</translation>
+    </message>
 </context>
 <context>
     <name>TootActionMenu</name>
@@ -1574,6 +1823,11 @@ Button in a follow request. Keep it short</extracomment>
     <message>
         <source>Mention</source>
         <translation>Nevn</translation>
+    </message>
+    <message>
+        <source>Add to collection</source>
+        <extracomment>In the menu of the user&apos;s own post</extracomment>
+        <translation>Legg til i samling</translation>
     </message>
 </context>
 <context>
