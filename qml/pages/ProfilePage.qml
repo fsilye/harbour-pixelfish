@@ -156,234 +156,342 @@ Page {
         }
     }
 
+    // Grid of pictures, or the posts as a list
+    property bool gridMode: true
+    // The user's own profile: no follow, mention, mute or block
+    readonly property bool isMe: user_id !== "" && Logic.getActiveAccount()
+                                 && String(Logic.getActiveAccount().accountId) === String(user_id)
+
+    function send(action) {
+        worker.sendMessage({
+            'method'    : 'POST',
+            'params'    : [],
+            'action'    : "accounts/" + user_id + action,
+            'conf'      : Logic.conf
+        })
+    }
+
+    function refresh() {
+        if (user_id === "") return
+        loadAccount()
+        list.loadData("prepend")
+    }
+
+    // Opens one post from the grid, as a tap on it in the list does
+    function openPost(index) {
+        var item = list.mdl.get(index)
+        var m = Qt.createQmlObject('import QtQuick 2.0; ListModel { dynamicRoles:true }', Qt.application, 'InternalQmlObject')
+        m.append(item)
+        pageStack.push(Qt.resolvedUrl("ConversationPage.qml"), {
+                           headerTitle: qsTr("Conversation"),
+                           "status_id": item.status_id,
+                           "status_url": item.status_url,
+                           "status_uri": item.status_uri,
+                           "username": '@' + item.account_acct,
+                           mdl: m,
+                           type: "reply"
+                       })
+    }
+
+    function noteLink(link) {
+        var test = link.split("/")
+        if (test.length === 5 && (test[3] === "tags" || test[3] === "tag") ) {
+            pageStack.pop(pageStack.find(function(page) {
+                var check = page.isFirstPage === true
+                if (check)
+                    page.onLinkActivated(link)
+                return check
+            }))
+        } else if (test.length === 4 && test[3][0] === "@" ) {
+            pageStack.pop(pageStack.find(function(page) {
+                var check = page.isFirstPage === true
+                if (check)
+                    page.onLinkActivated(link)
+                return check
+            }))
+        } else {
+            Qt.openUrlExternally(link)
+        }
+    }
+
+    // The same pulley menu for the grid and the list
+    Component {
+        id: profileMenu
+        PullDownMenu {
+            MenuItem {
+                text: qsTr("Open in Browser")
+                visible: url !== ""
+                onClicked: Qt.openUrlExternally(url)
+            }
+            MenuItem {
+                visible: !isMe && user_id !== ""
+                text: blocking ?
+                          //: In the pulley menu of a profile
+                          qsTr("Unblock") :
+                          //: In the pulley menu of a profile
+                          qsTr("Block")
+                onClicked: send(blocking ? '/unblock' : '/block')
+            }
+            MenuItem {
+                visible: !isMe && user_id !== ""
+                text: muting ?
+                          //: In the pulley menu of a profile
+                          qsTr("Unmute") :
+                          //: In the pulley menu of a profile
+                          qsTr("Mute")
+                onClicked: send(muting ? '/unmute' : '/mute')
+            }
+            MenuItem {
+                text: qsTr("Reload")
+                onClicked: refresh()
+            }
+        }
+    }
+
+    // Everything above the posts: banner, numbers, about text, buttons
+    // and the tabs. Both views have one at the top
+    Component {
+        id: profileTop
+        Column {
+            width: profilePage.width
+            spacing: Theme.paddingMedium
+
+            ProfileHeader {
+                title: display_name
+                description: username
+                image: profileImage
+                bg: profileBackground
+            }
+
+            Row {
+                id: statsRow
+                property real boxWidth: (width - 2 * spacing) / 3
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                spacing: Theme.paddingMedium
+
+                ProfileStat {
+                    width: statsRow.boxWidth
+                    value: profilePage.formatCount(statuses_count)
+                    label:
+                        //: Will show as: "115 Posts"
+                        qsTr("Posts")
+                }
+                ProfileStat {
+                    width: statsRow.boxWidth
+                    value: profilePage.formatCount(followers_count)
+                    label:
+                        //: Will show as: "35 Followers"
+                        qsTr("Followers")
+                }
+                ProfileStat {
+                    width: statsRow.boxWidth
+                    value: profilePage.formatCount(following_count)
+                    label:
+                        //: Will show as: "23 Following"
+                        qsTr("Following")
+                }
+            }
+
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                visible: note !== "" && note !== "<p></p>"
+                text: Logic.emojify(note, font.pixelSize, appWindow.twemoji)
+                textFormat: Text.StyledText
+                color: Theme.highlightColor
+                font.pixelSize: Theme.fontSizeSmall
+                linkColor: Theme.primaryColor
+                wrapMode: Text.Wrap
+                onLinkActivated: profilePage.noteLink(link)
+            }
+
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                visible: created_year > 0 || followed_by
+                text: {
+                    var parts = []
+                    //: Below the about text. Will show as: "Joined 2022"
+                    if (created_year > 0) parts.push(qsTr("Joined %1").arg(created_year))
+                    //: Below the about text, when this account follows the user
+                    if (followed_by && !isMe) parts.push(qsTr("Follows you"))
+                    return parts.join(" · ")
+                }
+                color: Theme.secondaryHighlightColor
+                font.pixelSize: Theme.fontSizeExtraSmall
+            }
+
+            Row {
+                anchors.horizontalCenter: parent.horizontalCenter
+                spacing: Theme.paddingLarge
+                visible: !isMe && user_id !== ""
+
+                Button {
+                    preferredWidth: Theme.buttonWidthSmall
+                    text: (following ?
+                               //: Is a button. Keep it as short as possible.
+                               qsTr("Unfollow") : (requested ?
+                                                       //: Is a button. Keep it as short as possible.
+                                                       qsTr("Requested") :
+                                                       //: Is a button. Keep it as short as possible.
+                                                       qsTr("Follow")))
+                    color: (following ? highlightColor : (requested ? palette.errorColor : palette.primaryColor))
+                    onClicked: send(following ? '/unfollow' : '/follow')
+                }
+
+                Button {
+                    preferredWidth: Theme.buttonWidthSmall
+                    text: qsTr("Mention")
+                    onClicked: {
+                        pageStack.push(Qt.resolvedUrl("ConversationPage.qml"), {
+                                           headerTitle: qsTr("Mention"),
+                                           username: "@" + username,
+                                           type: "new"
+                                       })
+                    }
+                }
+            }
+
+            // Grid or list
+            Row {
+                width: parent.width
+
+                Repeater {
+                    model: 2
+                    BackgroundItem {
+                        property bool chosen: (index === 0) === gridMode
+                        width: parent.width / 2
+                        height: Theme.itemSizeSmall
+                        highlighted: down
+                        onClicked: gridMode = (index === 0)
+
+                        Image {
+                            anchors.centerIn: parent
+                            source: "image://theme/" + (index === 0 ? "icon-m-month-view" : "icon-m-day-view")
+                                    + "?" + (chosen || parent.down ? Theme.highlightColor : Theme.primaryColor)
+                        }
+                        Rectangle {
+                            anchors.bottom: parent.bottom
+                            width: parent.width
+                            height: Math.max(2, Math.round(Theme.paddingSmall / 2))
+                            color: Theme.highlightColor
+                            visible: chosen
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // The posts as a list. It also loads the posts for the grid
     MyList {
         id: list
-        header: ProfileHeader {
-            id: profileHeader
-            title: display_name
-            description: username
-            image: profileImage
-            bg: profileBackground
-        }
+        anchors.fill: parent
+        visible: !gridMode
+        header: profileTop
+        menu: profileMenu
         clip: true
         mdl: ListModel {}
         // Nothing to ask for until the account is known
         type: user_id !== "" ? "accounts/" + user_id + "/statuses" : ""
         vars: {}
         conf: Logic.conf
-        // Only accounts the user follows can be added to a list
-        anchors {
-            top: parent.top
-            bottom: profileExpander.top
-            left: parent.left
-            right: parent.right
-        }
     }
 
-    // ProfilePage ExpandingSection
-    ExpandingSectionGroup {
-        id: profileExpander
-        anchors.bottom: parent.bottom
+    // The pictures, three in a row
+    SilicaGridView {
+        id: grid
+        anchors.fill: parent
+        visible: gridMode
+        header: profileTop
+        model: list.mdl
+        cellWidth: Math.floor(width / (profilePage.isPortrait ? 3 : 5))
+        cellHeight: cellWidth
 
-        ExpandingSection {
-            id: expandingSection1
-            title:
-                //: If there's no good translation for "About", use "Details" (in details about profile).
-                qsTr("About")
-            content.sourceComponent: Column {
-                spacing: Theme.paddingLarge
+        Loader { sourceComponent: profileMenu }
 
-                // The numbers in boxes: two on each row, or all four on one
-                // row in landscape, where there is little height
-                Grid {
-                    id: statsGrid
-                    property real boxWidth: (width - (columns - 1) * spacing) / columns
+        delegate: BackgroundItem {
+            id: tile
+            // Only plain values from the media: the list behind them is made
+            // anew when more posts come, and the old one is then gone
+            property int mediaCount: typeof attachments !== "undefined" && attachments ? attachments.count : 0
+            property string firstType: mediaCount > 0 ? String(attachments.get(0).type) : ""
+            property string thumbUrl: {
+                if (mediaCount === 0) return ""
+                var a = attachments.get(0)
+                return a.preview_url ? String(a.preview_url) : (a.type === "image" ? String(a.url) : "")
+            }
+            property bool isVideo: firstType === "video" || firstType === "gifv"
 
-                    columns: profilePage.isPortrait ? 2 : 4
-                    spacing: Theme.paddingMedium
-                    width: parent.width - 2 * Theme.horizontalPageMargin
-                    anchors.horizontalCenter: parent.horizontalCenter
+            width: grid.cellWidth
+            height: grid.cellHeight
+            onClicked: profilePage.openPost(index)
 
-                    ProfileStat {
-                        width: statsGrid.boxWidth
-                        value: profilePage.formatCount(followers_count)
-                        label:
-                            //: Will show as: "35 Followers"
-                            qsTr("Followers")
-                    }
+            Rectangle {
+                anchors { fill: parent; margins: 1 }
+                color: Theme.rgba(Theme.highlightBackgroundColor, 0.1)
 
-                    ProfileStat {
-                        width: statsGrid.boxWidth
-                        value: profilePage.formatCount(following_count)
-                        label:
-                            //: Will show as: "23 Following"
-                            qsTr("Following")
-                    }
-
-                    ProfileStat {
-                        width: statsGrid.boxWidth
-                        value: profilePage.formatCount(statuses_count)
-                        label:
-                            //: Will show as: "115 Statuses"
-                            qsTr("Statuses")
-                    }
-
-                    ProfileStat {
-                        width: statsGrid.boxWidth
-                        value: created_year > 0 ? created_year : "…"
-                        label:
-                            //: Below the year the account was made. Will show as: "2022 Joined"
-                            qsTr("Joined")
-                    }
+                // A post with no picture shows its text
+                Label {
+                    visible: tile.mediaCount === 0
+                    anchors { fill: parent; margins: Theme.paddingSmall }
+                    text: typeof content !== "undefined" ? content.replace(/<[^>]*>/g, " ") : ""
+                    textFormat: Text.PlainText
+                    wrapMode: Text.Wrap
+                    elide: Text.ElideRight
+                    font.pixelSize: Theme.fontSizeTiny
+                    color: Theme.secondaryColor
                 }
 
-                Item {
-                    id: txtContainer
-                    width: parent.width
-                    height: profilePage.isPortrait ? Math.min( txtNote.height, parent.height * 0.5 ) :  Math.min( txtNote.height, parent.height * 0.2 )
-                    /*visible: {
-                        if ((note.text === "") || ( note.text === "<p></p>" )) {
-                            false
-                        } else {
-                            true
-                        }
-                    }*/
-
-                    SilicaFlickable {
-                        id: txtFlickable
-                        contentWidth: parent.width
-                        contentHeight: txtNote.height
-                        anchors.fill: parent
-                        clip: true
-
-                        VerticalScrollDecorator {}
-
-                        Label {
-                            id: txtNote
-                            text: Logic.emojify(note, font.pixelSize, appWindow.twemoji)
-                            textFormat: Text.StyledText
-                            color: Theme.secondaryHighlightColor
-                            font.pixelSize: Theme.fontSizeExtraSmall
-                            linkColor: Theme.secondaryColor
-                            wrapMode: Text.Wrap
-                            width: parent.width - ( 2 * Theme.horizontalPageMargin )
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            onLinkActivated: {
-                                var test = link.split("/")
-                                if (debug) console.log(link)
-                                if (debug) console.log(JSON.stringify(test))
-                                if (debug) console.log(JSON.stringify(test.length))
-                                if (test.length === 5 && (test[3] === "tags" || test[3] === "tag") ) {
-                                    pageStack.pop(pageStack.find(function(page) {
-                                        var check = page.isFirstPage === true;
-                                        if (check)
-                                            page.onLinkActivated(link)
-                                        return check;
-                                    }));
-                                    send(link)
-                                } else if (test.length === 4 && test[3][0] === "@" ) {
-                                    pageStack.pop(pageStack.find(function(page) {
-                                        var check = page.isFirstPage === true;
-                                        if (check)
-                                            page.onLinkActivated(link)
-                                        return check;
-                                    }));
-                                } else {
-                                    Qt.openUrlExternally(link);
-                                }
-                            }
-                        }
-                    }
+                Image {
+                    id: thumb
+                    anchors.fill: parent
+                    fillMode: Image.PreserveAspectCrop
+                    clip: true
+                    sourceSize.width: width
+                    sourceSize.height: height
+                    source: tile.thumbUrl
+                    opacity: tile.highlighted ? 0.6 : 1
                 }
 
-                Item {  // dummy item for spacing
-                    height: Theme.paddingSmall
-                }
-
-                ButtonLayout {
-                    id: btnLayout
-                    Button {
-                        id: btnMention
-                        preferredWidth: Theme.buttonWidthSmall
-                        text: qsTr("Mention")
-                        onClicked: {
-                            pageStack.push(Qt.resolvedUrl("ConversationPage.qml"), {
-                                               headerTitle: qsTr("Mention"),
-                                               username: "@"+username,
-                                               type: "new"
-                                           })
-                        }
-                    }
-
-                    Button {
-                        id: btnFollow
-                        preferredWidth: Theme.buttonWidthSmall
-                        text: (following ?
-                                   //: Is a button. Keep it as short as possible.
-                                   qsTr("Unfollow") : (requested ?
-                                                           //: Is a button. Keep it as short as possible.
-                                                           qsTr("Requested") :
-                                                           //: Is a button. Keep it as short as possible.
-                                                           qsTr("Follow")))
-                        color: (following ? highlightColor : (requested ? palette.errorColor : palette.primaryColor))
-                        onClicked: {
-                            var msg = {
-                                'method'    : 'POST',
-                                'params'    : [],
-                                'action'    : "accounts/" + user_id + (following ? '/unfollow':'/follow'),
-                                'conf'      : Logic.conf
-                            };
-                            worker.sendMessage(msg);
-                        }
-                    }
-
-                    Button {
-                        id: btnMute
-                        preferredWidth: Theme.buttonWidthSmall
-                        text: (muting ?
-                                   //: Is a button. Keep it as short as possible.
-                                   qsTr("Unmute") :
-                                   //: Is a button. Keep it as short as possible.
-                                   qsTr("Mute"))
-                        color: (muting ? palette.errorColor : palette.primaryColor)
-                        onClicked: {
-                            var msg = {
-                                'method'    : 'POST',
-                                'params'    : [],
-                                'action'    : "accounts/" + user_id + (muting ? '/unmute':'/mute'),
-                                'conf'      : Logic.conf
-                            };
-                            worker.sendMessage(msg);
-                        }
-                    }
-
-                    Button {
-                        id: btnBlock
-                        preferredWidth: Theme.buttonWidthSmall
-                        text: (blocking ?
-                                   //: Is a button. Keep it as short as possible.
-                                   qsTr("Unblock") :
-                                   //: Is a button. Keep it as short as possible.
-                                   qsTr("Block") )
-                        color: (blocking ? palette.errorColor : palette.primaryColor)
-                        onClicked: {
-                            var msg = {
-                                'method'    : 'POST',
-                                'params'    : [],
-                                'action'    : "accounts/" + user_id + (blocking ? '/unblock':'/block'),
-                                'conf'      : Logic.conf
-                            }
-                            worker.sendMessage(msg)
-                        }
-                    }
-                }
-
-                Rectangle { // dummy item for spacing
-                    height: Theme.paddingSmall
-                    width: parent.width
-                    opacity: 0
+                // An album, or a video
+                Image {
+                    visible: tile.mediaCount > 1 || tile.isVideo
+                    source: "image://theme/" + (tile.isVideo ? "icon-m-play" : "icon-m-media-albums") + "?#ffffff"
+                    width: Theme.iconSizeSmall
+                    height: width
+                    sourceSize.width: width
+                    anchors { right: parent.right; top: parent.top; margins: Theme.paddingSmall }
                 }
             }
         }
+
+        // The next page of posts near the end
+        onContentYChanged: {
+            if (gridMode && list.mdl.count > 0 && contentY + height > originY + contentHeight - 2 * cellHeight
+                    && !list.loadStarted && !list.deduping && !list.reachedEnd) {
+                list.loadStarted = true
+                list.loadData("append")
+            }
+        }
+
+        ViewPlaceholder {
+            enabled: list.mdl.count === 0 && !list.initialLoadPending && !emptyTimer.running
+            text: qsTr("No posts yet")
+            Timer { id: emptyTimer; interval: 5000; running: true }
+        }
+
+        footer: Item {
+            width: grid.width
+            height: list.loadStarted ? Theme.itemSizeMedium : Theme.paddingLarge
+            BusyIndicator {
+                anchors.centerIn: parent
+                size: BusyIndicatorSize.Small
+                running: list.loadStarted
+            }
+        }
+
+        VerticalScrollDecorator {}
     }
 }

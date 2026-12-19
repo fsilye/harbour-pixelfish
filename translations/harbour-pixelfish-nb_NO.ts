@@ -1031,11 +1031,6 @@ Pixelfed er et fritt, åpent og reklamefritt nettverk for å dele bilder. Det er
 <context>
     <name>ProfilePage</name>
     <message>
-        <source>About</source>
-        <extracomment>If there&apos;s no good translation for &quot;About&quot;, use &quot;Details&quot; (in details about profile).</extracomment>
-        <translation>Om</translation>
-    </message>
-    <message>
         <source>Followers</source>
         <extracomment>Will show as: &quot;35 Followers&quot;</extracomment>
         <translation>følgere</translation>
@@ -1044,11 +1039,6 @@ Pixelfed er et fritt, åpent og reklamefritt nettverk for å dele bilder. Det er
         <source>Following</source>
         <extracomment>Will show as: &quot;23 Following&quot;</extracomment>
         <translation>følges</translation>
-    </message>
-    <message>
-        <source>Statuses</source>
-        <extracomment>Will show as: &quot;115 Statuses&quot;</extracomment>
-        <translation>innlegg</translation>
     </message>
     <message>
         <source>Mention</source>
@@ -1071,28 +1061,54 @@ Pixelfed er et fritt, åpent og reklamefritt nettverk for å dele bilder. Det er
     </message>
     <message>
         <source>Unmute</source>
-        <extracomment>Is a button. Keep it as short as possible.</extracomment>
+        <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Fjern demping</translation>
     </message>
     <message>
         <source>Mute</source>
-        <extracomment>Is a button. Keep it as short as possible.</extracomment>
+        <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Demp</translation>
     </message>
     <message>
         <source>Unblock</source>
-        <extracomment>Is a button. Keep it as short as possible.</extracomment>
+        <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Fjern demping</translation>
     </message>
     <message>
         <source>Block</source>
-        <extracomment>Is a button. Keep it as short as possible.</extracomment>
+        <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Blokker</translation>
     </message>
     <message>
-        <source>Joined</source>
-        <extracomment>Below the year the account was made. Will show as: &quot;2022 Joined&quot;</extracomment>
-        <translation>Ble med</translation>
+        <source>Conversation</source>
+        <translation>Konversasjon</translation>
+    </message>
+    <message>
+        <source>Open in Browser</source>
+        <translation>Åpne i nettleseren</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Oppdater</translation>
+    </message>
+    <message>
+        <source>Posts</source>
+        <extracomment>Will show as: &quot;115 Posts&quot;</extracomment>
+        <translation>Innlegg</translation>
+    </message>
+    <message>
+        <source>Joined %1</source>
+        <extracomment>Below the about text. Will show as: &quot;Joined 2022&quot;</extracomment>
+        <translation>Med siden %1</translation>
+    </message>
+    <message>
+        <source>Follows you</source>
+        <extracomment>Below the about text, when this account follows the user</extracomment>
+        <translation>Følger deg</translation>
+    </message>
+    <message>
+        <source>No posts yet</source>
+        <translation>Ingen innlegg ennå</translation>
     </message>
 </context>
 <context>

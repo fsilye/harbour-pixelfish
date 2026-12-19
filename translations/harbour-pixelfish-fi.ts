@@ -717,33 +717,32 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         <translation>Ei tuloksia</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="122"/>
+        <location filename="../qml/pages/components/MyList.qml" line="128"/>
         <source>Settings</source>
         <translation>Asetukset</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="129"/>
+        <location filename="../qml/pages/components/MyList.qml" line="134"/>
         <source>My Profile</source>
         <translation>Oma profiili</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="156"/>
-        <location filename="../qml/pages/components/MyList.qml" line="161"/>
+        <location filename="../qml/pages/components/MyList.qml" line="159"/>
         <source>New Toot</source>
         <translation>Uusi viesti</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="177"/>
+        <location filename="../qml/pages/components/MyList.qml" line="176"/>
         <source>Reload</source>
         <translation>Lataa uudelleen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="186"/>
+        <location filename="../qml/pages/components/MyList.qml" line="185"/>
         <source>Unfollow #%1</source>
         <translation>Lopeta seuraaminen #%1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="187"/>
+        <location filename="../qml/pages/components/MyList.qml" line="186"/>
         <source>Follow #%1</source>
         <translation>Seuraa #%1</translation>
     </message>
@@ -1269,82 +1268,102 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
 <context>
     <name>ProfilePage</name>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="192"/>
-        <source>About</source>
-        <extracomment>If there&apos;s no good translation for &quot;About&quot;, use &quot;Details&quot; (in details about profile).</extracomment>
-        <translation>Tietoja</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="212"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="285"/>
         <source>Followers</source>
         <extracomment>Will show as: &quot;35 Followers&quot;</extracomment>
         <translation>Seuraajat</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="220"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="292"/>
         <source>Following</source>
         <extracomment>Will show as: &quot;23 Following&quot;</extracomment>
         <translation>Seuraa</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="228"/>
-        <source>Statuses</source>
-        <extracomment>Will show as: &quot;115 Statuses&quot;</extracomment>
-        <translation>Statukset</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="308"/>
-        <location filename="../qml/pages/ProfilePage.qml" line="311"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="345"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="348"/>
         <source>Mention</source>
         <translation>Maininta</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="323"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="334"/>
         <source>Unfollow</source>
         <extracomment>Is a button. Keep it as short as possible.</extracomment>
         <translation>Lopeta seuraaminen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="325"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="186"/>
+        <source>Conversation</source>
+        <translation type="unfinished">Keskustelu</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProfilePage.qml" line="222"/>
+        <source>Open in Browser</source>
+        <translation type="unfinished">Avaa selaimessa</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProfilePage.qml" line="245"/>
+        <source>Reload</source>
+        <translation type="unfinished">Lataa uudelleen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProfilePage.qml" line="278"/>
+        <source>Posts</source>
+        <extracomment>Will show as: &quot;115 Posts&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProfilePage.qml" line="316"/>
+        <source>Joined %1</source>
+        <extracomment>Below the about text. Will show as: &quot;Joined 2022&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProfilePage.qml" line="318"/>
+        <source>Follows you</source>
+        <extracomment>Below the about text, when this account follows the user</extracomment>
+        <translation type="unfinished">Seuraa sinua</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProfilePage.qml" line="336"/>
         <source>Requested</source>
         <extracomment>Is a button. Keep it as short as possible.</extracomment>
         <translation>Pyydetty</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="327"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="338"/>
         <source>Follow</source>
         <extracomment>Is a button. Keep it as short as possible.</extracomment>
         <translation>Seuraa</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="345"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="476"/>
+        <source>No posts yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProfilePage.qml" line="239"/>
         <source>Unmute</source>
-        <extracomment>Is a button. Keep it as short as possible.</extracomment>
+        <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Poista mykistys</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="347"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="241"/>
         <source>Mute</source>
-        <extracomment>Is a button. Keep it as short as possible.</extracomment>
+        <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Mykistä</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="365"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="230"/>
         <source>Unblock</source>
-        <extracomment>Is a button. Keep it as short as possible.</extracomment>
+        <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Poista estäminen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="367"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="232"/>
         <source>Block</source>
-        <extracomment>Is a button. Keep it as short as possible.</extracomment>
+        <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Estä</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="236"/>
-        <source>Joined</source>
-        <extracomment>Below the year the account was made. Will show as: &quot;2022 Joined&quot;</extracomment>
-        <translation>Liittynyt</translation>
     </message>
 </context>
 <context>

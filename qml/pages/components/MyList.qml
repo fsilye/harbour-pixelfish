@@ -116,85 +116,85 @@ SilicaListView {
         text: qsTr("Nothing found")
     }
 
-    PullDownMenu {
-        id: mainPulleyMenu
-        MenuItem {
-            text: qsTr("Settings")
-            visible:  parent.id !== "profilePage"
-            onClicked: {
-                pageStack.push(Qt.resolvedUrl("../SettingsPage.qml"), {})
-            }
-        }
-        MenuItem {
-            text: qsTr("My Profile")
-            // wrong
-            visible:  parent.id !== "profilePage"
-            onClicked: {
-                var activeAccount = Logic.conf.accounts && Logic.conf.accounts[Logic.conf.activeAccount]
-                if (activeAccount && activeAccount.userInfo) {
-                    var user = activeAccount.userInfo
-                    pageStack.push(Qt.resolvedUrl("../ProfilePage.qml"), {
-                        "display_name": user.account_display_name,
-                        "username": user.account_acct || user.account_username,
-                        // Empty until the server has told who we are: then looked up by name
-                        "user_id": activeAccount.accountId || "",
-                        "profileImage": user.account_avatar,
-                        "profileBackground": user.account_header,
-                        "note": user.account_note,
-                        "url": user.account_url,
-                        "followers_count": user.account_followers_count,
-                        "following_count": user.account_following_count,
-                        "statuses_count": user.account_statuses_count,
-                        "locked": user.account_locked,
-                        "bot": user.account_bot,
-                        "group": user.account_group
-                    })
+    // The pulley menu: a page can give its own, as the profile does
+    property Component menu: defaultMenu
+    Loader { sourceComponent: myList.menu }
+
+    Component {
+        id: defaultMenu
+        PullDownMenu {
+            id: mainPulleyMenu
+            MenuItem {
+                text: qsTr("Settings")
+                onClicked: {
+                    pageStack.push(Qt.resolvedUrl("../SettingsPage.qml"), {})
                 }
             }
-        }
-        MenuItem {
-            text: qsTr("New Toot")
-            // wrong for the first part
-            visible:  parent.id !== "profilePage" && !myList.isTagSearch
-            onClicked: {
-                pageStack.push(Qt.resolvedUrl("../ConversationPage.qml"), {
-                                   headerTitle: qsTr("New Toot"),
-                                   type: "new"
-                               })
+            MenuItem {
+                text: qsTr("My Profile")
+                onClicked: {
+                    var activeAccount = Logic.conf.accounts && Logic.conf.accounts[Logic.conf.activeAccount]
+                    if (activeAccount && activeAccount.userInfo) {
+                        var user = activeAccount.userInfo
+                        pageStack.push(Qt.resolvedUrl("../ProfilePage.qml"), {
+                            "display_name": user.account_display_name,
+                            "username": user.account_acct || user.account_username,
+                            // Empty until the server has told who we are: then looked up by name
+                            "user_id": activeAccount.accountId || "",
+                            "profileImage": user.account_avatar,
+                            "profileBackground": user.account_header,
+                            "note": user.account_note,
+                            "url": user.account_url,
+                            "followers_count": user.account_followers_count,
+                            "following_count": user.account_following_count,
+                            "statuses_count": user.account_statuses_count,
+                            "locked": user.account_locked,
+                            "bot": user.account_bot,
+                            "group": user.account_group
+                        })
+                    }
+                }
             }
-        }
-/*
- * only makes sense on conversation page
-        MenuItem {
-            text: qsTr("Open in Browser")
-            visible: typeof mainPage === 'undefined' && !myList.isTagSearch
-            onClicked: {
-                Qt.openUrlExternally(url)
+            MenuItem {
+                text: qsTr("New Toot")
+                    visible: !myList.isTagSearch
+                onClicked: {
+                    pageStack.push(Qt.resolvedUrl("../NewPostPage.qml"))
+                }
             }
-        }
-*/
-        MenuItem {
-            text: qsTr("Reload")
-            onClicked: {
-                loadData("prepend")
+    /*
+     * only makes sense on conversation page
+            MenuItem {
+                text: qsTr("Open in Browser")
+                visible: typeof mainPage === 'undefined' && !myList.isTagSearch
+                onClicked: {
+                    Qt.openUrlExternally(url)
+                }
             }
-        }
+    */
+            MenuItem {
+                text: qsTr("Reload")
+                onClicked: {
+                    loadData("prepend")
+                }
+            }
 
-        // Follow / unfollow the tag shown by this search result timeline
-        MenuItem {
-            text: myList.tagFollowing
-                  ? qsTr("Unfollow #%1").arg(myList.currentTag)
-                  : qsTr("Follow #%1").arg(myList.currentTag)
-            visible: myList.isTagSearch && myList.currentTag.length > 0
-            onClicked: {
-                if (debug) console.log((myList.tagFollowing ? "Unfollow " : "Follow ") + "#" + myList.currentTag)
-                worker.sendMessage({
-                    "conf": Logic.conf,
-                    "method": "POST",
-                    "params": [],
-                    "action": "tags/" + encodeURIComponent(myList.currentTag)
-                             + (myList.tagFollowing ? "/unfollow" : "/follow")
-                })
+            // Follow / unfollow the tag shown by this search result timeline
+            MenuItem {
+                text: myList.tagFollowing
+                      ? qsTr("Unfollow #%1").arg(myList.currentTag)
+                      : qsTr("Follow #%1").arg(myList.currentTag)
+                visible: myList.isTagSearch && myList.currentTag.length > 0
+                onClicked: {
+                    if (debug) console.log((myList.tagFollowing ? "Unfollow " : "Follow ") + "#" + myList.currentTag)
+                    worker.sendMessage({
+                        "conf": Logic.conf,
+                        "method": "POST",
+                        "params": [],
+                        "action": "tags/" + encodeURIComponent(myList.currentTag)
+                                 + (myList.tagFollowing ? "/unfollow" : "/follow")
+                    })
+                }
             }
         }
     }

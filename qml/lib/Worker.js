@@ -28,7 +28,10 @@ WorkerScript.onMessage = function(msg) {
        since_id = msg.params[0]["data"]
 
     }
-    // ids are always the last param - convert array to object for O(1) lookup
+    // ids are always the last param - convert array to object for O(1) lookup.
+    // An empty list sends none: then no toot is known from an earlier call
+    knownIdsSet = {}
+    knownIdsCount = 0
     if (msg.params[2]) {
         if ( msg.params[2]["name"] === "ids" ) {
             var idsArray = msg.params[2]["data"]
@@ -769,8 +772,9 @@ function addDataToModel (model, mode, items) {
           }
        }
        if (debug) console.log("Added " + addedCount + " of " + length + " items")
-       // search does not use ids
-       if (knownIdsCount < 1) model.append(items)
+       // Items with no id (search) were added above too. Adding them all a
+       // second time made the list remove the copies itself, and after that
+       // the list never showed the next pages
 
     } else if (mode === "prepend") {
         for(i = length-1; i >= 0 ; i--) {

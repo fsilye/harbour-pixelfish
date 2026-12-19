@@ -1029,11 +1029,6 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
 <context>
     <name>ProfilePage</name>
     <message>
-        <source>About</source>
-        <extracomment>If there&apos;s no good translation for &quot;About&quot;, use &quot;Details&quot; (in details about profile).</extracomment>
-        <translation>Σχετικά</translation>
-    </message>
-    <message>
         <source>Followers</source>
         <extracomment>Will show as: &quot;35 Followers&quot;</extracomment>
         <translation>Σας ακολουθούν</translation>
@@ -1042,11 +1037,6 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         <source>Following</source>
         <extracomment>Will show as: &quot;23 Following&quot;</extracomment>
         <translation>Σε παρακολούθηση</translation>
-    </message>
-    <message>
-        <source>Statuses</source>
-        <extracomment>Will show as: &quot;115 Statuses&quot;</extracomment>
-        <translation>Κατάσταση</translation>
     </message>
     <message>
         <source>Mention</source>
@@ -1069,27 +1059,53 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     </message>
     <message>
         <source>Unmute</source>
-        <extracomment>Is a button. Keep it as short as possible.</extracomment>
+        <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Αναίρεση σίγασης</translation>
     </message>
     <message>
         <source>Mute</source>
-        <extracomment>Is a button. Keep it as short as possible.</extracomment>
+        <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Σίγαση</translation>
     </message>
     <message>
         <source>Unblock</source>
-        <extracomment>Is a button. Keep it as short as possible.</extracomment>
+        <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Αναίρεση φραγής</translation>
     </message>
     <message>
         <source>Block</source>
-        <extracomment>Is a button. Keep it as short as possible.</extracomment>
+        <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Φραγή</translation>
     </message>
     <message>
-        <source>Joined</source>
-        <extracomment>Below the year the account was made. Will show as: &quot;2022 Joined&quot;</extracomment>
+        <source>Conversation</source>
+        <translation type="unfinished">Συνομιλία</translation>
+    </message>
+    <message>
+        <source>Open in Browser</source>
+        <translation type="unfinished">Άνοιγμα σε περιήγηση</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation type="unfinished">Επαναφόρτωση</translation>
+    </message>
+    <message>
+        <source>Posts</source>
+        <extracomment>Will show as: &quot;115 Posts&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Joined %1</source>
+        <extracomment>Below the about text. Will show as: &quot;Joined 2022&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Follows you</source>
+        <extracomment>Below the about text, when this account follows the user</extracomment>
+        <translation type="unfinished">Σας ακολουθεί</translation>
+    </message>
+    <message>
+        <source>No posts yet</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
