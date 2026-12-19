@@ -95,6 +95,7 @@ DISTFILES += qml/harbour-pixelfish.qml \
     qml/pages/components/DiscoverView.qml \
     qml/images/icon-m-hashtag.svg \
     qml/images/icon-m-stories.svg \
+    qml/images/icon-m-collections.svg \
     qml/pages/LoginPage.qml \
     qml/pages/Browser.qml \
     qml/images/icon-s-following \

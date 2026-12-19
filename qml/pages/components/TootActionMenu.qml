@@ -259,7 +259,7 @@ ContextMenu {
         }
 
         Icon {
-            source: "image://theme/icon-m-media-albums?" + Theme.highlightColor
+            source: "../../images/icon-m-collections.svg?" + Theme.highlightColor
             width: Theme.iconSizeSmall
             height: width
             anchors {
