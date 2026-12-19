@@ -22,7 +22,19 @@ Page {
     
     allowedOrientations: Orientation.All
 
+    // Notifications in view: they are seen, and the fish on the cover is grey
+    function checkNotificationsSeen() {
+        if (currentFeed() === "notifications" && Qt.application.active && status === PageStatus.Active)
+            appWindow.markNotificationsSeen()
+    }
+
+    Connections {
+        target: appWindow
+        onNewNotificationsChanged: if (appWindow.newNotifications) mainPage.checkNotificationsSeen()
+    }
+
     onStatusChanged: {
+        if (status === PageStatus.Active) checkNotificationsSeen()
         if (status === PageStatus.Active && showWelcome) {
             showWelcome = false
             pageStack.push(Qt.resolvedUrl("WelcomePage.qml"))
@@ -420,6 +432,7 @@ Page {
             navigation.slideshowIndexChanged(currentIndex)
             // Hashtags: pick up hashtags followed elsewhere
             if (currentFeed() === "hashtags") tlHashtags.reloadIfStale()
+            mainPage.checkNotificationsSeen()
         }
         anchors {
             fill: parent

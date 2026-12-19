@@ -30,65 +30,18 @@
 
 import QtQuick 2.0
 import Sailfish.Silica 1.0
-import "../lib/API.js" as Logic
-
 
 CoverBackground {
-    onStatusChanged: {
-        switch (status ){
-        case PageStatus.Activating:
-            console.log("PageStatus.Activating")
-            //timer.triggered()
-            break;
-        case PageStatus.Inactive:
-            //timer.triggered()
-            console.log("PageStatus.Inactive")
-            break;
-        }
-    }
-
+    // The fish is in colour when there are new notifications. A tap on the
+    // cover then opens Notifications, else Home (see harbour-pixelfish.qml)
     Image {
         id: bg
-        source: "../images/pixelfish-cover.svg"
+        source: appWindow.newNotifications ? "../images/pixelfish-cover-new.svg"
+                                           : "../images/pixelfish-cover.svg"
         horizontalAlignment: Image.AlignLeft
         verticalAlignment: Image.AlignBottom
         fillMode: Image.PreserveAspectFit
-        anchors {
-            bottom : parent.bottom
-            left: parent.left
-            right: parent.right
-            top: parent.top
-        }
-    }
-
-    Timer {
-        id: timer
-        interval: 60*1000
-        triggeredOnStart: false
-        repeat: true
-        //onTriggered: checkNotifications();
-    }
-
-    Image {
-        id: iconNot
-        source: "image://theme/icon-s-alarm?" + Theme.highlightColor
-        anchors {
-            left: parent.left
-            top: parent.top
-            leftMargin: Theme.paddingLarge
-            topMargin: Theme.paddingLarge
-        }
-    }
-
-    Label {
-        id: notificationsLbl
-        text: " "
-        color: Theme.highlightColor
-        anchors {
-            left: iconNot.right
-            leftMargin: Theme.paddingMedium
-            verticalCenter: iconNot.verticalCenter
-        }
+        anchors.fill: parent
     }
 
     Label {
@@ -97,19 +50,13 @@ CoverBackground {
         anchors {
             right: parent.right
             rightMargin: Theme.paddingLarge
-            verticalCenter: iconNot.verticalCenter
+            top: parent.top
+            topMargin: Theme.paddingLarge
         }
     }
 
-    signal activateapp(string person, string notice)
     CoverActionList {
         id: coverAction
-        /*CoverAction {
-            iconSource: "image://theme/icon-cover-next"
-             onTriggered: {
-                 Logic.conf.notificationLastID = 0;
-             }
-        }*/
 
         CoverAction {
             iconSource: "image://theme/icon-cover-new"
@@ -119,23 +66,4 @@ CoverBackground {
             }
         }
     }
-    function checkNotifications(){
-        console.log("checkNotifications")
-        var notificationsNum = 0
-        var notificationLastID = Logic.conf.notificationLastID;
-        //Logic.conf.notificationLastID = 0;
-        for(var i = 0; i < Logic.modelTLnotifications.count; i++) {
-            if (notificationLastID < Logic.modelTLnotifications.get(i).id) {
-                notificationLastID = Logic.modelTLnotifications.get(i).id
-            }
-
-            if (Logic.conf.notificationLastID < Logic.modelTLnotifications.get(i).id) {
-                notificationsNum++
-                Logic.notifier(Logic.modelTLnotifications.get(i))
-            }
-        }
-        notificationsLbl.text = notificationsNum;
-        Logic.conf.notificationLastID = notificationLastID;
-    }
-
 }

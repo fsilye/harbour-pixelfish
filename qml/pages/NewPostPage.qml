@@ -10,6 +10,8 @@ import "components"
 // chosen, without location and camera data. Step 2 is NewPostDetailsDialog.
 Dialog {
     id: newPost
+    // A tap on the cover does not leave a post being written
+    readonly property bool composer: true
 
     allowedOrientations: Orientation.All
 

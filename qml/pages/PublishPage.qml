@@ -8,6 +8,8 @@ import "../lib/API.js" as Logic
 // again is safe, as the server ignores a post with the same idempotency key.
 Page {
     id: publish
+    // A tap on the cover does not leave a post being written
+    readonly property bool composer: true
 
     property var post
     // Step 2, NewPostDetailsDialog: the caption and the options

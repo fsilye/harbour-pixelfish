@@ -8,6 +8,8 @@ import "components"
 // "Publish" is possible when all the photos are on the server.
 Dialog {
     id: details
+    // A tap on the cover does not leave a post being written
+    readonly property bool composer: true
 
     allowedOrientations: Orientation.All
 

@@ -49,6 +49,81 @@ ApplicationWindow {
     // Global notificationIds
     property var notificationIds: []
 
+    // New notifications since the user last looked: the fish on the cover
+    // is in colour. Seen: the newest notification id the user has seen, per
+    // account, in conf.notificationSeen
+    property bool newNotifications: false
+    // The app was in the background: a tap on the cover brings it back
+    property bool wasInBackground: false
+
+    function notificationsKey() {
+        var a = Logic.getActiveAccount()
+        return (a.instance || "") + "/" + Logic.conf.activeAccount
+    }
+
+    // Ids are numbers as text, too long for a number
+    function idNewer(a, b) {
+        a = String(a); b = String(b)
+        if (a.length !== b.length) return a.length > b.length
+        return a > b
+    }
+
+    function newestNotificationId() {
+        var m = Logic.modelTLnotifications
+        var newest = ""
+        for (var i = 0; i < m.count; i++) {
+            var id = m.get(i).id
+            if (id && (newest === "" || idNewer(id, newest))) newest = String(id)
+        }
+        return newest
+    }
+
+    function updateNewNotifications() {
+        if (!Logic.conf) return
+        var newest = newestNotificationId()
+        if (newest === "") { newNotifications = false; return }
+        if (!Logic.conf.notificationSeen) Logic.conf.notificationSeen = {}
+        var seen = Logic.conf.notificationSeen[notificationsKey()]
+        // The first time: what is there already is not new
+        if (typeof seen === "undefined") {
+            Logic.conf.notificationSeen[notificationsKey()] = newest
+            seen = newest
+        }
+        newNotifications = idNewer(newest, seen)
+    }
+
+    function markNotificationsSeen() {
+        var newest = newestNotificationId()
+        if (newest === "" || !Logic.conf) return
+        if (!Logic.conf.notificationSeen) Logic.conf.notificationSeen = {}
+        Logic.conf.notificationSeen[notificationsKey()] = newest
+        newNotifications = false
+    }
+
+    Connections {
+        target: Logic.modelTLnotifications
+        onCountChanged: appWindow.updateNewNotifications()
+    }
+
+    // Back from the background: to Notifications when the fish was in
+    // colour, else to Home. A post being written stays open
+    onApplicationActiveChanged: {
+        if (!applicationActive) {
+            wasInBackground = true
+            return
+        }
+        if (!wasInBackground) return
+        wasInBackground = false
+        var main = pageStack.find(function(page) { return page.isFirstPage === true })
+        if (!main) return
+        if (pageStack.find(function(page) { return page.composer === true })) return
+        var target = newNotifications && main.shownFeeds.indexOf("notifications") !== -1
+                ? "notifications" : "home"
+        if (pageStack.currentPage !== main) pageStack.pop(main, PageStackAction.Immediate)
+        main.showFeed(target)
+        main.checkNotificationsSeen()
+    }
+
     // Emoji as Twemoji pictures: turned on in Settings, and installed
     property bool twemojiWanted: false
     readonly property bool twemoji: twemojiWanted && TwemojiManager.installed

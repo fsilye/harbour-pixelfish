@@ -41,6 +41,7 @@ HEADERS += src/imageuploader.h \
 
 DISTFILES += qml/harbour-pixelfish.qml \
     qml/images/pixelfish-cover.svg \
+    qml/images/pixelfish-cover-new.svg \
     qml/pages/ConversationPage.qml \
     qml/pages/ProfilePage.qml \
     qml/pages/SettingsPage.qml \
