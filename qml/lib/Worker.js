@@ -909,7 +909,8 @@ function parseNotification(data){
         break;
 
     case "follow":
-        item['type'] = "follow";
+    case "follow_request":
+        item['type'] = data.type;
         item = parseAccounts(item, "", data["account"])
         item = parseAccounts(item, "reblog_", data["account"])
         //item['content'] = data['account']['note']
@@ -929,6 +930,18 @@ function parseNotification(data){
     item['id'] = data.id
     item['created_at'] =  new Date(data.created_at)
     item['section'] =  getDate(data["created_at"])
+    // Who did it, for every kind: the row shows their picture and name
+    if (data.account) {
+        item['n_account_id'] = data.account.id
+        item['n_account_acct'] = data.account.acct
+        item['n_account_name'] = data.account.display_name || data.account.username
+        item['n_account_avatar'] = data.account.avatar
+        item['n_account_header'] = data.account.header
+    }
+    // Today, this week or earlier: the headings in Notifications
+    var age = (new Date() - new Date(data.created_at)) / 86400000
+    item['age_group'] = getDate(data["created_at"]).getTime() === getDate(new Date()).getTime()
+            ? "today" : (age < 7 ? "week" : "earlier")
     return item;
 }
 

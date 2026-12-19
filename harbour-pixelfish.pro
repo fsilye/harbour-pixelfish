@@ -80,7 +80,7 @@ DISTFILES += qml/harbour-pixelfish.qml \
     qml/pages/components/PersonRow.qml \
     qml/pages/components/HashtagList.qml \
     qml/pages/components/ProfileStat.qml \
-    qml/pages/components/NotificationLikes.qml \
+    qml/pages/components/NotificationRow.qml \
     qml/images/icon-m-hashtag.svg \
     qml/pages/LoginPage.qml \
     qml/pages/Browser.qml \

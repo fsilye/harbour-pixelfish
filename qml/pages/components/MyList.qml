@@ -90,9 +90,88 @@ SilicaListView {
         notificationsLbl.text = notificationsNum;
         Logic.conf.notificationLastID = notificationLastID;
     }
-    header: PageHeader {
-        title: myList.title
-        description: myList.description
+    // Notifications: all, only comments and mentions, or only followers
+    property int notificationFilter: 0
+    function showsNotification(kind) {
+        if (notificationFilter === 1) return kind === "mention"
+        if (notificationFilter === 2) return kind === "follow" || kind === "follow_request"
+        return true
+    }
+    onNotificationFilterChanged: {
+        filterTimer.restart()
+        fillTimer.addedRows = 0
+        fillTimer.restart()
+    }
+    // To the top once the rows have their new heights; at once, the rows
+    // that became empty above would leave a gap
+    Timer {
+        id: filterTimer
+        interval: 50
+        onTriggered: {
+            myList.contentY = myList.originY
+            myList.positionViewAtBeginning()
+        }
+    }
+
+    header: type === "notifications" ? notificationsHeader : plainHeader
+    Component {
+        id: plainHeader
+        PageHeader {
+            title: myList.title
+            description: myList.description
+        }
+    }
+    Component {
+        id: notificationsHeader
+        Column {
+            width: myList.width
+            PageHeader {
+                title: myList.title
+                description: myList.description
+            }
+            Row {
+                width: parent.width
+                Repeater {
+                    //: Tabs in Notifications: all of them, comments and mentions, new followers
+                    model: [qsTr("All"), qsTr("Comments"), qsTr("Followers")]
+                    BackgroundItem {
+                        width: myList.width / 3
+                        height: Theme.itemSizeSmall
+                        onClicked: myList.notificationFilter = index
+                        Label {
+                            anchors.centerIn: parent
+                            width: Math.min(implicitWidth, parent.width - Theme.paddingSmall)
+                            fontSizeMode: Text.HorizontalFit
+                            minimumPixelSize: Theme.fontSizeTiny
+                            text: modelData
+                            font.pixelSize: Theme.fontSizeSmall
+                            color: index === myList.notificationFilter || parent.down
+                                   ? Theme.highlightColor : Theme.primaryColor
+                        }
+                        Rectangle {
+                            visible: index === myList.notificationFilter
+                            anchors.bottom: parent.bottom
+                            width: parent.width
+                            height: Math.max(2, Math.round(Theme.paddingSmall / 2))
+                            color: Theme.highlightColor
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Today, this week, earlier; not in the comments and followers tabs,
+    // where a heading could stand over nothing
+    section.property: type === "notifications" && notificationFilter === 0 ? "age_group" : ""
+    section.delegate: SectionHeader {
+        text: section === "today"
+              //: Heading in Notifications
+              ? qsTr("Today") : (section === "week"
+                                 //: Heading in Notifications
+                                 ? qsTr("This week")
+                                 //: Heading in Notifications
+                                 : qsTr("Earlier"))
     }
 
     BusyLabel {
@@ -199,7 +278,7 @@ SilicaListView {
         }
     }
 
-    // Notifications: the likes and boosts on a toot share one row, see NotificationLikes
+    // Notifications: the likes and boosts on a toot share one row, see NotificationRow
     delegate: type === "notifications" ? notificationDelegate : tootDelegate
 
     Component {
@@ -209,18 +288,16 @@ SilicaListView {
 
     Component {
         id: notificationDelegate
-        Loader {
+        // Rows not in the chosen tab take no room. The Loader is inside an
+        // Item: a Loader that is turned off keeps its last height
+        Item {
             width: myList.width
-            sourceComponent: (model.type === "favourite" || model.type === "reblog") && model.status_id
-                             ? likesDelegate : otherDelegate
-
-            Component {
-                id: likesDelegate
-                NotificationLikes { width: myList.width }
-            }
-            Component {
-                id: otherDelegate
-                VisualContainer { width: myList.width }
+            height: rowLoader.active && rowLoader.item ? rowLoader.item.height : 0
+            Loader {
+                id: rowLoader
+                width: parent.width
+                active: myList.showsNotification(model.type)
+                sourceComponent: NotificationRow { width: myList.width }
             }
         }
     }

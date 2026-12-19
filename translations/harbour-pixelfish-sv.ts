@@ -607,6 +607,34 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         <source>New post</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>All</source>
+        <extracomment>Tabs in Notifications: all of them, comments and mentions, new followers</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Comments</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Followers</source>
+        <translation type="unfinished">Följare</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <extracomment>Heading in Notifications</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This week</source>
+        <extracomment>Heading in Notifications</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Earlier</source>
+        <extracomment>Heading in Notifications</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>NewPostDetailsDialog</name>
@@ -757,46 +785,120 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     </message>
 </context>
 <context>
-    <name>NotificationLikes</name>
+    <name>NotificationRow</name>
+    <message>
+        <source>%1 min</source>
+        <extracomment>Time since a notification, in minutes. Keep it short</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 h</source>
+        <extracomment>Time since a notification, in hours. Keep it short</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 d</source>
+        <extracomment>Time since a notification, in days. Keep it short</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
     <message numerus="yes">
-        <source>%1 and %n other(s) favourited</source>
-        <extracomment>%1 is the name of the account that liked the toot last</extracomment>
+        <source>%1 and %n other(s)</source>
+        <extracomment>In a notification: &quot;Kari and 4 others liked your photo&quot;</extracomment>
         <translation type="unfinished">
             <numerusform></numerusform>
             <numerusform></numerusform>
         </translation>
     </message>
     <message>
-        <source>%1 favourited</source>
-        <extracomment>%1 is the name of the only account that liked the toot</extracomment>
+        <source>%1 liked your photo</source>
+        <extracomment>Notification. %1 is who, in bold</extracomment>
         <translation type="unfinished"></translation>
-    </message>
-    <message numerus="yes">
-        <source>%1 and %n other(s) boosted</source>
-        <extracomment>%1 is the name of the account that boosted the toot last</extracomment>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
     </message>
     <message>
-        <source>%1 boosted</source>
-        <extracomment>%1 is the name of the only account that boosted the toot</extracomment>
+        <source>%1 shared your photo</source>
+        <extracomment>Notification. %1 is who, in bold</extracomment>
         <translation type="unfinished"></translation>
     </message>
-    <message numerus="yes">
-        <source>%n favourited</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+    <message>
+        <source>%1 commented: %2</source>
+        <extracomment>Notification. %1 is who, in bold; %2 is the start of the comment</extracomment>
+        <translation type="unfinished"></translation>
     </message>
-    <message numerus="yes">
-        <source>%n boosted</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+    <message>
+        <source>%1 mentioned you: %2</source>
+        <extracomment>Notification. %1 is who, in bold; %2 is the start of the post</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 started following you</source>
+        <extracomment>Notification. %1 is who, in bold</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 wants to follow you</source>
+        <extracomment>Notification. %1 is who, in bold</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A poll has ended</source>
+        <extracomment>Notification: a poll the user voted in or made has ended</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 edited a post</source>
+        <extracomment>Notification. %1 is who, in bold: they edited a post the user shared or liked</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 posted</source>
+        <extracomment>Notification. %1 is who, in bold: someone the user follows posted</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 sent a notification</source>
+        <extracomment>Notification of a kind the app does not know. %1 is who, in bold</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Conversation</source>
+        <translation type="unfinished">Konversation</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <extracomment>In the menu of a follow request
+----------
+Button in a follow request. Keep it short</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <extracomment>In the menu of a follow request</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <extracomment>Button in a notification about a new follower. Keep it short</extracomment>
+        <translation type="unfinished">Följ</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <extracomment>A follow request after it was accepted</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Declined</source>
+        <extracomment>A follow request after it was declined</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Following</source>
+        <extracomment>A new follower the user follows too</extracomment>
+        <translation type="unfinished">Följer</translation>
+    </message>
+    <message>
+        <source>Requested</source>
+        <extracomment>Follow sent, waiting for the other to accept</extracomment>
+        <translation type="unfinished">Efterfrågad</translation>
     </message>
 </context>
 <context>

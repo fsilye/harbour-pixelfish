@@ -4,23 +4,23 @@
 <context>
     <name>API</name>
     <message>
-        <location filename="../qml/lib/API.js" line="431"/>
+        <location filename="../qml/lib/API.js" line="433"/>
         <source>favourited</source>
         <translation>lisäsi suosikkeihin</translation>
     </message>
     <message>
-        <location filename="../qml/lib/API.js" line="443"/>
+        <location filename="../qml/lib/API.js" line="445"/>
         <source>followed you</source>
         <translation>seuraa sinua</translation>
     </message>
     <message>
-        <location filename="../qml/lib/API.js" line="453"/>
+        <location filename="../qml/lib/API.js" line="455"/>
         <source>boosted</source>
         <translation>jakoi</translation>
     </message>
     <message>
-        <location filename="../qml/lib/API.js" line="464"/>
         <location filename="../qml/lib/API.js" line="466"/>
+        <location filename="../qml/lib/API.js" line="468"/>
         <source>said</source>
         <translation>julkaisi</translation>
     </message>
@@ -712,37 +712,71 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
 <context>
     <name>MyList</name>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="116"/>
+        <location filename="../qml/pages/components/MyList.qml" line="136"/>
+        <source>All</source>
+        <extracomment>Tabs in Notifications: all of them, comments and mentions, new followers</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/MyList.qml" line="136"/>
+        <source>Comments</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/MyList.qml" line="136"/>
+        <source>Followers</source>
+        <translation type="unfinished">Seuraajat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/MyList.qml" line="170"/>
+        <source>Today</source>
+        <extracomment>Heading in Notifications</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/MyList.qml" line="172"/>
+        <source>This week</source>
+        <extracomment>Heading in Notifications</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/MyList.qml" line="174"/>
+        <source>Earlier</source>
+        <extracomment>Heading in Notifications</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/MyList.qml" line="195"/>
         <source>Nothing found</source>
         <translation>Ei tuloksia</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="128"/>
+        <location filename="../qml/pages/components/MyList.qml" line="207"/>
         <source>Settings</source>
         <translation>Asetukset</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="134"/>
+        <location filename="../qml/pages/components/MyList.qml" line="213"/>
         <source>My Profile</source>
         <translation>Oma profiili</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="159"/>
+        <location filename="../qml/pages/components/MyList.qml" line="238"/>
         <source>New post</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="176"/>
+        <location filename="../qml/pages/components/MyList.qml" line="255"/>
         <source>Reload</source>
         <translation>Lataa uudelleen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="185"/>
+        <location filename="../qml/pages/components/MyList.qml" line="264"/>
         <source>Unfollow #%1</source>
         <translation>Lopeta seuraaminen #%1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="186"/>
+        <location filename="../qml/pages/components/MyList.qml" line="265"/>
         <source>Follow #%1</source>
         <translation>Seuraa #%1</translation>
     </message>
@@ -930,52 +964,143 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     </message>
 </context>
 <context>
-    <name>NotificationLikes</name>
+    <name>NotificationRow</name>
+    <message>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="71"/>
+        <source>%1 min</source>
+        <extracomment>Time since a notification, in minutes. Keep it short</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="73"/>
+        <source>%1 h</source>
+        <extracomment>Time since a notification, in hours. Keep it short</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="75"/>
+        <source>%1 d</source>
+        <extracomment>Time since a notification, in days. Keep it short</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
     <message numerus="yes">
-        <location filename="../qml/pages/components/NotificationLikes.qml" line="133"/>
-        <source>%1 and %n other(s) favourited</source>
-        <extracomment>%1 is the name of the account that liked the toot last</extracomment>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="82"/>
+        <source>%1 and %n other(s)</source>
+        <extracomment>In a notification: &quot;Kari and 4 others liked your photo&quot;</extracomment>
         <translation type="unfinished">
             <numerusform></numerusform>
             <numerusform></numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/NotificationLikes.qml" line="135"/>
-        <source>%1 favourited</source>
-        <extracomment>%1 is the name of the only account that liked the toot</extracomment>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="87"/>
+        <source>%1 liked your photo</source>
+        <extracomment>Notification. %1 is who, in bold</extracomment>
         <translation type="unfinished"></translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../qml/pages/components/NotificationLikes.qml" line="128"/>
-        <source>%1 and %n other(s) boosted</source>
-        <extracomment>%1 is the name of the account that boosted the toot last</extracomment>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/NotificationLikes.qml" line="130"/>
-        <source>%1 boosted</source>
-        <extracomment>%1 is the name of the only account that boosted the toot</extracomment>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="89"/>
+        <source>%1 shared your photo</source>
+        <extracomment>Notification. %1 is who, in bold</extracomment>
         <translation type="unfinished"></translation>
     </message>
-    <message numerus="yes">
-        <location filename="../qml/pages/components/NotificationLikes.qml" line="188"/>
-        <source>%n favourited</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+    <message>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="91"/>
+        <source>%1 commented: %2</source>
+        <extracomment>Notification. %1 is who, in bold; %2 is the start of the comment</extracomment>
+        <translation type="unfinished"></translation>
     </message>
-    <message numerus="yes">
-        <location filename="../qml/pages/components/NotificationLikes.qml" line="207"/>
-        <source>%n boosted</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+    <message>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="93"/>
+        <source>%1 mentioned you: %2</source>
+        <extracomment>Notification. %1 is who, in bold; %2 is the start of the post</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="95"/>
+        <source>%1 started following you</source>
+        <extracomment>Notification. %1 is who, in bold</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="97"/>
+        <source>%1 wants to follow you</source>
+        <extracomment>Notification. %1 is who, in bold</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="99"/>
+        <source>A poll has ended</source>
+        <extracomment>Notification: a poll the user voted in or made has ended</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="101"/>
+        <source>%1 edited a post</source>
+        <extracomment>Notification. %1 is who, in bold: they edited a post the user shared or liked</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="103"/>
+        <source>%1 posted</source>
+        <extracomment>Notification. %1 is who, in bold: someone the user follows posted</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="105"/>
+        <source>%1 sent a notification</source>
+        <extracomment>Notification of a kind the app does not know. %1 is who, in bold</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="131"/>
+        <source>Conversation</source>
+        <translation type="unfinished">Keskustelu</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="206"/>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="316"/>
+        <source>Accept</source>
+        <extracomment>In the menu of a follow request
+----------
+Button in a follow request. Keep it short</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="211"/>
+        <source>Decline</source>
+        <extracomment>In the menu of a follow request</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="305"/>
+        <source>Follow</source>
+        <extracomment>Button in a notification about a new follower. Keep it short</extracomment>
+        <translation type="unfinished">Seuraa</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="328"/>
+        <source>Accepted</source>
+        <extracomment>A follow request after it was accepted</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="330"/>
+        <source>Declined</source>
+        <extracomment>A follow request after it was declined</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="333"/>
+        <source>Following</source>
+        <extracomment>A new follower the user follows too</extracomment>
+        <translation type="unfinished">Seuraa</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/NotificationRow.qml" line="335"/>
+        <source>Requested</source>
+        <extracomment>Follow sent, waiting for the other to accept</extracomment>
+        <translation type="unfinished">Pyydetty</translation>
     </message>
 </context>
 <context>
