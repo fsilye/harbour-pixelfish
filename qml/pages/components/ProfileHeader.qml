@@ -1,5 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import "../../lib/API.js" as Logic
 
 // The top of a profile: the banner image in its own colours, with the
 // avatar on it, and under it the name, the username and the badges.
@@ -79,7 +80,8 @@ Item {
 
         Label {
             id: profileTitle
-            text: title ? title : description.split('@')[0]
+            text: Logic.emojifyText(title ? title : description.split('@')[0], font.pixelSize, appWindow.twemoji)
+            textFormat: Text.StyledText
             font.pixelSize: Theme.fontSizeLarge
             font.family: Theme.fontFamilyHeading
             color: Theme.highlightColor

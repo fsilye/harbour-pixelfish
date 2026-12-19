@@ -17,6 +17,7 @@
 #include "imageuploader.h"
 #include "notifications.h"
 #include "dbusAdaptor.h"
+#include "twemoji.h"
 
 #include "requires_defines.h"
 
@@ -45,6 +46,11 @@ int main(int argc, char *argv[]) {
 
     app->setOrganizationName("de.poetaster");
     app->setApplicationName("tooterb");
+
+    // Twemoji, when the user has installed it in Settings
+    TwemojiManager *twemoji = new TwemojiManager(app.data());
+    engine->addImageProvider(QStringLiteral("twemoji"), new TwemojiProvider(twemoji));
+    view->rootContext()->setContextProperty("TwemojiManager", twemoji);
 
     view->setSource(SailfishApp::pathTo("qml/harbour-tooterb.qml"));
 /* from s-office */

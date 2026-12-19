@@ -83,6 +83,62 @@ Page {
                 }
             }
 
+            // Twemoji: downloaded and installed when turned on
+            IconTextSwitch {
+                id: twemojiSwitch
+                text: qsTr("Enable emoji in Tooter")
+                description: qsTr("Downloads the Twemoji emoji icon set (about 6 MB) and installs it on the phone, so emoji look the same and show quickly, also offline.")
+                icon.source: "../images/icon-m-emoji.svg"
+                automaticCheck: false
+                checked: appWindow.twemojiWanted
+                busy: TwemojiManager.busy
+                onClicked: {
+                    var on = !appWindow.twemojiWanted
+                    appWindow.twemojiWanted = on
+                    Logic.conf['twemoji'] = on
+                    Logic.saveData()
+                    if (!on) TwemojiManager.remove()
+                    else if (!TwemojiManager.installed) TwemojiManager.install()
+                }
+            }
+
+            Column {
+                visible: appWindow.twemojiWanted
+                width: parent.width
+                spacing: Theme.paddingSmall
+
+                ProgressBar {
+                    visible: TwemojiManager.busy
+                    width: parent.width
+                    minimumValue: 0
+                    maximumValue: 1
+                    value: TwemojiManager.progress
+                    label: qsTr("Downloading … %1 %").arg(Math.round(TwemojiManager.progress * 100))
+                }
+
+                Label {
+                    visible: !TwemojiManager.busy
+                    x: Theme.horizontalPageMargin + Theme.itemSizeExtraSmall
+                    width: parent.width - x - Theme.horizontalPageMargin
+                    wrapMode: Text.Wrap
+                    font.pixelSize: Theme.fontSizeExtraSmall
+                    color: TwemojiManager.error ? Theme.errorColor : Theme.highlightColor
+                    text: TwemojiManager.installed
+                          ? qsTr("Installed · Twemoji %1 · %2 MB").arg(TwemojiManager.version)
+                                .arg(Math.max(1, Math.round(TwemojiManager.size / 1048576)))
+                          : TwemojiManager.error
+                            ? qsTr("Could not install Twemoji: %1").arg(TwemojiManager.error)
+                            : qsTr("Not installed")
+                }
+
+                Button {
+                    visible: !TwemojiManager.busy && !TwemojiManager.installed
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    text: qsTr("Try again")
+                    onClicked: TwemojiManager.install()
+                }
+            }
+
             Item {
                 width: parent.width
                 // Room above the font size, and under the sample text

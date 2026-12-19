@@ -94,7 +94,8 @@ Column {
 
                 Label {
                     id: optionText
-                    text: modelData.title
+                    text: Logic.emojifyText(modelData.title, font.pixelSize, appWindow.twemoji)
+                    textFormat: Text.StyledText
                     font.pixelSize: Theme.fontSizeSmall
                     color: Theme.primaryColor
                     wrapMode: Text.Wrap

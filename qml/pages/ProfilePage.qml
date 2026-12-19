@@ -263,7 +263,7 @@ Page {
 
                         Label {
                             id: txtNote
-                            text: note
+                            text: Logic.emojify(note, font.pixelSize, appWindow.twemoji)
                             textFormat: Text.StyledText
                             color: Theme.secondaryHighlightColor
                             font.pixelSize: Theme.fontSizeExtraSmall

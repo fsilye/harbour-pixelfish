@@ -147,7 +147,7 @@ BackgroundItem {
             Label {
                 id: tootText
                 width: parent.width - (preview.visible ? preview.width + parent.spacing : 0)
-                text: Logic.plainPreview(model.content, model.status_spoiler_text)
+                text: Logic.emojify(Logic.plainPreview(model.content, model.status_spoiler_text), font.pixelSize, appWindow.twemoji)
                 textFormat: Text.StyledText
                 font.pixelSize: Theme.fontSizeExtraSmall * appWindow.fontScale
                 color: likesRow.highlighted ? Theme.secondaryHighlightColor : Theme.secondaryColor

@@ -94,6 +94,26 @@
         <source>Italian Translation</source>
         <translation>Μετάφραση στα ιταλικά</translation>
     </message>
+    <message>
+        <source>Emoji</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Twemoji</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unicode emoji data (emoji picker)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Emoji are shown with Twemoji, downloaded and installed on the phone. The graphics are by Twitter, Inc and other contributors, kept up by the jdecked/twemoji project, and licensed under CC-BY 4.0.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>License (CC-BY 4.0)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>AddMembersPage</name>
@@ -265,6 +285,58 @@
     <message>
         <source>Tap to insert</source>
         <translation>Κτυπήστε για εισαγωγή</translation>
+    </message>
+    <message>
+        <source>Smileys &amp; Emotion</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>People &amp; Body</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Animals &amp; Nature</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Food &amp; Drink</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Travel &amp; Places</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Activities</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Symbols</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Flags</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Results</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Recently used</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Search for emoji</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No emoji found</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1140,6 +1212,34 @@
         <source>Always shown</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Enable emoji in Tooter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Downloads the Twemoji emoji icon set (about 6 MB) and installs it on the phone, so emoji look the same and show quickly, also offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Downloading … %1 %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Installed · Twemoji %1 · %2 MB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not install Twemoji: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not installed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>TagStatsPage</name>
@@ -1259,6 +1359,13 @@
     <message>
         <source>Mention</source>
         <translation type="unfinished">Φραγή</translation>
+    </message>
+</context>
+<context>
+    <name>TwemojiManager</name>
+    <message>
+        <source>The download was not the expected Twemoji release</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

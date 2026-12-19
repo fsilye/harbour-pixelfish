@@ -39,8 +39,39 @@ AboutPageBase {
                        })
     }
 
+    // The emoji pictures (CC-BY 4.0 asks for this credit), when installed,
+    // and the emoji names and groups of the emoji picker
+    property Attribution twemojiAttribution: Attribution {
+        name: "Twemoji"
+        entries: ["Twitter, Inc and other contributors", "Jason Sofonia & Justine De Caires (jdecked/twemoji)"]
+        licenses: License { spdxId: 'CC-BY-4.0' }
+        homepage: 'https://github.com/jdecked/twemoji'
+    }
+    property Attribution unicodeAttribution: Attribution {
+        name: qsTr("Unicode emoji data (emoji picker)")
+        entries: ["1991-2025 Unicode, Inc."]
+        licenses: License { spdxId: 'Unicode-3.0' }
+        homepage: 'https://www.unicode.org/emoji/'
+    }
+    attributions: appWindow.twemoji ? [twemojiAttribution, unicodeAttribution] : [unicodeAttribution]
+
     // for now, we use a custom contributors list, as the one Opal provides doesn't work well with links
     extraSections: [
+        InfoSection {
+            visible: appWindow.twemoji
+            title: qsTr("Emoji")
+            text: qsTr("Emoji are shown with Twemoji, downloaded and installed on the phone. The graphics are by Twitter, Inc and other contributors, kept up by the jdecked/twemoji project, and licensed under CC-BY 4.0.")
+            buttons: [
+                InfoButton {
+                    text: qsTr("Twemoji")
+                    onClicked: Qt.openUrlExternally("https://github.com/jdecked/twemoji")
+                },
+                InfoButton {
+                    text: qsTr("License (CC-BY 4.0)")
+                    onClicked: Qt.openUrlExternally("https://creativecommons.org/licenses/by/4.0/")
+                }
+            ]
+        },
         InfoSection {
             title: qsTr("Credits")
             Column {

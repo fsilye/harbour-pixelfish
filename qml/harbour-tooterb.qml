@@ -50,6 +50,10 @@ ApplicationWindow {
     // Global notificationIds
     property var notificationIds: []
 
+    // Emoji as Twemoji pictures: turned on in Settings, and installed
+    property bool twemojiWanted: false
+    readonly property bool twemoji: twemojiWanted && TwemojiManager.installed
+
     // Instance max characters - fetched from server, default to 500
     property int instanceMaxChars: 500
 
@@ -100,6 +104,7 @@ ApplicationWindow {
                 Logic.conf['accounts'] = []
             if (typeof Logic.conf['fontScale'] !== "undefined")
                 appWindow.fontScale = Logic.conf['fontScale']
+            appWindow.twemojiWanted = Logic.conf['twemoji'] === true
             if (typeof Logic.conf['quickScroll'] !== "undefined")
                 appWindow.quickScrollEnabled = Logic.conf['quickScroll']
             if (typeof Logic.conf['notify'] !== "undefined")

@@ -83,7 +83,9 @@ Page {
             onClicked: addToListsPage.setChosen(model.list_id, !on)
 
             Label {
-                text: delegate.parts.emoji !== "" ? delegate.parts.emoji + "  " + delegate.parts.text : delegate.parts.text
+                text: Logic.emojifyText(delegate.parts.emoji !== "" ? delegate.parts.emoji + "  " + delegate.parts.text : delegate.parts.text,
+                                        font.pixelSize, appWindow.twemoji)
+                textFormat: Text.StyledText
                 color: delegate.highlighted ? Theme.highlightColor : Theme.primaryColor
                 truncationMode: TruncationMode.Fade
                 anchors {

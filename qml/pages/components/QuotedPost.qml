@@ -73,7 +73,8 @@ Rectangle {
                 spacing: 0
 
                 Label {
-                    text: typeof model.quote_account_display_name !== "undefined" ? model.quote_account_display_name : ""
+                    text: Logic.emojifyText(typeof model.quote_account_display_name !== "undefined" ? model.quote_account_display_name : "", font.pixelSize, appWindow.twemoji)
+                    textFormat: Text.StyledText
                     font.pixelSize: Theme.fontSizeExtraSmall
                     font.bold: true
                     color: Theme.highlightColor
@@ -97,8 +98,9 @@ Rectangle {
                 var content = typeof model.quote_content !== "undefined" ? model.quote_content : ""
                 // Strip HTML tags for cleaner display
                 content = content.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
-                return content
+                return Logic.emojify(content, font.pixelSize, appWindow.twemoji)
             }
+            textFormat: Text.StyledText
             font.pixelSize: Theme.fontSizeExtraSmall * appWindow.fontScale
             color: Theme.primaryColor
             wrapMode: Text.Wrap

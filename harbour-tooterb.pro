@@ -15,9 +15,11 @@ CONFIG += sailfishapp
 
 QT += network dbus sql
 QT += multimedia
+QT += concurrent
 CONFIG += link_pkgconfig
 PKGCONFIG += sailfishapp \
-    nemonotifications-qt5
+    nemonotifications-qt5 \
+    zlib
 
 DEFINES += "APPVERSION=\\\"$${SPECVERSION}\\\""
 DEFINES += "APPNAME=\\\"$${TARGET}\\\""
@@ -28,12 +30,14 @@ SOURCES += src/harbour-tooterb.cpp \
     src/imageuploader.cpp \
     src/filedownloader.cpp \
     src/notifications.cpp \
-    src/dbusAdaptor.cpp
+    src/dbusAdaptor.cpp \
+    src/twemoji.cpp
 
 HEADERS += src/imageuploader.h \
     src/filedownloader.h \
     src/notifications.h \
-    src/dbusAdaptor.h
+    src/dbusAdaptor.h \
+    src/twemoji.h
 
 DISTFILES += qml/harbour-tooterb.qml \
     qml/images/tooterb-cover.svg \
@@ -69,6 +73,7 @@ DISTFILES += qml/harbour-tooterb.qml \
     qml/pages/TagStatsPage.qml \
     qml/pages/FavouritedByPage.qml \
     qml/pages/LanguagePage.qml \
+    qml/pages/components/EmojiCell.qml \
     qml/pages/components/HashtagList.qml \
     qml/pages/components/ListsList.qml \
     qml/pages/components/ProfileStat.qml \

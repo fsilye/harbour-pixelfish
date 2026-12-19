@@ -94,6 +94,26 @@
         <source>Italian Translation</source>
         <translation>Italiensk oversettelse</translation>
     </message>
+    <message>
+        <source>Emoji</source>
+        <translation>Emoji</translation>
+    </message>
+    <message>
+        <source>Twemoji</source>
+        <translation>Twemoji</translation>
+    </message>
+    <message>
+        <source>Unicode emoji data (emoji picker)</source>
+        <translation>Unicode emoji-data (emoji-velgeren)</translation>
+    </message>
+    <message>
+        <source>Emoji are shown with Twemoji, downloaded and installed on the phone. The graphics are by Twitter, Inc and other contributors, kept up by the jdecked/twemoji project, and licensed under CC-BY 4.0.</source>
+        <translation>Emoji vises med Twemoji, lastet ned og installert på telefonen. Grafikken er laget av Twitter, Inc og andre bidragsytere, vedlikeholdes av prosjektet jdecked/twemoji og er lisensiert under CC-BY 4.0.</translation>
+    </message>
+    <message>
+        <source>License (CC-BY 4.0)</source>
+        <translation>Lisens (CC-BY 4.0)</translation>
+    </message>
 </context>
 <context>
     <name>AddMembersPage</name>
@@ -265,6 +285,58 @@
     <message>
         <source>Tap to insert</source>
         <translation>Trykk for å sette inn</translation>
+    </message>
+    <message>
+        <source>Smileys &amp; Emotion</source>
+        <translation>Smilefjes og følelser</translation>
+    </message>
+    <message>
+        <source>People &amp; Body</source>
+        <translation>Mennesker og kropp</translation>
+    </message>
+    <message>
+        <source>Animals &amp; Nature</source>
+        <translation>Dyr og natur</translation>
+    </message>
+    <message>
+        <source>Food &amp; Drink</source>
+        <translation>Mat og drikke</translation>
+    </message>
+    <message>
+        <source>Travel &amp; Places</source>
+        <translation>Reise og steder</translation>
+    </message>
+    <message>
+        <source>Activities</source>
+        <translation>Aktiviteter</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Ting</translation>
+    </message>
+    <message>
+        <source>Symbols</source>
+        <translation>Symboler</translation>
+    </message>
+    <message>
+        <source>Flags</source>
+        <translation>Flagg</translation>
+    </message>
+    <message>
+        <source>Results</source>
+        <translation>Treff</translation>
+    </message>
+    <message>
+        <source>Recently used</source>
+        <translation>Sist brukt</translation>
+    </message>
+    <message>
+        <source>Search for emoji</source>
+        <translation>Søk etter emoji</translation>
+    </message>
+    <message>
+        <source>No emoji found</source>
+        <translation>Fant ingen emoji</translation>
     </message>
 </context>
 <context>
@@ -1140,6 +1212,34 @@
         <source>Always shown</source>
         <translation>Vises alltid</translation>
     </message>
+    <message>
+        <source>Enable emoji in Tooter</source>
+        <translation>Aktiver emoji i Tooter</translation>
+    </message>
+    <message>
+        <source>Downloads the Twemoji emoji icon set (about 6 MB) and installs it on the phone, so emoji look the same and show quickly, also offline.</source>
+        <translation>Laster ned emoji-ikonsettet Twemoji (ca. 6 MB) og installerer det på telefonen, så emoji vises likt og raskt, også uten nett.</translation>
+    </message>
+    <message>
+        <source>Downloading … %1 %</source>
+        <translation>Laster ned … %1 %</translation>
+    </message>
+    <message>
+        <source>Installed · Twemoji %1 · %2 MB</source>
+        <translation>Installert · Twemoji %1 · %2 MB</translation>
+    </message>
+    <message>
+        <source>Could not install Twemoji: %1</source>
+        <translation>Kunne ikke installere Twemoji: %1</translation>
+    </message>
+    <message>
+        <source>Not installed</source>
+        <translation>Ikke installert</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Prøv igjen</translation>
+    </message>
 </context>
 <context>
     <name>TagStatsPage</name>
@@ -1259,6 +1359,13 @@
     <message>
         <source>Mention</source>
         <translation type="unfinished">Nevning</translation>
+    </message>
+</context>
+<context>
+    <name>TwemojiManager</name>
+    <message>
+        <source>The download was not the expected Twemoji release</source>
+        <translation>Nedlastingen var ikke den forventede Twemoji-utgaven</translation>
     </message>
 </context>
 <context>

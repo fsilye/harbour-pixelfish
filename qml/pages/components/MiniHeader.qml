@@ -1,5 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import "../../lib/API.js" as Logic
 
 
 Item {
@@ -9,14 +10,17 @@ Item {
 
     Label {
         id: lblName
-        text: model.account_display_name ? model.account_display_name : model.account_username.split('@')[0]
+        text: Logic.emojifyText(model.account_display_name ? model.account_display_name : model.account_username.split('@')[0], font.pixelSize, appWindow.twemoji)
+        textFormat: Text.StyledText
         font.weight: Font.Bold
         font.pixelSize: Theme.fontSizeSmall
         color: if ( myList.type === "notifications" && ( model.type === "favourite" || model.type === "reblog" )) {
                    ( pressed ? Theme.secondaryHighlightColor : (!highlight ? Theme.secondaryColor : Theme.secondaryHighlightColor ))
                } else ( pressed ? Theme.highlightColor : ( !highlight ? Theme.primaryColor : Theme.secondaryColor ))
         truncationMode: TruncationMode.Fade
-        width: myList.type !== "follow" ? ( contentWidth > parent.width /2 ? parent.width /2 : contentWidth ) : parent.width - Theme.paddingMedium
+        // At most half the width, and never over the time
+        width: myList.type !== "follow" ? Math.min(contentWidth, parent.width / 2,
+                                                   lblDate.x - Theme.paddingMedium * 2) : parent.width - Theme.paddingMedium
         anchors {
             left: parent.left
             leftMargin: Theme.paddingMedium
@@ -25,7 +29,8 @@ Item {
 
     Label {
         id: lblScreenName
-        visible: model.type !== "follow"
+        // Hidden when a long name leaves no room for it
+        visible: model.type !== "follow" && width > Theme.iconSizeSmall
         text: '@'+account_username
         font.pixelSize: Theme.fontSizeExtraSmall
         color: ( pressed ? Theme.secondaryHighlightColor : Theme.secondaryColor )

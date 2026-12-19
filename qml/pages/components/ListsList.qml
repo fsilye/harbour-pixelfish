@@ -68,8 +68,20 @@ SilicaListView {
                 verticalCenter: parent.verticalCenter
             }
 
+            // Twemoji when it is on, else the system font
+            Image {
+                id: listEmoji
+                visible: status === Image.Ready
+                source: appWindow.twemoji && delegate.parts.emoji !== "" ? Logic.emojiUrl(delegate.parts.emoji) : ""
+                width: Theme.iconSizeMedium * 0.8
+                height: width
+                sourceSize.width: width
+                sourceSize.height: height
+                anchors.centerIn: parent
+            }
+
             Label {
-                visible: delegate.parts.emoji !== ""
+                visible: delegate.parts.emoji !== "" && !listEmoji.visible
                 text: delegate.parts.emoji
                 font.pixelSize: Theme.fontSizeExtraLarge
                 anchors.centerIn: parent

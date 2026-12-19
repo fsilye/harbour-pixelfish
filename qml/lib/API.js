@@ -1,5 +1,6 @@
 .pragma library
 .import QtQuick.LocalStorage 2.0 as LS
+.import "Twemoji.js" as Twemoji
 
 var debug = false;
 var db = LS.LocalStorage.openDatabaseSync("tooterb", "", "harbour-tooterb", 100000);
@@ -281,6 +282,26 @@ function updateStatus(item, extraModels) {
             setAttachments(model, i, item.attachments || [])
         }
     })
+}
+
+/*
+ * Emoji as Twemoji pictures, a little larger than the text around them.
+ * pixelSize: the text's font size; on: appWindow.twemoji, so the text
+ * changes when Twemoji is turned on or off.
+ */
+function emojify(html, pixelSize, on) {
+    return on ? Twemoji.emojify(html, Math.round(pixelSize * 1.2)) : (html || "")
+}
+
+/* Plain text, e.g. a name, as styled text, with Twemoji pictures when on */
+function emojifyText(text, pixelSize, on) {
+    if (on) return Twemoji.emojifyText(text, Math.round(pixelSize * 1.2))
+    return String(text || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+}
+
+/* The Twemoji picture of one emoji, or "" */
+function emojiUrl(glyph) {
+    return Twemoji.url(glyph)
 }
 
 /*

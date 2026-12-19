@@ -158,8 +158,8 @@ Page {
 
                 Label {
                     width: parent.width
-                    text: model.account_display_name ? model.account_display_name : model.account_username
-                    textFormat: Text.PlainText
+                    text: Logic.emojifyText(model.account_display_name ? model.account_display_name : model.account_username, font.pixelSize, appWindow.twemoji)
+                    textFormat: Text.StyledText
                     color: delegate.highlighted ? Theme.highlightColor : Theme.primaryColor
                     font.pixelSize: Theme.fontSizeSmall
                     truncationMode: TruncationMode.Fade

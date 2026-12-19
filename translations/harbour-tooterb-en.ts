@@ -94,6 +94,26 @@
         <source>Italian Translation</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Emoji</source>
+        <translation>Emoji</translation>
+    </message>
+    <message>
+        <source>Twemoji</source>
+        <translation>Twemoji</translation>
+    </message>
+    <message>
+        <source>Unicode emoji data (emoji picker)</source>
+        <translation>Unicode emoji data (emoji picker)</translation>
+    </message>
+    <message>
+        <source>Emoji are shown with Twemoji, downloaded and installed on the phone. The graphics are by Twitter, Inc and other contributors, kept up by the jdecked/twemoji project, and licensed under CC-BY 4.0.</source>
+        <translation>Emoji are shown with Twemoji, downloaded and installed on the phone. The graphics are by Twitter, Inc and other contributors, kept up by the jdecked/twemoji project, and licensed under CC-BY 4.0.</translation>
+    </message>
+    <message>
+        <source>License (CC-BY 4.0)</source>
+        <translation>License (CC-BY 4.0)</translation>
+    </message>
 </context>
 <context>
     <name>AddMembersPage</name>
@@ -265,6 +285,58 @@
     <message>
         <source>Tap to insert</source>
         <translation>Tap to insert</translation>
+    </message>
+    <message>
+        <source>Smileys &amp; Emotion</source>
+        <translation>Smileys &amp; Emotion</translation>
+    </message>
+    <message>
+        <source>People &amp; Body</source>
+        <translation>People &amp; Body</translation>
+    </message>
+    <message>
+        <source>Animals &amp; Nature</source>
+        <translation>Animals &amp; Nature</translation>
+    </message>
+    <message>
+        <source>Food &amp; Drink</source>
+        <translation>Food &amp; Drink</translation>
+    </message>
+    <message>
+        <source>Travel &amp; Places</source>
+        <translation>Travel &amp; Places</translation>
+    </message>
+    <message>
+        <source>Activities</source>
+        <translation>Activities</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objects</translation>
+    </message>
+    <message>
+        <source>Symbols</source>
+        <translation>Symbols</translation>
+    </message>
+    <message>
+        <source>Flags</source>
+        <translation>Flags</translation>
+    </message>
+    <message>
+        <source>Results</source>
+        <translation>Results</translation>
+    </message>
+    <message>
+        <source>Recently used</source>
+        <translation>Recently used</translation>
+    </message>
+    <message>
+        <source>Search for emoji</source>
+        <translation>Search for emoji</translation>
+    </message>
+    <message>
+        <source>No emoji found</source>
+        <translation>No emoji found</translation>
     </message>
 </context>
 <context>
@@ -1140,6 +1212,34 @@
         <source>Always shown</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Enable emoji in Tooter</source>
+        <translation>Enable emoji in Tooter</translation>
+    </message>
+    <message>
+        <source>Downloads the Twemoji emoji icon set (about 6 MB) and installs it on the phone, so emoji look the same and show quickly, also offline.</source>
+        <translation>Downloads the Twemoji emoji icon set (about 6 MB) and installs it on the phone, so emoji look the same and show quickly, also offline.</translation>
+    </message>
+    <message>
+        <source>Downloading … %1 %</source>
+        <translation>Downloading … %1 %</translation>
+    </message>
+    <message>
+        <source>Installed · Twemoji %1 · %2 MB</source>
+        <translation>Installed · Twemoji %1 · %2 MB</translation>
+    </message>
+    <message>
+        <source>Could not install Twemoji: %1</source>
+        <translation>Could not install Twemoji: %1</translation>
+    </message>
+    <message>
+        <source>Not installed</source>
+        <translation>Not installed</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Try again</translation>
+    </message>
 </context>
 <context>
     <name>TagStatsPage</name>
@@ -1259,6 +1359,13 @@
     <message>
         <source>Mention</source>
         <translation type="unfinished">Mention</translation>
+    </message>
+</context>
+<context>
+    <name>TwemojiManager</name>
+    <message>
+        <source>The download was not the expected Twemoji release</source>
+        <translation>The download was not the expected Twemoji release</translation>
     </message>
 </context>
 <context>

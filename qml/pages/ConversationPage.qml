@@ -497,7 +497,7 @@ Page {
             onSelectionChanged: {
                 //console.log(selection)
             }
-            onClicked: pageStack.push(emojiDialog)
+            onClicked: pageStack.push(Qt.resolvedUrl("components/EmojiSelect.qml"), { "textField": toot })
         }
 
         SilicaGridView {
@@ -1107,11 +1107,6 @@ Page {
             }
         }
 
-    }
-
-    EmojiSelect {
-        id: emojiDialog
-        textField: toot
     }
 
     InfoBanner {

@@ -1,5 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import "../../lib/API.js" as Logic
 
 
 ListItem {
@@ -65,7 +66,8 @@ ListItem {
 
         Label {
             id: display_name
-            text: model.account_display_name ? model.account_display_name : model.account_username.split('@')[0]
+            text: Logic.emojifyText(model.account_display_name ? model.account_display_name : model.account_username.split('@')[0], font.pixelSize, appWindow.twemoji)
+            textFormat: Text.StyledText
             color: highlighted || textHighlighted ? Theme.highlightColor : Theme.primaryColor
             font.pixelSize: Theme.fontSizeSmall
             truncationMode: TruncationMode.Fade

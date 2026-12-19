@@ -31,10 +31,12 @@ BackgroundItem {
 
     // Pre-compute both color variants - regex only runs when content changes, not on press
     property bool isNotificationCompact: myList.type === "notifications" && (model.type === "favourite" || model.type === "reblog")
-    property string processedContent: isNotificationCompact ? baseDisplayContent :
-        baseDisplayContent.replace(/<a /g, '<a style="text-decoration: none; color:' + Theme.highlightColor + ';" ')
-    property string processedContentPressed: isNotificationCompact ? baseDisplayContent :
-        baseDisplayContent.replace(/<a /g, '<a style="text-decoration: none; color:' + Theme.secondaryColor + ';" ')
+    // Emoji as Twemoji pictures
+    property string emojiContent: Logic.emojify(baseDisplayContent, Theme.fontSizeSmall * appWindow.fontScale, appWindow.twemoji)
+    property string processedContent: isNotificationCompact ? emojiContent :
+        emojiContent.replace(/<a /g, '<a style="text-decoration: none; color:' + Theme.highlightColor + ';" ')
+    property string processedContentPressed: isNotificationCompact ? emojiContent :
+        emojiContent.replace(/<a /g, '<a style="text-decoration: none; color:' + Theme.secondaryColor + ';" ')
     /*
      * A number of elements are only loaded if the tootdata contains the type
      * Speed up loading of any given toot and reduce memory footprint
@@ -586,7 +588,8 @@ BackgroundItem {
 
             Label {
                 id: contentWarningLabel
-                text: status_spoiler_text !== undefined ? status_spoiler_text : ""
+                text: Logic.emojifyText(status_spoiler_text !== undefined ? status_spoiler_text : "", font.pixelSize, appWindow.twemoji)
+                textFormat: Text.StyledText
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.highlightColor
                 truncationMode: TruncationMode.Fade
