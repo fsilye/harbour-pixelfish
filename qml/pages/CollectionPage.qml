@@ -28,6 +28,9 @@ Page {
 
     ListModel { id: postsModel }
 
+    // Answers to an older request (before Reload) are left out
+    property int loadToken: 0
+
     function load() {
         if (loading || atEnd || collectionId === "") return
         loading = true
@@ -35,7 +38,7 @@ Page {
                                "action": "v1.1/collections/items/" + collectionId,
                                "method": "GET",
                                "mode": "mediaPosts",
-                               "model": postsModel,
+                               "token": loadToken,
                                "params": [{ "name": "page", "data": page }],
                                "conf": Logic.conf
                            })
@@ -43,6 +46,7 @@ Page {
 
     function reload() {
         postsModel.clear()
+        loadToken++
         page = 1
         atEnd = false
         loading = false
@@ -114,10 +118,12 @@ Page {
         id: worker
         source: "../lib/Worker.js"
         onMessage: {
-            if (messageObject.mode !== "mediaPosts") return
+            if (messageObject.mode !== "mediaPosts" || messageObject.token !== collectionPage.loadToken) return
             collectionPage.loading = false
+            var posts = messageObject.posts || []
+            for (var i = 0; i < posts.length; i++) postsModel.append(posts[i])
             // 10 come at a time; fewer means there are no more
-            if (!messageObject.success || messageObject.itemsCount < 10) collectionPage.atEnd = true
+            if (!messageObject.success || messageObject.serverCount < 10) collectionPage.atEnd = true
             else collectionPage.page++
         }
     }

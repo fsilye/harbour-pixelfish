@@ -27,14 +27,19 @@ SilicaFlickable {
     contentHeight: column.height + Theme.paddingLarge
     clip: true
 
+    // Each request has its own number: an answer to an older one (another
+    // range chosen meanwhile) is left out
+    property int postsToken: 0
+
     function loadPosts() {
         postsModel.clear()
         loadingPosts = true
+        postsToken++
         worker.sendMessage({
                                "action": "v1.1/discover/posts/trending",
                                "method": "GET",
                                "mode": "discover",
-                               "model": postsModel,
+                               "token": postsToken,
                                "params": [{ "name": "range", "data": ranges[range] }],
                                "conf": Logic.conf
                            })
@@ -103,12 +108,16 @@ SilicaFlickable {
     }
 
     Component.onCompleted: reload()
+    onVisibleChanged: if (visible && postsModel.count === 0 && !loadingPosts) loadPosts()
 
     WorkerScript {
         id: worker
         source: "../../lib/Worker.js"
         onMessage: {
-            if (messageObject.mode === "discover") discover.loadingPosts = false
+            if (messageObject.mode !== "discover" || messageObject.token !== discover.postsToken) return
+            discover.loadingPosts = false
+            var posts = messageObject.posts || []
+            for (var i = 0; i < posts.length; i++) postsModel.append(posts[i])
         }
     }
 

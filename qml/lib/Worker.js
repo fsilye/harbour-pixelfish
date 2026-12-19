@@ -448,22 +448,26 @@ WorkerScript.onMessage = function(msg) {
 
     /** GET: posts as a plain list, e.g. Discover's most liked photos or the
      *  posts in a collection (Pixelfed v1.1). Only posts with a picture or
-     *  a video are kept */
+     *  a video are kept. They are sent back, not put in a model here: the
+     *  page clears its list itself, and a list changed in both places got
+     *  out of step and stayed empty. msg.token comes back as it was */
     if (msg.mode === "discover" || msg.mode === "mediaPosts") {
         API.get(msg.action, msg.params, function(data) {
-            var count = 0
-            for (var di = 0; Array.isArray(data) && di < data.length; di++) {
-                var s = data[di]
+            var posts = []
+            var list = Array.isArray(data) ? data : (data && Array.isArray(data.data) ? data.data : [])
+            for (var di = 0; di < list.length; di++) {
+                var s = list[di]
                 if (!s || !s.media_attachments || !s.media_attachments.length) continue
                 var post = parseToot(s)
                 post['id'] = post['status_id']
-                msg.model.append(post)
-                count++
+                posts.push(post)
             }
-            msg.model.sync()
-            WorkerScript.sendMessage({ 'action': msg.action, 'mode': msg.mode, 'success': true, 'itemsCount': count })
+            WorkerScript.sendMessage({ 'action': msg.action, 'mode': msg.mode, 'success': true,
+                                       'itemsCount': posts.length, 'serverCount': list.length,
+                                       'posts': posts, 'token': msg.token })
         }, function(status) {
-            WorkerScript.sendMessage({ 'action': msg.action, 'mode': msg.mode, 'success': false, 'status': status })
+            WorkerScript.sendMessage({ 'action': msg.action, 'mode': msg.mode, 'success': false,
+                                       'status': status, 'token': msg.token })
         })
         return;
     }
