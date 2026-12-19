@@ -1830,10 +1830,6 @@ Button in a follow request. Keep it short</extracomment>
         <translation>Always shown</translation>
     </message>
     <message>
-        <source>Downloads the Twemoji emoji icon set (about 6 MB) and installs it on the phone, so emoji look the same and show quickly, also offline.</source>
-        <translation>Downloads the Twemoji emoji icon set (about 6 MB) and installs it on the phone, so emoji look the same and show quickly, also offline.</translation>
-    </message>
-    <message>
         <source>Downloading … %1 %</source>
         <translation>Downloading … %1 %</translation>
     </message>
@@ -1906,6 +1902,10 @@ Button in a follow request. Keep it short</extracomment>
         <source>Stories</source>
         <extracomment>The tab with the stories of the last 24 hours</extracomment>
         <translation>Stories</translation>
+    </message>
+    <message>
+        <source>Downloads the Twemoji emoji icon set (about 6 MB) and installs it on the phone.</source>
+        <translation>Downloads the Twemoji emoji icon set (about 6 MB) and installs it on the phone.</translation>
     </message>
 </context>
 <context>

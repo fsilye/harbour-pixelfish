@@ -1035,7 +1035,7 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         <translation>@käyttäjä tai #termi</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="645"/>
+        <location filename="../qml/pages/MainPage.qml" line="644"/>
         <source>Conversation</source>
         <translation>Keskustelu</translation>
     </message>
@@ -1934,25 +1934,25 @@ Button in a follow request. Keep it short</extracomment>
 <context>
     <name>ProfilePage</name>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="322"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="319"/>
         <source>Followers</source>
         <extracomment>Will show as: &quot;35 Followers&quot;</extracomment>
         <translation>Seuraajat</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="331"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="328"/>
         <source>Following</source>
         <extracomment>Will show as: &quot;23 Following&quot;</extracomment>
         <translation>Seuraa</translation>
     </message>
     <message>
+        <location filename="../qml/pages/ProfilePage.qml" line="383"/>
         <location filename="../qml/pages/ProfilePage.qml" line="386"/>
-        <location filename="../qml/pages/ProfilePage.qml" line="389"/>
         <source>Mention</source>
         <translation>Maininta</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="375"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="372"/>
         <source>Unfollow</source>
         <extracomment>Is a button. Keep it as short as possible.</extracomment>
         <translation>Lopeta seuraaminen</translation>
@@ -1963,70 +1963,70 @@ Button in a follow request. Keep it short</extracomment>
         <translation type="unfinished">Keskustelu</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="259"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="256"/>
         <source>Open in Browser</source>
         <translation type="unfinished">Avaa selaimessa</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="282"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="279"/>
         <source>Reload</source>
         <translation type="unfinished">Lataa uudelleen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="315"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="312"/>
         <source>Posts</source>
         <extracomment>Will show as: &quot;115 Posts&quot;</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="357"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="354"/>
         <source>Joined %1</source>
         <extracomment>Below the about text. Will show as: &quot;Joined 2022&quot;</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="359"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="356"/>
         <source>Follows you</source>
         <extracomment>Below the about text, when this account follows the user</extracomment>
         <translation type="unfinished">Seuraa sinua</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="377"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="374"/>
         <source>Requested</source>
         <extracomment>Is a button. Keep it as short as possible.</extracomment>
         <translation>Pyydetty</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="379"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="376"/>
         <source>Follow</source>
         <extracomment>Is a button. Keep it as short as possible.</extracomment>
         <translation>Seuraa</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="518"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="515"/>
         <source>No posts yet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="276"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="273"/>
         <source>Unmute</source>
         <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Poista mykistys</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="278"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="275"/>
         <source>Mute</source>
         <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Mykistä</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="267"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="264"/>
         <source>Unblock</source>
         <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Poista estäminen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="269"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="266"/>
         <source>Block</source>
         <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Estä</translation>
@@ -2155,47 +2155,47 @@ Button in a follow request. Keep it short</extracomment>
         <translation>Näytä nuolet hyppäämiseen ylä-/alareunaan nopean vierityksen aikana</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="54"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="58"/>
         <source>Notification</source>
         <translation>Ilmoitus</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="55"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="59"/>
         <source>Show notifications and create alerts</source>
         <translation>Näytä ilmoitukset ja luo hälytykset</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="64"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="72"/>
         <source>Context Menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="65"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="73"/>
         <source>Use context menu instead of button row.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="78"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="90"/>
         <source>Enable emoji in PixelFish</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="150"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="166"/>
         <source>Discover</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="170"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="190"/>
         <source>Account</source>
         <translation>Tili</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="245"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="265"/>
         <source>Add Account</source>
         <translation>Lisää tili</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="261"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="281"/>
         <source>Authorize this app to access your Pixelfed account</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2205,125 +2205,125 @@ Button in a follow request. Keep it short</extracomment>
         <translation>Valinnat</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="133"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="91"/>
+        <source>Downloads the Twemoji emoji icon set (about 6 MB) and installs it on the phone.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="149"/>
         <source>Show in Bottom Navigation</source>
         <extracomment>Section in Settings: which feeds the bottom navigation shows</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="140"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="156"/>
         <source>Home</source>
         <translation>Etusivu</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="141"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="157"/>
         <source>Notifications</source>
         <translation>Ilmoitukset</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="142"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="158"/>
         <source>Local</source>
         <translation>Paikallinen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="143"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="159"/>
         <source>Federated</source>
         <translation>Federointi</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="144"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="160"/>
         <source>Bookmarks</source>
         <translation>Kirjanmerkit</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="145"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="161"/>
         <source>Hashtags</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="147"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="163"/>
         <source>Collections</source>
         <extracomment>The tab with the user&apos;s collections of posts</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="149"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="165"/>
         <source>Stories</source>
         <extracomment>The tab with the stories of the last 24 hours</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="156"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="172"/>
         <source>Always shown</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="200"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="220"/>
         <source>Logging out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="218"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="238"/>
         <source>Log out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="270"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="290"/>
         <source>Press and hold an account to log out.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="282"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="302"/>
         <source>Account on the server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="310"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="330"/>
         <source>Logging out removes %1 from PixelFish only. To take away PixelFish&apos;s access, or to deactivate or delete the account, use your server&apos;s settings in the web browser.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="317"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="337"/>
         <source>App access</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="324"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="344"/>
         <source>Deactivate account</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="332"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="352"/>
         <source>Delete account</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="79"/>
-        <source>Downloads the Twemoji emoji icon set (about 6 MB) and installs it on the phone, so emoji look the same and show quickly, also offline.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="105"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="121"/>
         <source>Downloading … %1 %</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="116"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="132"/>
         <source>Installed · Twemoji %1 · %2 MB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="119"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="135"/>
         <source>Could not install Twemoji: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="120"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="136"/>
         <source>Not installed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="126"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="142"/>
         <source>Try again</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2581,28 +2581,28 @@ Button in a follow request. Keep it short</extracomment>
     </message>
     <message>
         <location filename="../qml/pages/components/VisualContainer.qml" line="567"/>
-        <location filename="../qml/pages/components/VisualContainer.qml" line="830"/>
+        <location filename="../qml/pages/components/VisualContainer.qml" line="833"/>
         <source>Conversation</source>
         <translation type="unfinished">Keskustelu</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/VisualContainer.qml" line="639"/>
+        <location filename="../qml/pages/components/VisualContainer.qml" line="642"/>
         <source>Show less</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/VisualContainer.qml" line="639"/>
+        <location filename="../qml/pages/components/VisualContainer.qml" line="642"/>
         <source>Show more</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/VisualContainer.qml" line="764"/>
+        <location filename="../qml/pages/components/VisualContainer.qml" line="767"/>
         <source>Delete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/VisualContainer.qml" line="782"/>
         <location filename="../qml/pages/components/VisualContainer.qml" line="785"/>
+        <location filename="../qml/pages/components/VisualContainer.qml" line="788"/>
         <source>Edit</source>
         <translation type="unfinished"></translation>
     </message>

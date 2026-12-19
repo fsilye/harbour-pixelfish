@@ -583,9 +583,8 @@ Page {
 
         switch (parsed.type) {
         case "tag":
-            // Navigate to tag timeline
-            tlSearch.search = "#" + parsed.tag
-            showFeed("search")
+            // The newest posts with the hashtag, on a page of their own
+            pageStack.push(Qt.resolvedUrl("HashtagPage.qml"), { "tag": parsed.tag })
             break
 
         case "profile":

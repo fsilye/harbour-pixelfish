@@ -88,7 +88,7 @@ Page {
             IconTextSwitch {
                 id: twemojiSwitch
                 text: qsTr("Enable emoji in PixelFish")
-                description: qsTr("Downloads the Twemoji emoji icon set (about 6 MB) and installs it on the phone, so emoji look the same and show quickly, also offline.")
+                description: qsTr("Downloads the Twemoji emoji icon set (about 6 MB) and installs it on the phone.")
                 icon.source: "../images/icon-m-emoji.svg"
                 // The same size for the Sailfish icons and the app's own SVG icons,
                 // which are otherwise drawn at their own 64 points

@@ -232,13 +232,10 @@ Page {
 
     function noteLink(link) {
         var test = link.split("/")
-        if (test.length === 5 && (test[3] === "tags" || test[3] === "tag") ) {
-            pageStack.pop(pageStack.find(function(page) {
-                var check = page.isFirstPage === true
-                if (check)
-                    page.onLinkActivated(link)
-                return check
-            }))
+        var parsed = Logic.parseMastodonUrl(link)
+        if (parsed.type === "tag") {
+            // The newest posts with the hashtag, on a page of their own
+            pageStack.push(Qt.resolvedUrl("HashtagPage.qml"), { "tag": parsed.tag })
         } else if (test.length === 4 && test[3][0] === "@" ) {
             pageStack.pop(pageStack.find(function(page) {
                 var check = page.isFirstPage === true

@@ -572,6 +572,9 @@ BackgroundItem {
                                mdl: m,
                                type: "reply"
                            })
+            } else if (parsed.type === "tag") {
+                // The newest posts with the hashtag, on a page of their own
+                pageStack.push(Qt.resolvedUrl("../HashtagPage.qml"), { "tag": parsed.tag })
             } else if (parsed.type !== "unknown") {
                 pageStack.pop(pageStack.find(function(page) {
                     var check = page.isFirstPage === true

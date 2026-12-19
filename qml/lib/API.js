@@ -494,7 +494,7 @@ function func() {
  * - Status (alt): https://instance.tld/users/username/statuses/123456789
  * - Profile: https://instance.tld/@username
  * - Profile (alt): https://instance.tld/users/username
- * - Tag: https://instance.tld/tags/tagname or /tag/tagname
+ * - Tag: https://instance.tld/tags/tagname, /tag/tagname or /discover/tags/tagname
  */
 function parseMastodonUrl(url) {
     if (!url || typeof url !== "string") {
@@ -506,8 +506,9 @@ function parseMastodonUrl(url) {
         return { type: "unknown", url: url }
     }
 
-    // Normalize: remove trailing slash(es) before parsing
-    var normalizedUrl = url.replace(/\/+$/, '')
+    // Normalize: leave out ?query and #fragment (Pixelfed's hashtag links
+    // end in "?src=hash"), and trailing slash(es), before parsing
+    var normalizedUrl = url.split(/[?#]/)[0].replace(/\/+$/, '')
 
     var parts = normalizedUrl.split("/")
    if (debug) console.log("logging parts");
@@ -534,6 +535,16 @@ function parseMastodonUrl(url) {
             type: "tag",
             instance: instance,
             tag: decodeURIComponent(pathPart2),
+            url: url
+        }
+    }
+
+    // Pixelfed's tag pattern: /discover/tags/tagname
+    if (parts.length === 6 && pathPart1 === "discover" && pathPart2 === "tags") {
+        return {
+            type: "tag",
+            instance: instance,
+            tag: decodeURIComponent(pathPart3),
             url: url
         }
     }
