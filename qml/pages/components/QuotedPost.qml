@@ -101,7 +101,7 @@ Rectangle {
                 return Logic.emojify(content, font.pixelSize, appWindow.twemoji)
             }
             textFormat: Text.StyledText
-            font.pixelSize: Theme.fontSizeExtraSmall * appWindow.fontScale
+            font.pixelSize: Theme.fontSizeExtraSmall
             color: Theme.primaryColor
             wrapMode: Text.Wrap
             maximumLineCount: 6

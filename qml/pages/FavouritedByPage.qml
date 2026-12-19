@@ -88,7 +88,7 @@ Page {
                         visible: text.length > 0
                         text: favouritedByPage.preview
                         textFormat: Text.StyledText
-                        font.pixelSize: Theme.fontSizeSmall * appWindow.fontScale
+                        font.pixelSize: Theme.fontSizeSmall
                         color: tootItem.highlighted ? Theme.highlightColor : Theme.primaryColor
                         wrapMode: Text.Wrap
                         maximumLineCount: 4

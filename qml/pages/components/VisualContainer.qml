@@ -40,7 +40,7 @@ BackgroundItem {
     property bool isMainPost: typeof myList.type !== "undefined" && myList.type === "conversation"
                               && typeof myList.mainStatusId !== "undefined" && model.status_id === myList.mainStatusId
     // Emoji as Twemoji pictures
-    property string emojiContent: Logic.emojify(baseDisplayContent, Theme.fontSizeSmall * appWindow.fontScale, appWindow.twemoji)
+    property string emojiContent: Logic.emojify(baseDisplayContent, Theme.fontSizeSmall, appWindow.twemoji)
     property string processedContent: isNotificationCompact ? emojiContent :
         emojiContent.replace(/<a /g, '<a style="text-decoration: none; color:' + Theme.highlightColor + ';" ')
     property string processedContentPressed: isNotificationCompact ? emojiContent :
@@ -527,7 +527,7 @@ BackgroundItem {
         visible: model.type !== "gap" && model.type !== "follow"
         text: pressed ? processedContentPressed : processedContent
         textFormat: myList.type === "notifications" && ( model.type === "favourite" || model.type === "reblog" ) ? Text.StyledText : Text.RichText
-        font.pixelSize: Theme.fontSizeSmall * appWindow.fontScale
+        font.pixelSize: Theme.fontSizeSmall
         wrapMode: Text.Wrap
         truncationMode: TruncationMode.Elide
         color: if (myList.type === "notifications" && ( model.type === "favourite" || model.type === "reblog" )) {
@@ -637,7 +637,7 @@ BackgroundItem {
             return true
         }
         text: expanded ? qsTr("Show less") : qsTr("Show more")
-        font.pixelSize: Theme.fontSizeSmall * appWindow.fontScale
+        font.pixelSize: Theme.fontSizeSmall
         color: Theme.highlightColor
         anchors {
             left: lblContent.left

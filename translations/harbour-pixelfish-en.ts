@@ -1240,14 +1240,6 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         <translation>Show arrows to jump to top/bottom when scrolling fast</translation>
     </message>
     <message>
-        <source>Font Size</source>
-        <translation>Font Size</translation>
-    </message>
-    <message>
-        <source>Sample text</source>
-        <translation>Sample text</translation>
-    </message>
-    <message>
         <source>Notification</source>
         <translation>Notification</translation>
     </message>

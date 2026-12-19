@@ -1225,14 +1225,6 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         <translation>Avauktorisera denna app att använda Mastodon-kontot och ta bort informationen om kontot från telefonen</translation>
     </message>
     <message>
-        <source>Font Size</source>
-        <translation>Textstorlek</translation>
-    </message>
-    <message>
-        <source>Sample text</source>
-        <translation>Exempeltext</translation>
-    </message>
-    <message>
         <source>Quick Scroll Arrows</source>
         <translation>Snabbskrollpilar</translation>
     </message>

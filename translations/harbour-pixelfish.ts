@@ -1225,14 +1225,6 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         <translation>Deauthorize this app from using your account and remove account data from phone</translation>
     </message>
     <message>
-        <source>Font Size</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Sample text</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Quick Scroll Arrows</source>
         <translation type="unfinished"></translation>
     </message>

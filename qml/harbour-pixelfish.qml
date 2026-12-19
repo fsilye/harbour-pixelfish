@@ -40,7 +40,6 @@ ApplicationWindow {
     cover: Qt.resolvedUrl("cover/CoverPage.qml")
     property bool debug: false
     // Global font scale property - reactive, updates UI immediately
-    property real fontScale: 1.0
     // Global quick scroll setting - reactive
     property bool quickScrollEnabled: true
     // Global quick scroll setting - reactive
@@ -104,8 +103,9 @@ ApplicationWindow {
                 Logic.conf['notificationLastID'] = 0
             if (!Logic.conf['accounts'])
                 Logic.conf['accounts'] = []
-            if (typeof Logic.conf['fontScale'] !== "undefined")
-                appWindow.fontScale = Logic.conf['fontScale']
+            // The text follows the size in the phone's settings (Display >
+            // Text size); the app's own font size is gone
+            delete Logic.conf['fontScale']
             appWindow.twemojiWanted = Logic.conf['twemoji'] === true
             if (typeof Logic.conf['quickScroll'] !== "undefined")
                 appWindow.quickScrollEnabled = Logic.conf['quickScroll']

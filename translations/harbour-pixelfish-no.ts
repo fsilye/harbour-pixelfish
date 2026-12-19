@@ -1240,14 +1240,6 @@ Pixelfed er et fritt, åpent og reklamefritt nettverk for å dele bilder. Det er
         <translation>Vis piler for å hoppe til toppen eller bunnen ved rask scrolling</translation>
     </message>
     <message>
-        <source>Font Size</source>
-        <translation>Fontstørrelse</translation>
-    </message>
-    <message>
-        <source>Sample text</source>
-        <translation>Eksempeltekst</translation>
-    </message>
-    <message>
         <source>Notification</source>
         <translation>Varsel</translation>
     </message>

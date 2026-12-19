@@ -1227,14 +1227,6 @@ Pixelfed er et fritt, åpent og reklamefritt nettverk for å dele bilder. Det er
         <translation>Deautoriser denne appen fra å bruke kontoen din og fjern kontodata fra telefonen</translation>
     </message>
     <message>
-        <source>Font Size</source>
-        <translation>Skriftstørrelse</translation>
-    </message>
-    <message>
-        <source>Sample text</source>
-        <translation>Eksempeltekst</translation>
-    </message>
-    <message>
         <source>Quick Scroll Arrows</source>
         <translation>Hurtigscroll-piler</translation>
     </message>
