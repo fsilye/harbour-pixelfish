@@ -928,6 +928,33 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     </message>
 </context>
 <context>
+    <name>ServerAccountDialog</name>
+    <message>
+        <source>Open server</source>
+        <translation>Open server</translation>
+    </message>
+    <message>
+        <source>Delete your Pixelfed account?</source>
+        <translation>Delete your Pixelfed account?</translation>
+    </message>
+    <message>
+        <source>Deactivate your Pixelfed account?</source>
+        <translation>Deactivate your Pixelfed account?</translation>
+    </message>
+    <message>
+        <source>Deactivating hides your profile, photos and comments until you log in on the server again. Nothing is deleted.</source>
+        <translation>Deactivating hides your profile, photos and comments until you log in on the server again. Nothing is deleted.</translation>
+    </message>
+    <message>
+        <source>Your server&apos;s settings page opens in the web browser. Log in there and confirm with your password. On newer servers you find it under Security.</source>
+        <translation>Your server's settings page opens in the web browser. Log in there and confirm with your password. On newer servers you find it under Security.</translation>
+    </message>
+    <message>
+        <source>Deleting removes your photos, videos, comments, followers and the people you follow from the server, for good. It cannot be undone.</source>
+        <translation>Deleting removes your photos, videos, comments, followers and the people you follow from the server, for good. It cannot be undone.</translation>
+    </message>
+</context>
+<context>
     <name>SettingsPage</name>
     <message>
         <source>Settings</source>
@@ -981,14 +1008,6 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     <message>
         <source>Sample text</source>
         <translation>Sample text</translation>
-    </message>
-    <message>
-        <source>Account removed</source>
-        <translation>Account removed</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Remove</translation>
     </message>
     <message>
         <source>Notification</source>
@@ -1074,6 +1093,38 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     <message>
         <source>Authorize this app to access your Pixelfed account</source>
         <translation>Authorize this app to access your Pixelfed account</translation>
+    </message>
+    <message>
+        <source>Logging out</source>
+        <translation>Logging out</translation>
+    </message>
+    <message>
+        <source>Log out</source>
+        <translation>Log out</translation>
+    </message>
+    <message>
+        <source>Press and hold an account to log out.</source>
+        <translation>Press and hold an account to log out.</translation>
+    </message>
+    <message>
+        <source>Account on the server</source>
+        <translation>Account on the server</translation>
+    </message>
+    <message>
+        <source>Logging out removes %1 from PixelFish only. To take away PixelFish&apos;s access, or to deactivate or delete the account, use your server&apos;s settings in the web browser.</source>
+        <translation>Logging out removes %1 from PixelFish only. To take away PixelFish's access, or to deactivate or delete the account, use your server's settings in the web browser.</translation>
+    </message>
+    <message>
+        <source>App access</source>
+        <translation>App access</translation>
+    </message>
+    <message>
+        <source>Deactivate account</source>
+        <translation>Deactivate account</translation>
+    </message>
+    <message>
+        <source>Delete account</source>
+        <translation>Delete account</translation>
     </message>
 </context>
 <context>

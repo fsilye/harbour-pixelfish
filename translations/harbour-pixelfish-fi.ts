@@ -1141,6 +1141,39 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     </message>
 </context>
 <context>
+    <name>ServerAccountDialog</name>
+    <message>
+        <location filename="../qml/pages/ServerAccountDialog.qml" line="36"/>
+        <source>Open server</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ServerAccountDialog.qml" line="42"/>
+        <source>Delete your Pixelfed account?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ServerAccountDialog.qml" line="42"/>
+        <source>Deactivate your Pixelfed account?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ServerAccountDialog.qml" line="62"/>
+        <source>Deleting removes your photos, videos, comments, followers and the people you follow from the server, for good. It cannot be undone.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ServerAccountDialog.qml" line="63"/>
+        <source>Deactivating hides your profile, photos and comments until you log in on the server again. Nothing is deleted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ServerAccountDialog.qml" line="72"/>
+        <source>Your server&apos;s settings page opens in the web browser. Log in there and confirm with your password. On newer servers you find it under Security.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>SettingsPage</name>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="13"/>
@@ -1204,22 +1237,12 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         <translation>Tili</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="263"/>
-        <source>Account removed</source>
-        <translation>Tili poistettu</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="278"/>
-        <source>Remove</source>
-        <translation>Poista</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="305"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="310"/>
         <source>Add Account</source>
         <translation>Lisää tili</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="321"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="326"/>
         <source>Authorize this app to access your Pixelfed account</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1292,6 +1315,46 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="223"/>
         <source>Always shown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="265"/>
+        <source>Logging out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="283"/>
+        <source>Log out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="335"/>
+        <source>Press and hold an account to log out.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="347"/>
+        <source>Account on the server</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="375"/>
+        <source>Logging out removes %1 from PixelFish only. To take away PixelFish&apos;s access, or to deactivate or delete the account, use your server&apos;s settings in the web browser.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="382"/>
+        <source>App access</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="389"/>
+        <source>Deactivate account</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="397"/>
+        <source>Delete account</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

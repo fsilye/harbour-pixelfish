@@ -259,13 +259,18 @@ Page {
 
                     onClicked: column.setActiveAccount(index)
 
-                    function remove() {
-                        remorseAction(qsTr("Account removed"), function() {
+                    // Logs out: the account and its access token are removed
+                    // from PixelFish, and saved at once
+                    function logOut() {
+                        remorseAction(qsTr("Logging out"), function() {
                             Logic.conf.accounts.splice(index, 1)
-                            if (Logic.conf.accounts.length)
-                                column.setActiveAccount(0, true) //Logic.conf.accounts.length - 1
-                            else {
+                            if (Logic.conf.accounts.length) {
+                                column.setActiveAccount(0, true)
+                                Logic.saveData()
+                            } else {
                                 Logic.conf.activeAccount = null
+                                Logic.clearModels()
+                                Logic.saveData()
                                 pageStack.clear()
                                 pageStack.push(Qt.resolvedUrl("LoginPage.qml"))
                             }
@@ -275,8 +280,8 @@ Page {
                     menu: Component {
                         ContextMenu {
                             MenuItem {
-                                text: qsTr("Remove")
-                                onClicked: remove()
+                                text: qsTr("Log out")
+                                onClicked: logOut()
                             }
                         }
                     }
@@ -325,7 +330,79 @@ Page {
                         width: parent.width - Theme.paddingMedium
                         anchors.horizontalCenter: parent.horizontalCenter
                     }
+
+                    Label {
+                        text: qsTr("Press and hold an account to log out.")
+                        font.pixelSize: Theme.fontSizeExtraSmall
+                        wrapMode: Text.Wrap
+                        color: Theme.secondaryHighlightColor
+                        width: parent.width - Theme.paddingMedium
+                        anchors.horizontalCenter: parent.horizontalCenter
+                    }
                 }
+            }
+
+            // The active account on its Pixelfed server: what only the server can do
+            SectionHeader {
+                text: qsTr("Account on the server")
+                visible: serverAccount.instance !== ""
+            }
+
+            Column {
+                id: serverAccount
+                width: parent.width
+                spacing: Theme.paddingMedium
+                visible: instance !== ""
+
+                property string instance: String(Logic.getActiveAccount().instance || "").replace(/\/+$/, "")
+                property string account: {
+                    var info = Logic.getActiveAccount().userInfo
+                    return info && info.account_acct ? "@" + info.account_acct : instance.split("//").pop()
+                }
+
+                Connections {
+                    target: column
+                    onActiveAccountChanged: {
+                        serverAccount.instance = String(Logic.getActiveAccount().instance || "").replace(/\/+$/, "")
+                        var info = Logic.getActiveAccount().userInfo
+                        serverAccount.account = info && info.account_acct ? "@" + info.account_acct : serverAccount.instance.split("//").pop()
+                    }
+                }
+
+                Label {
+                    x: Theme.horizontalPageMargin
+                    width: parent.width - 2 * x
+                    text: qsTr("Logging out removes %1 from PixelFish only. To take away PixelFish's access, or to deactivate or delete the account, use your server's settings in the web browser.").arg(serverAccount.account)
+                    font.pixelSize: Theme.fontSizeExtraSmall
+                    wrapMode: Text.Wrap
+                    color: Theme.highlightColor
+                }
+
+                Button {
+                    text: qsTr("App access")
+                    preferredWidth: Theme.buttonWidthLarge
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    onClicked: Qt.openUrlExternally(serverAccount.instance + "/settings/applications")
+                }
+
+                Button {
+                    text: qsTr("Deactivate account")
+                    preferredWidth: Theme.buttonWidthLarge
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    onClicked: pageStack.push(Qt.resolvedUrl("ServerAccountDialog.qml"),
+                                              { mode: "deactivate", instance: serverAccount.instance, account: serverAccount.account })
+                }
+
+                Button {
+                    text: qsTr("Delete account")
+                    preferredWidth: Theme.buttonWidthLarge
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    color: Theme.errorColor
+                    onClicked: pageStack.push(Qt.resolvedUrl("ServerAccountDialog.qml"),
+                                              { mode: "delete", instance: serverAccount.instance, account: serverAccount.account })
+                }
+
+                Item { width: 1; height: Theme.paddingLarge }
             }
         }
     }

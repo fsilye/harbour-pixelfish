@@ -20,9 +20,9 @@ Sailfish OS 5.2.0.22 or newer.
 | Version | Content |
 |---|---|
 | 0.1   | New name, icon and cover. Login against Pixelfed only. Mastodon-only parts (lists, trends, hashtag statistics) removed |
-| 0.1.5 | Log out, and delete an account |
 | 0.2   | Home feed with photo cards, post page with a swipeable carousel |
 | 0.3   | Profile with a grid of posts |
+| 0.3.5 | Log out; deactivate or delete the account on the server, and manage the app's access there |
 | 0.4   | New post: several photos, order, alt text per photo, EXIF and GPS stripped before upload |
 | 0.5   | Notifications and Discover |
 | 0.6   | Hashtags, bookmarks and collections |

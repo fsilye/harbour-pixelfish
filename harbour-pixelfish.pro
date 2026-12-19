@@ -70,6 +70,7 @@ DISTFILES += qml/harbour-pixelfish.qml \
     qml/pages/LanguagePage.qml \
     qml/pages/components/EmojiCell.qml \
     qml/pages/WelcomePage.qml \
+    qml/pages/ServerAccountDialog.qml \
     qml/pages/components/PersonRow.qml \
     qml/pages/components/HashtagList.qml \
     qml/pages/components/ProfileStat.qml \

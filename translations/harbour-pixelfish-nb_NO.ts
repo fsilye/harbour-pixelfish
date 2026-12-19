@@ -928,6 +928,33 @@ Pixelfed er et fritt, åpent og reklamefritt nettverk for å dele bilder. Det er
     </message>
 </context>
 <context>
+    <name>ServerAccountDialog</name>
+    <message>
+        <source>Open server</source>
+        <translation>Åpne serveren</translation>
+    </message>
+    <message>
+        <source>Delete your Pixelfed account?</source>
+        <translation>Slette Pixelfed-kontoen din?</translation>
+    </message>
+    <message>
+        <source>Deactivate your Pixelfed account?</source>
+        <translation>Deaktivere Pixelfed-kontoen din?</translation>
+    </message>
+    <message>
+        <source>Deactivating hides your profile, photos and comments until you log in on the server again. Nothing is deleted.</source>
+        <translation>Deaktivering skjuler profilen, bildene og kommentarene dine til du logger inn på serveren igjen. Ingenting blir slettet.</translation>
+    </message>
+    <message>
+        <source>Your server&apos;s settings page opens in the web browser. Log in there and confirm with your password. On newer servers you find it under Security.</source>
+        <translation>Innstillingssiden til serveren din åpnes i nettleseren. Logg inn der og bekreft med passordet ditt. På nyere servere finner du det under Sikkerhet.</translation>
+    </message>
+    <message>
+        <source>Deleting removes your photos, videos, comments, followers and the people you follow from the server, for good. It cannot be undone.</source>
+        <translation>Sletting fjerner bildene, videoene, kommentarene, følgerne dine og dem du følger fra serveren, for godt. Det kan ikke angres.</translation>
+    </message>
+</context>
+<context>
     <name>SettingsPage</name>
     <message>
         <source>Settings</source>
@@ -960,14 +987,6 @@ Pixelfed er et fritt, åpent og reklamefritt nettverk for å dele bilder. Det er
     <message>
         <source>Deauthorize this app from using your account and remove account data from phone</source>
         <translation>Deautoriser denne appen fra å bruke kontoen din og fjern kontodata fra telefonen</translation>
-    </message>
-    <message>
-        <source>Account removed</source>
-        <translation>Konto slettet</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Slett</translation>
     </message>
     <message>
         <source>Font Size</source>
@@ -1074,6 +1093,38 @@ Pixelfed er et fritt, åpent og reklamefritt nettverk for å dele bilder. Det er
     <message>
         <source>Authorize this app to access your Pixelfed account</source>
         <translation>Gi denne appen tilgang til Pixelfed-kontoen din</translation>
+    </message>
+    <message>
+        <source>Logging out</source>
+        <translation>Logger ut</translation>
+    </message>
+    <message>
+        <source>Log out</source>
+        <translation>Logg ut</translation>
+    </message>
+    <message>
+        <source>Press and hold an account to log out.</source>
+        <translation>Trykk og hold på en konto for å logge ut.</translation>
+    </message>
+    <message>
+        <source>Account on the server</source>
+        <translation>Konto på serveren</translation>
+    </message>
+    <message>
+        <source>Logging out removes %1 from PixelFish only. To take away PixelFish&apos;s access, or to deactivate or delete the account, use your server&apos;s settings in the web browser.</source>
+        <translation>Å logge ut fjerner %1 bare fra PixelFish. For å ta fra PixelFish tilgangen, eller for å deaktivere eller slette kontoen, bruker du innstillingene på serveren i nettleseren.</translation>
+    </message>
+    <message>
+        <source>App access</source>
+        <translation>Apptilgang</translation>
+    </message>
+    <message>
+        <source>Deactivate account</source>
+        <translation>Deaktiver kontoen</translation>
+    </message>
+    <message>
+        <source>Delete account</source>
+        <translation>Slett kontoen</translation>
     </message>
 </context>
 <context>
