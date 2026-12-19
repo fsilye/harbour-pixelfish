@@ -32,9 +32,6 @@ SilicaListView {
     property string title
     property string description
     // Profile timelines: show "Add user to list" for an account the user follows
-    property bool canAddToList: false
-    property string listAccountId: ""
-    property string listAccountName: ""
     property ListModel mdl: []
     property variant params: []
     property var notificationIds: []
@@ -176,17 +173,6 @@ SilicaListView {
             }
         }
 */
-        MenuItem {
-            text: qsTr("Add user to list")
-            visible: myList.canAddToList
-            onClicked: {
-                pageStack.push(Qt.resolvedUrl("../AddToListsPage.qml"), {
-                                   "accountId": myList.listAccountId,
-                                   "accountName": myList.listAccountName
-                               })
-            }
-        }
-
         MenuItem {
             text: qsTr("Reload")
             onClicked: {

@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Icon=harbour-pixelfish
+Exec=harbour-pixelfish %u
+Name=PixelFish
+X-DBusActivatable=true
+
+MimeType=text/html;x-scheme-handler/https;
+
+#X-Maemo-Service=io.github.fsilye.pixelfish
+#X-Maemo-Object-Path=/io/github/fsilye/pixelfish
+#X-Maemo-Method=io.github.fsilye.pixelfish.openUrl
+
+[X-Sailjail]
+OrganizationName=io.github.fsilye
+ApplicationName=pixelfish
+Permissions=Internet;Audio;MediaIndexing;RemovableMedia;UserDirs;
+ExecDBus=harbour-pixelfish --dbus

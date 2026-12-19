@@ -24,14 +24,14 @@ void Notifications::notify(QString appName, QString summary, QString body, bool 
     {
         notif.setPreviewSummary(summary);
         notif.setPreviewBody(body);
-        notif.setCategory("x-harbour.tooterb.activity");
+        notif.setCategory("x-harbour.pixelfish.activity");
         if (issuekey.isEmpty())
         {
             remoteactions << Notification::remoteAction("default",
                                                         QString(),
-                                                        "de.poetaster.habour.tooterb",
+                                                        "io.github.fsilye.harbour.pixelfish",
                                                         "/",
-                                                        "de.poetaster.habour.tooterb",
+                                                        "io.github.fsilye.harbour.pixelfish",
                                                         "openapp",
                                                          QVariantList());
         }
@@ -42,12 +42,12 @@ void Notifications::notify(QString appName, QString summary, QString body, bool 
         notif.setSummary(summary);
         notif.setBody(body);
         notif.setItemCount(1);
-        notif.setCategory("x-harbour.tooterb.activity");
+        notif.setCategory("x-harbour.pixelfish.activity");
         remoteactions << Notification::remoteAction("app",
                                                     QString(),
-                                                    "de.poetaster.habour.tooterb",
+                                                    "io.github.fsilye.harbour.pixelfish",
                                                     "/",
-                                                    "de.poetaster.habour.tooterb",
+                                                    "io.github.fsilye.harbour.pixelfish",
                                                     "openapp",
                                                      QVariantList());
     }
@@ -64,9 +64,9 @@ void Notifications::notify(QString appName, QString summary, QString body, bool 
 
         remoteactions << Notification::remoteAction("default",
                                                     QString(),
-                                                    "de.poetaster.habour.tooterb",
+                                                    "io.github.fsilye.harbour.pixelfish",
                                                     "/",
-                                                    "de.poetaster.habour.tooterb",
+                                                    "io.github.fsilye.harbour.pixelfish",
                                                     "openUrl",
                                                      args);
     }

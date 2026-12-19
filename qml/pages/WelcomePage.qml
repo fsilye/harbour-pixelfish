@@ -3,7 +3,7 @@ import Sailfish.Silica 1.0
 import "components"
 import "../lib/API.js" as Logic
 
-// Shown once, after the first login: who made Tooter, and accounts to follow
+// Shown once, after the first login: who made PixelFish, and accounts to follow
 Page {
     id: welcomePage
 
@@ -136,29 +136,31 @@ Page {
     }
 
     ListModel { id: developers }
+    ListModel { id: tooterPeople }
     ListModel { id: others }
 
     Component.onCompleted: {
-        addPeople(developers, [["poetaster@mastodon.gamedev.place", "poetaster"],
-                               ["molan@fosstodon.org", "molan"],
-                               ["frankps@babb.no", "frankps"]])
-        addPeople(others, [["jolla@techhub.social", "Jolla"],
-                           ["Mastodon@mastodon.social", "Mastodon"]])
+        addPeople(developers, [["frankps@babb.no", "frankps"]])
+        addPeople(tooterPeople, [["poetaster@mastodon.gamedev.place", "poetaster"],
+                                 ["molan@fosstodon.org", "molan"]])
+        addPeople(others, [["pixelfed@pixelfed.social", "Pixelfed"],
+                           ["jolla@techhub.social", "Jolla"]])
         if (!Logic.api) return
         Logic.api.get("accounts/verify_credentials", [], function(me) {
             if (me && me.id) myId = String(me.id)
         })
         loadDomain(function() {
             for (var i = 0; i < developers.count; i++) findAccount(developers, i)
+            for (var t = 0; t < tooterPeople.count; t++) findAccount(tooterPeople, t)
             for (var j = 0; j < others.count; j++) findAccount(others, j)
         })
     }
 
     // The elephant of the cover, in the bottom right corner
     Image {
-        source: "../images/tooter-cover.svg"
+        source: "../images/pixelfish-cover.svg"
         width: Math.min(parent.width, parent.height) * 0.6
-        height: width * 240.1 / 227.9
+        height: width * 220 / 244
         sourceSize.width: width
         sourceSize.height: height
         opacity: 0.4
@@ -186,7 +188,7 @@ Page {
 
                 Image {
                     id: appIcon
-                    source: "../images/harbour-tooterb.svg"
+                    source: "../images/harbour-pixelfish.svg"
                     width: Theme.iconSizeLarge
                     height: width
                     sourceSize.width: width
@@ -196,7 +198,7 @@ Page {
 
                 Label {
                     width: parent.width - appIcon.width - parent.spacing
-                    text: qsTr("Welcome to Mastodon and the Fediverse")
+                    text: qsTr("Welcome to Pixelfed and the Fediverse")
                     color: Theme.highlightColor
                     font.pixelSize: Theme.fontSizeLarge
                     font.family: Theme.fontFamilyHeading
@@ -208,11 +210,11 @@ Page {
             Label {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * Theme.horizontalPageMargin
-                text: qsTr("Thank you for choosing Tooter.")
+                text: qsTr("Thank you for choosing PixelFish.")
                 wrapMode: Text.Wrap
             }
 
-            SectionHeader { text: qsTr("Tooter is developed by") }
+            SectionHeader { text: qsTr("PixelFish is developed by") }
 
             Repeater {
                 model: developers
@@ -220,6 +222,17 @@ Page {
                     me: isMe(model.accountId)
                     onProfileClicked: openProfile(developers, index)
                     onFollowClicked: toggleFollow(developers, index)
+                }
+            }
+
+            SectionHeader { text: qsTr("Built on Tooter by") }
+
+            Repeater {
+                model: tooterPeople
+                delegate: PersonRow {
+                    me: isMe(model.accountId)
+                    onProfileClicked: openProfile(tooterPeople, index)
+                    onFollowClicked: toggleFollow(tooterPeople, index)
                 }
             }
 

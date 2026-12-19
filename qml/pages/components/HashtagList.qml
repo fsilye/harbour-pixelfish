@@ -70,10 +70,6 @@ SilicaListView {
 
         menu: ContextMenu {
             MenuItem {
-                text: qsTr("Show statistics for the hashtag")
-                onClicked: pageStack.push(Qt.resolvedUrl("../TagStatsPage.qml"), { "tag": model.tag_name })
-            }
-            MenuItem {
                 text: qsTr("Unfollow #%1").arg(model.tag_name)
                 onClicked: {
                     remorseUnfollow.execute(delegate,
@@ -97,8 +93,8 @@ SilicaListView {
         enabled: hashtagList.count === 0 && !hashtagList.loading
         text: hashtagList.loadFailed ? qsTr("Could not load hashtags") : qsTr("No followed hashtags")
         hintText: hashtagList.loadFailed
-                  ? qsTr("Following hashtags needs Mastodon 4.0 or newer on your server")
-                  : qsTr("Hashtags you follow on Mastodon are listed here")
+                  ? qsTr("Your server does not support following hashtags")
+                  : qsTr("Hashtags you follow are listed here")
     }
 
     BusyIndicator {

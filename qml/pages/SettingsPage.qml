@@ -86,7 +86,7 @@ Page {
             // Twemoji: downloaded and installed when turned on
             IconTextSwitch {
                 id: twemojiSwitch
-                text: qsTr("Enable emoji in Tooter")
+                text: qsTr("Enable emoji in PixelFish")
                 description: qsTr("Downloads the Twemoji emoji icon set (about 6 MB) and installs it on the phone, so emoji look the same and show quickly, also offline.")
                 icon.source: "../images/icon-m-emoji.svg"
                 automaticCheck: false
@@ -214,9 +214,7 @@ Page {
                     { "slug": "federated", "name": qsTr("Federated"), "icon": "image://theme/icon-m-website" },
                     { "slug": "bookmarks", "name": qsTr("Bookmarks"), "icon": "../images/icon-m-bookmark.svg" },
                     { "slug": "hashtags", "name": qsTr("Hashtags"), "icon": "../images/icon-m-hashtag.svg" },
-                    { "slug": "lists", "name": qsTr("Lists"), "icon": "../images/icon-m-lists.svg" },
-                    { "slug": "search", "name": qsTr("Search"), "icon": "image://theme/icon-m-search" },
-                    { "slug": "trending", "name": qsTr("Trending"), "icon": "../images/icon-m-trending.svg" }
+                    { "slug": "search", "name": qsTr("Search"), "icon": "image://theme/icon-m-search" }
                 ]
 
                 IconTextSwitch {
@@ -320,7 +318,7 @@ Page {
 
                     Label {
                         id: txtAddAccount
-                        text: qsTr("Authorize this app to access your Mastodon account")
+                        text: qsTr("Authorize this app to access your Pixelfed account")
                         font.pixelSize: Theme.fontSizeExtraSmall
                         wrapMode: Text.Wrap
                         color: Theme.highlightColor

@@ -5,29 +5,25 @@ import '../modules/Opal/About'
 AboutPageBase {
     id: root
     allowedOrientations: Orientation.All
-    appName: "Tooter β"
-    appIcon: Qt.resolvedUrl('../images/harbour-tooterb.svg')
+    appName: "PixelFish"
+    appIcon: Qt.resolvedUrl('../images/harbour-pixelfish.svg')
     appVersion: APP_VERSION
     appRelease: APP_RELEASE
-    description: qsTr("Tooter is Mastodon client for Sailfish OS.")
+    description: qsTr("PixelFish is a Pixelfed client for Sailfish OS, built on Tooter.")
 
     // Fix icon scaling
     _iconItem.sourceSize.width: _iconItem.width
     _iconItem.sourceSize.height: _iconItem.height
 
-    authors: 'poetaster'
+    authors: 'Frank Paul Silye'
     licenses: License { spdxId: 'GPL-3.0-or-later' }
-    sourcesUrl: 'https://github.com/poetaster/harbour-tooter'
+    sourcesUrl: 'https://github.com/fsilye/harbour-pixelfish'
     //translationsUrl: 'https://www.transifex.com/molan-git/tooter-b'
-    homepageUrl: 'https://forum.sailfishos.org/t/tooter-feedback-thread/13508'
+    homepageUrl: 'https://github.com/fsilye/harbour-pixelfish'
     donations.services: [
         DonationService {
             name: qsTr("SFOS Community Liberapay")
             url: "https://liberapay.com/SailfishOScommunityTeam"
-        },
-        DonationService {
-            name: "Liberapay"
-            url: "https://liberapay.com/poetaster"
         }
     ]
 
@@ -59,7 +55,7 @@ AboutPageBase {
     extraSections: [
         InfoSection {
             title: qsTr("Welcome")
-            text: qsTr("The page shown after the first login, with the people behind Tooter and accounts to follow.")
+            text: qsTr("The page shown after the first login, with the people behind PixelFish and accounts to follow.")
             buttons: [
                 InfoButton {
                     text: qsTr("Show the welcome page")
@@ -83,11 +79,28 @@ AboutPageBase {
             ]
         },
         InfoSection {
+            title: qsTr("Built on Tooter")
+            text: qsTr("PixelFish is a fork of Tooter, the Mastodon client for Sailfish OS, and keeps its GPL-3.0 license. Thank you to everyone who made Tooter.")
+            buttons: [
+                InfoButton {
+                    text: qsTr("Tooter")
+                    onClicked: Qt.openUrlExternally("https://github.com/poetaster/harbour-tooter")
+                }
+            ]
+        },
+        InfoSection {
             title: qsTr("Credits")
             Column {
                 width: parent.width
                 Repeater {
                     model: ListModel {
+                        ListElement {
+                            name: "Frank Paul Silye"
+                            desc: qsTr("PixelFish: development, icon")
+                            mastodon: "frankps@babb.no"
+                            mail: ""
+                        }
+
                         ListElement {
                             name: "Duško Angirević"
                             desc: qsTr("UI/UX design and development")
@@ -157,7 +170,7 @@ AboutPageBase {
                         }
                         ListElement {
                             name: "Frank Paul Silye"
-                            desc: qsTr("Norwegian Translation")
+                            desc: qsTr("Tooter: Norwegian Translation")
                             mastodon: "frankps@babb.no"
                             mail: ""
                         }

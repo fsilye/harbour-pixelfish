@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Icon=harbour-pixelfish
+Name=PixelFish
+MimeType=text/html;x-scheme-handler/https;
+
+X-Maemo-Service=io.github.fsilye.pixelfish
+X-Maemo-Object-Path=/io/github/fsilye/pixelfish
+X-Maemo-Method=io.github.fsilye.pixelfish.openUrl
+
+NotShowIn=X-MeeGo;
+Hidden=true

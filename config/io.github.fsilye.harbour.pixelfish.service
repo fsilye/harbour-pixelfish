@@ -1,0 +1,4 @@
+[D-BUS Service]
+Interface=/io/github/fsilye/pixelfish
+Name=io.github.fsilye.pixelfish
+Exec=/usr/bin/harbour-pixelfish

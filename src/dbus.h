@@ -5,7 +5,7 @@
 #include <QtDBus/QtDBus>
 #include "dbusAdaptor.h"
 
-#define SERVICE_NAME "de.poetaster.tooterb"
+#define SERVICE_NAME "io.github.fsilye.pixelfish"
 
 class QDBusInterface;
 class Dbus : public QObject

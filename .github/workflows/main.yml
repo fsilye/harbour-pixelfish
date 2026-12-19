@@ -3,6 +3,7 @@ name: Github CI build
 on:
   push:
     tags:
+      - '0.*'
       - '1.*'
 env:
   RELEASE: 5.0.0.43

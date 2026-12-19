@@ -19,9 +19,7 @@ SilicaGridView {
         { icon: "image://theme/icon-m-website?", slug: "federated", name: "Federated" },
         { icon: "../../images/icon-m-bookmark.svg?", slug: "bookmarks", name: "Bookmarks" },
         { icon: "../../images/icon-m-hashtag.svg?", slug: "hashtags", name: "Hashtags" },
-        { icon: "../../images/icon-m-lists.svg?", slug: "lists", name: "Lists" },
-        { icon: "image://theme/icon-m-search?", slug: "search", name: "Search" },
-        { icon: "../../images/icon-m-trending.svg?", slug: "trending", name: "Trending" }
+        { icon: "image://theme/icon-m-search?", slug: "search", name: "Search" }
     ]
 
     // Shows the icons of these feeds (slugs), with the one at activeIndex active

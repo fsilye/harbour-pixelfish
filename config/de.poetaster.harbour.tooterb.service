@@ -1,4 +1,0 @@
-[D-BUS Service]
-Interface=/de/poetaster/tooterb
-Name=de.poetaster.tooterb
-Exec=/usr/bin/harbour-tooterb

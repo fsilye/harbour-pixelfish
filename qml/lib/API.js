@@ -3,7 +3,7 @@
 .import "Twemoji.js" as Twemoji
 
 var debug = false;
-var db = LS.LocalStorage.openDatabaseSync("tooterb", "", "harbour-tooterb", 100000);
+var db = LS.LocalStorage.openDatabaseSync("pixelfish", "", "harbour-pixelfish", 100000);
 var conf = {};
 var mediator = (function(){
     var subscribe = function(channel, fn){
@@ -143,7 +143,6 @@ Qt.include("Mastodon.js")
 var modelTLhome = Qt.createQmlObject('import QtQuick 2.0; ListModel { dynamicRoles: true }', Qt.application, 'InternalQmlObject');
 var modelTLpublic = Qt.createQmlObject('import QtQuick 2.0; ListModel { dynamicRoles: true }', Qt.application, 'InternalQmlObject');
 var modelTLlocal = Qt.createQmlObject('import QtQuick 2.0; ListModel { dynamicRoles: true }', Qt.application, 'InternalQmlObject');
-var modelTLtrending = Qt.createQmlObject('import QtQuick 2.0; ListModel { dynamicRoles: true }', Qt.application, 'InternalQmlObject');
 var modelTLnotifications = Qt.createQmlObject('import QtQuick 2.0; ListModel { dynamicRoles: true }', Qt.application, 'InternalQmlObject');
 var modelTLsearch = Qt.createQmlObject('import QtQuick 2.0; ListModel { dynamicRoles: true }', Qt.application, 'InternalQmlObject');
 var modelTLbookmarks = Qt.createQmlObject('import QtQuick 2.0; ListModel { dynamicRoles: true }', Qt.application, 'InternalQmlObject');
@@ -242,7 +241,7 @@ function copyRow(row) {
  * The feeds on the main page, in their order, by slug. Those in requiredFeeds
  * are always shown; the others can be hidden in Settings (conf.hiddenFeeds).
  */
-var feeds = ["home", "notifications", "local", "federated", "bookmarks", "hashtags", "lists", "search", "trending"]
+var feeds = ["home", "notifications", "local", "federated", "bookmarks", "hashtags", "search"]
 var requiredFeeds = ["home", "notifications", "local", "search"]
 
 function feedShown(slug) {
@@ -271,7 +270,7 @@ function updateStatus(item, extraModels) {
     var keys = ["content", "status_spoiler_text", "status_sensitive", "poll_json", "card_url",
                 "card_title", "card_description", "card_image", "card_type", "card_provider",
                 "status_mentions", "status_visibility", "status_language", "status_edited_at"]
-    var models = [modelTLhome, modelTLpublic, modelTLlocal, modelTLtrending, modelTLnotifications,
+    var models = [modelTLhome, modelTLpublic, modelTLlocal, modelTLnotifications,
                   modelTLsearch, modelTLbookmarks].concat(extraModels || [])
     models.forEach(function(model) {
         if (!model || typeof model.count === "undefined") return
@@ -388,13 +387,13 @@ var notificationGenerator = function(item){
     var notification;
     switch (item.urgency){
     case "normal":
-        notification = Qt.createQmlObject('import org.nemomobile.notifications 1.0;  Notification {  category: "x-harbour.tooterb.activity";  appName: "Tooter β"; itemCount: 1; remoteActions: [  { "name": "default", "displayName": "Do something", "icon": "icon-s-certificates",  "service": "org.sailfishos.fileservice",  "path": "/",  "iface": "org.sailfishos.fileservice",  "method": "openUrl", "arguments": [ "'+item.key+'" ] }];  urgency: Notification.Normal;  }', Qt.application, 'InternalQmlObject');
+        notification = Qt.createQmlObject('import org.nemomobile.notifications 1.0;  Notification {  category: "x-harbour.pixelfish.activity";  appName: "Tooter β"; itemCount: 1; remoteActions: [  { "name": "default", "displayName": "Do something", "icon": "icon-s-certificates",  "service": "org.sailfishos.fileservice",  "path": "/",  "iface": "org.sailfishos.fileservice",  "method": "openUrl", "arguments": [ "'+item.key+'" ] }];  urgency: Notification.Normal;  }', Qt.application, 'InternalQmlObject');
         break;
     case "critical":
         notification = Qt.createQmlObject('import org.nemomobile.notifications 1.0; Notification { appName: "Tooter β"; itemCount: 1; remoteActions: [ { "name": "default", "displayName": "Do something", "icon": "icon-s-certificates", "service": "org.sailfishos.fileservice", "path": "/", "iface": "org.sailfishos.fileservice", "method": "openUrl", "arguments": [ "'+item.key+'" ] }]; urgency: Notification.Critical;  }', Qt.application, 'InternalQmlObject');
         break;
     default:
-        notification = Qt.createQmlObject('import org.nemomobile.notifications 1.0; Notification { category: "x-harbour.tooterb.activity"; appName: "Tooter β"; itemCount: 1; remoteActions: [ { "name": "default", "displayName": "Do something", "icon": "icon-s-certificates", "service": "org.sailfishos.fileservice", "path": "/", "iface": "org.sailfishos.fileservice", "method": "openUrl", "arguments": [  "'+item.key+'" ] }]; urgency: Notification.Low;  }', Qt.application, 'InternalQmlObject');
+        notification = Qt.createQmlObject('import org.nemomobile.notifications 1.0; Notification { category: "x-harbour.pixelfish.activity"; appName: "Tooter β"; itemCount: 1; remoteActions: [ { "name": "default", "displayName": "Do something", "icon": "icon-s-certificates", "service": "org.sailfishos.fileservice", "path": "/", "iface": "org.sailfishos.fileservice", "method": "openUrl", "arguments": [  "'+item.key+'" ] }]; urgency: Notification.Low;  }', Qt.application, 'InternalQmlObject');
     }
 
     notification.timestamp = item.timestamp

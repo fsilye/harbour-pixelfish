@@ -34,10 +34,10 @@ Page {
     DBusAdaptor {
         id: dbus
         bus: DBus.SessionBus
-        service: 'de.poetaster.tooterb'
-        iface: 'de.poetaster.tooterb'
-        path: '/de/poetaster/tooterb'
-        xml: '<interface name="de.poetaster.tooterb">
+        service: 'io.github.fsilye.pixelfish'
+        iface: 'io.github.fsilye.pixelfish'
+        path: '/io/github/fsilye/pixelfish'
+        xml: '<interface name="io.github.fsilye.pixelfish">
                <method name="openUrl">
                  <arg name="url" type="s" direction="in">
                    <doc:doc><doc:summary>url to open</doc:summary></doc:doc>
@@ -204,14 +204,6 @@ Page {
             onOpenDrawer: isPortrait ? infoPanel.open = setDrawer : infoPanel.open = true
         }
 
-        // The user's lists; tapping one opens its timeline
-        ListsList {
-            id: tlLists
-            width: isPortrait ? slideshow.itemWidth : slideshow.itemWidth - Theme.itemSizeLarge
-            height: slideshow.itemHeight
-            onOpenDrawer: isPortrait ? infoPanel.open = setDrawer : infoPanel.open = true
-        }
-
         Item {
             id: tlSearch
 
@@ -355,20 +347,6 @@ Page {
                         delegate: ItemUser {
                             id: userItem
                             rotation: 0
-                            // Press and hold an account you follow: add it to your lists
-                            menu: predictionResults.followingIds[String(model.account_id)] === true ? listMenu : null
-                            Component {
-                                id: listMenu
-                                ContextMenu {
-                                    MenuItem {
-                                        text: qsTr("Add user to list")
-                                        onClicked: pageStack.push(Qt.resolvedUrl("AddToListsPage.qml"), {
-                                                                      "accountId": String(model.account_id),
-                                                                      "accountName": "@" + model.account_acct
-                                                                  })
-                                    }
-                                }
-                            }
                             onClicked: {
                                 pageStack.push(Qt.resolvedUrl("ProfilePage.qml"), {
                                                    "display_name": model.account_display_name,
@@ -428,16 +406,6 @@ Page {
                 }
             }
         }
-
-        MyList {
-            id: tlTrending
-            title: qsTr("Trending")
-            type: "trends/statuses"
-            mdl: Logic.modelTLtrending
-            width: isPortrait ? slideshow.itemWidth : slideshow.itemWidth - Theme.itemSizeLarge
-            height: slideshow.itemHeight
-            onOpenDrawer: isPortrait ? infoPanel.open = setDrawer : infoPanel.open = true
-        }
     }
 
     SlideshowView {
@@ -452,8 +420,6 @@ Page {
             navigation.slideshowIndexChanged(currentIndex)
             // Hashtags: pick up hashtags followed elsewhere
             if (currentFeed() === "hashtags") tlHashtags.reloadIfStale()
-            // Lists: pick up lists made or changed elsewhere
-            if (currentFeed() === "lists") tlLists.reloadIfStale()
         }
         anchors {
             fill: parent
@@ -476,7 +442,7 @@ Page {
     function feedItem(slug) {
         return { "home": tlHome, "notifications": tlNotifications, "local": tlLocal,
                  "federated": tlPublic, "bookmarks": tlBookmarks, "hashtags": tlHashtags,
-                 "lists": tlLists, "search": tlSearch, "trending": tlTrending }[slug] || null
+                 "search": tlSearch }[slug] || null
     }
 
     function currentFeed() {
@@ -522,7 +488,7 @@ Page {
         width: Theme.iconSizeLarge
         height: width
         visible: ( !isPortrait ? true : !infoPanel.open ) &&
-                 ["hashtags", "lists", "search"].indexOf(currentFeed()) === -1
+                 ["hashtags", "search"].indexOf(currentFeed()) === -1
         icon.source: "image://theme/icon-l-add"
         anchors {
             right: (mainPage.isPortrait ? parent.right : infoPanel.left)

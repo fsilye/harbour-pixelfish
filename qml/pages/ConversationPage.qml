@@ -1,7 +1,7 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
 import Sailfish.Pickers 1.0
-import harbour.tooterb.Uploader 1.0
+import harbour.pixelfish.Uploader 1.0
 import "../lib/API.js" as Logic
 import "./components/"
 

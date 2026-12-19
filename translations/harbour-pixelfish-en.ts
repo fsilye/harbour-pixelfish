@@ -1,0 +1,1225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="en">
+<context>
+    <name>API</name>
+    <message>
+        <source>favourited</source>
+        <translation>favourited</translation>
+    </message>
+    <message>
+        <source>followed you</source>
+        <translation>followed you</translation>
+    </message>
+    <message>
+        <source>boosted</source>
+        <translation>boosted</translation>
+    </message>
+    <message>
+        <source>said</source>
+        <translation>said</translation>
+    </message>
+</context>
+<context>
+    <name>AboutPage</name>
+    <message>
+        <source>SFOS Community Liberapay</source>
+        <translation>SFOS Community Liberapay</translation>
+    </message>
+    <message>
+        <source>Mention</source>
+        <translation>Mention</translation>
+    </message>
+    <message>
+        <source>Credits</source>
+        <translation>Credits</translation>
+    </message>
+    <message>
+        <source>UI/UX design and development</source>
+        <translation>UI/UX design and development</translation>
+    </message>
+    <message>
+        <source>Development and translations</source>
+        <translation>Development and translations</translation>
+    </message>
+    <message>
+        <source>Development</source>
+        <translation>Development</translation>
+    </message>
+    <message>
+        <source>Visual identity</source>
+        <translation>Visual identity</translation>
+    </message>
+    <message>
+        <source>Documentation</source>
+        <translation>Documentation</translation>
+    </message>
+    <message>
+        <source>Occitan &amp; French translation</source>
+        <translation>Occitan &amp; French translation</translation>
+    </message>
+    <message>
+        <source>Chinese translation</source>
+        <translation>Chinese translation</translation>
+    </message>
+    <message>
+        <source>Dutch translation</source>
+        <translation>Dutch translation</translation>
+    </message>
+    <message>
+        <source>Spanish translation</source>
+        <translation>Spanish translation</translation>
+    </message>
+    <message>
+        <source>Development, Russian translation</source>
+        <translation>Development, Russian translation</translation>
+    </message>
+    <message>
+        <source>French Translation</source>
+        <translation>French Translation</translation>
+    </message>
+    <message>
+        <source>Swedish Translation</source>
+        <translation>Swedish Translation</translation>
+    </message>
+    <message>
+        <source>Italian Translation</source>
+        <translation>Italian Translation</translation>
+    </message>
+    <message>
+        <source>Emoji</source>
+        <translation>Emoji</translation>
+    </message>
+    <message>
+        <source>Twemoji</source>
+        <translation>Twemoji</translation>
+    </message>
+    <message>
+        <source>Unicode emoji data (emoji picker)</source>
+        <translation>Unicode emoji data (emoji picker)</translation>
+    </message>
+    <message>
+        <source>Emoji are shown with Twemoji, downloaded and installed on the phone. The graphics are by Twitter, Inc and other contributors, kept up by the jdecked/twemoji project, and licensed under CC-BY 4.0.</source>
+        <translation>Emoji are shown with Twemoji, downloaded and installed on the phone. The graphics are by Twitter, Inc and other contributors, kept up by the jdecked/twemoji project, and licensed under CC-BY 4.0.</translation>
+    </message>
+    <message>
+        <source>License (CC-BY 4.0)</source>
+        <translation>License (CC-BY 4.0)</translation>
+    </message>
+    <message>
+        <source>Welcome</source>
+        <translation>Welcome</translation>
+    </message>
+    <message>
+        <source>Show the welcome page</source>
+        <translation>Show the welcome page</translation>
+    </message>
+    <message>
+        <source>PixelFish is a Pixelfed client for Sailfish OS, built on Tooter.</source>
+        <translation>PixelFish is a Pixelfed client for Sailfish OS, built on Tooter.</translation>
+    </message>
+    <message>
+        <source>The page shown after the first login, with the people behind PixelFish and accounts to follow.</source>
+        <translation>The page shown after the first login, with the people behind PixelFish and accounts to follow.</translation>
+    </message>
+    <message>
+        <source>Built on Tooter</source>
+        <translation>Built on Tooter</translation>
+    </message>
+    <message>
+        <source>PixelFish is a fork of Tooter, the Mastodon client for Sailfish OS, and keeps its GPL-3.0 license. Thank you to everyone who made Tooter.</source>
+        <translation>PixelFish is a fork of Tooter, the Mastodon client for Sailfish OS, and keeps its GPL-3.0 license. Thank you to everyone who made Tooter.</translation>
+    </message>
+    <message>
+        <source>Tooter</source>
+        <translation>Tooter</translation>
+    </message>
+    <message>
+        <source>PixelFish: development, icon</source>
+        <translation>PixelFish: development, icon</translation>
+    </message>
+    <message>
+        <source>Tooter: Norwegian Translation</source>
+        <translation>Tooter: Norwegian Translation</translation>
+    </message>
+</context>
+<context>
+    <name>ConversationPage</name>
+    <message>
+        <source>Copy Link to Clipboard</source>
+        <extracomment>Use the translation of &quot;Copy Link&quot; for a shorter PullDownMenu label</extracomment>
+        <translation>Copy Link to Clipboard</translation>
+    </message>
+    <message>
+        <source>Write your warning here</source>
+        <extracomment>placeholderText in Toot content warning panel</extracomment>
+        <translation>Write your warning here</translation>
+    </message>
+    <message>
+        <source>What&apos;s on your mind?</source>
+        <extracomment>placeholderText in Toot text panel</extracomment>
+        <translation>What&apos;s on your mind?</translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation>Public</translation>
+    </message>
+    <message>
+        <source>Unlisted</source>
+        <translation>Unlisted</translation>
+    </message>
+    <message>
+        <source>Followers-only</source>
+        <translation>Followers-only</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>Direct</translation>
+    </message>
+    <message>
+        <source>Toot sent!</source>
+        <translation>Toot sent!</translation>
+    </message>
+    <message>
+        <source>Open in Browser</source>
+        <translation>Open in Browser</translation>
+    </message>
+    <message>
+        <source>Quoting @%1</source>
+        <translation>Quoting @%1</translation>
+    </message>
+    <message>
+        <source>Edit Alt Text</source>
+        <translation>Edit Alt Text</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Remove</translation>
+    </message>
+    <message>
+        <source>Removing</source>
+        <translation>Removing</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Save</translation>
+    </message>
+    <message>
+        <source>Describe this media for visually impaired users</source>
+        <translation>Describe this media for visually impaired users</translation>
+    </message>
+    <message>
+        <source>Alt text helps make content accessible to people who are blind or have low vision.</source>
+        <translation>Alt text helps make content accessible to people who are blind or have low vision.</translation>
+    </message>
+    <message>
+        <source>Could not reach the server. Your text is kept.</source>
+        <translation>Could not reach the server. Your text is kept.</translation>
+    </message>
+    <message>
+        <source>The server answered %1.</source>
+        <translation>The server answered %1.</translation>
+    </message>
+    <message>
+        <source>Your text is kept.</source>
+        <translation>Your text is kept.</translation>
+    </message>
+    <message>
+        <source>No answer from the server. Your text is kept; sending it again will not post it twice.</source>
+        <translation>No answer from the server. Your text is kept; sending it again will not post it twice.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n character(s) too many. Your server allows %1.</source>
+        <translation>
+            <numerusform>%n character too many. Your server allows %1.</numerusform>
+            <numerusform>%n characters too many. Your server allows %1.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>CoverPage</name>
+    <message>
+        <source>New Toot</source>
+        <translation>New Toot</translation>
+    </message>
+</context>
+<context>
+    <name>EmojiSelect</name>
+    <message>
+        <source>Emojis</source>
+        <translation>Emojis</translation>
+    </message>
+    <message>
+        <source>Tap to insert</source>
+        <translation>Tap to insert</translation>
+    </message>
+    <message>
+        <source>Smileys &amp; Emotion</source>
+        <translation>Smileys &amp; Emotion</translation>
+    </message>
+    <message>
+        <source>People &amp; Body</source>
+        <translation>People &amp; Body</translation>
+    </message>
+    <message>
+        <source>Animals &amp; Nature</source>
+        <translation>Animals &amp; Nature</translation>
+    </message>
+    <message>
+        <source>Food &amp; Drink</source>
+        <translation>Food &amp; Drink</translation>
+    </message>
+    <message>
+        <source>Travel &amp; Places</source>
+        <translation>Travel &amp; Places</translation>
+    </message>
+    <message>
+        <source>Activities</source>
+        <translation>Activities</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objects</translation>
+    </message>
+    <message>
+        <source>Symbols</source>
+        <translation>Symbols</translation>
+    </message>
+    <message>
+        <source>Flags</source>
+        <translation>Flags</translation>
+    </message>
+    <message>
+        <source>Results</source>
+        <translation>Results</translation>
+    </message>
+    <message>
+        <source>Recently used</source>
+        <translation>Recently used</translation>
+    </message>
+    <message>
+        <source>Search for emoji</source>
+        <translation>Search for emoji</translation>
+    </message>
+    <message>
+        <source>No emoji found</source>
+        <translation>No emoji found</translation>
+    </message>
+</context>
+<context>
+    <name>ExternalUrlPage</name>
+    <message>
+        <source>Swipe left to preview.</source>
+        <translation>Swipe left to preview.</translation>
+    </message>
+    <message>
+        <source>You are using a mobile data connection.</source>
+        <translation>You are using a mobile data connection.</translation>
+    </message>
+</context>
+<context>
+    <name>FavouritedByPage</name>
+    <message>
+        <source>Conversation</source>
+        <translation>Conversation</translation>
+    </message>
+    <message>
+        <source>Open toot</source>
+        <translation>Open toot</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Reload</translation>
+    </message>
+    <message>
+        <source>Follows you</source>
+        <translation>Follows you</translation>
+    </message>
+    <message>
+        <source>Does not follow you</source>
+        <translation>Does not follow you</translation>
+    </message>
+    <message>
+        <source>Could not load accounts</source>
+        <translation>Could not load accounts</translation>
+    </message>
+    <message>
+        <source>Favourited and boosted</source>
+        <translation>Favourited and boosted</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n favourited</source>
+        <translation>
+            <numerusform>%n favourited</numerusform>
+            <numerusform>%n favourited</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n boosted</source>
+        <translation>
+            <numerusform>%n boosted</numerusform>
+            <numerusform>%n boosted</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No favourites or boosts</source>
+        <translation>No favourites or boosts</translation>
+    </message>
+</context>
+<context>
+    <name>HashtagList</name>
+    <message>
+        <source>Hashtags</source>
+        <translation>Hashtags</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Reload</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n post(s) in the past week</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Could not load hashtags</source>
+        <translation>Could not load hashtags</translation>
+    </message>
+    <message>
+        <source>No followed hashtags</source>
+        <translation>No followed hashtags</translation>
+    </message>
+    <message>
+        <source>Unfollow #%1</source>
+        <translation>Unfollow #%1</translation>
+    </message>
+    <message>
+        <source>Your server does not support following hashtags</source>
+        <translation>Your server does not support following hashtags</translation>
+    </message>
+    <message>
+        <source>Hashtags you follow are listed here</source>
+        <translation>Hashtags you follow are listed here</translation>
+    </message>
+</context>
+<context>
+    <name>HashtagPage</name>
+    <message>
+        <source>Hashtag</source>
+        <translation>Hashtag</translation>
+    </message>
+</context>
+<context>
+    <name>ImageUploader</name>
+    <message>
+        <source>The file %1 does not exists</source>
+        <translation>The file %1 does not exists</translation>
+    </message>
+</context>
+<context>
+    <name>LanguagePage</name>
+    <message>
+        <source>Recently used</source>
+        <translation>Recently used</translation>
+    </message>
+    <message>
+        <source>All languages</source>
+        <translation>All languages</translation>
+    </message>
+    <message>
+        <source>Language of the toot</source>
+        <translation>Language of the toot</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Search</translation>
+    </message>
+    <message>
+        <source>No language found</source>
+        <translation>No language found</translation>
+    </message>
+</context>
+<context>
+    <name>LicenseListPart</name>
+    <message>
+        <source>License text</source>
+        <translation>License text</translation>
+    </message>
+</context>
+<context>
+    <name>LoginPage</name>
+    <message>
+        <source>Login</source>
+        <translation>Login</translation>
+    </message>
+    <message>
+        <source>Pixelfed server</source>
+        <translation>Pixelfed server</translation>
+    </message>
+    <message>
+        <source>Server address</source>
+        <translation>Server address</translation>
+    </message>
+    <message>
+        <source>Enter the address of your Pixelfed server, e.g. https://pixelfed.social.
+
+Pixelfed is a free, open-source and ad-free network for sharing photos. It is decentralized: pick a server you trust, and you can still follow and share with people on every other Pixelfed server, and in the rest of the Fediverse. Your photos are not sold or shown to you by an algorithm.</source>
+        <translation>Enter the address of your Pixelfed server, e.g. https://pixelfed.social.
+
+Pixelfed is a free, open-source and ad-free network for sharing photos. It is decentralized: pick a server you trust, and you can still follow and share with people on every other Pixelfed server, and in the rest of the Fediverse. Your photos are not sold or shown to you by an algorithm.</translation>
+    </message>
+</context>
+<context>
+    <name>MainPage</name>
+    <message>
+        <source>Press and hold the home tab to switch account</source>
+        <translation>Press and hold the home tab to switch account</translation>
+    </message>
+    <message>
+        <source>Home</source>
+        <translation>Home</translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation>Notifications</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Local</translation>
+    </message>
+    <message>
+        <source>Federated</source>
+        <translation>Federated</translation>
+    </message>
+    <message>
+        <source>Bookmarks</source>
+        <translation>Bookmarks</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Search</translation>
+    </message>
+    <message>
+        <source>@user or #term</source>
+        <translation>@user or #term</translation>
+    </message>
+    <message>
+        <source>New Toot</source>
+        <translation>New Toot</translation>
+    </message>
+    <message>
+        <source>Conversation</source>
+        <translation>Conversation</translation>
+    </message>
+</context>
+<context>
+    <name>MediaFullScreen</name>
+    <message>
+        <source>Error loading</source>
+        <translation>Error loading</translation>
+    </message>
+</context>
+<context>
+    <name>MediaItem</name>
+    <message>
+        <source>Image</source>
+        <translation>Image</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>PDF document</source>
+        <translation>PDF document</translation>
+    </message>
+</context>
+<context>
+    <name>MiniHeader</name>
+    <message>
+        <source>edited</source>
+        <extracomment>After the time of a toot that has been edited</extracomment>
+        <translation>edited</translation>
+    </message>
+</context>
+<context>
+    <name>MiniStatus</name>
+    <message>
+        <source>boosted</source>
+        <translation>boosted</translation>
+    </message>
+    <message>
+        <source>favourited</source>
+        <translation>favourited</translation>
+    </message>
+    <message>
+        <source>followed you</source>
+        <translation>followed you</translation>
+    </message>
+</context>
+<context>
+    <name>MyList</name>
+    <message>
+        <source>Settings</source>
+        <translation>Settings</translation>
+    </message>
+    <message>
+        <source>New Toot</source>
+        <translation>New Toot</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Reload</translation>
+    </message>
+    <message>
+        <source>Nothing found</source>
+        <translation>Nothing found</translation>
+    </message>
+    <message>
+        <source>My Profile</source>
+        <translation>My Profile</translation>
+    </message>
+    <message>
+        <source>Unfollow #%1</source>
+        <translation>Unfollow #%1</translation>
+    </message>
+    <message>
+        <source>Follow #%1</source>
+        <translation>Follow #%1</translation>
+    </message>
+</context>
+<context>
+    <name>NotificationLikes</name>
+    <message numerus="yes">
+        <source>%1 and %n other(s) favourited</source>
+        <extracomment>%1 is the name of the account that liked the toot last</extracomment>
+        <translation>
+            <numerusform>%1 and %n other favourited</numerusform>
+            <numerusform>%1 and %n others favourited</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 favourited</source>
+        <extracomment>%1 is the name of the only account that liked the toot</extracomment>
+        <translation>%1 favourited</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 and %n other(s) boosted</source>
+        <extracomment>%1 is the name of the account that boosted the toot last</extracomment>
+        <translation>
+            <numerusform>%1 and %n other boosted</numerusform>
+            <numerusform>%1 and %n others boosted</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 boosted</source>
+        <extracomment>%1 is the name of the only account that boosted the toot</extracomment>
+        <translation>%1 boosted</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n favourited</source>
+        <translation>
+            <numerusform>%n favourited</numerusform>
+            <numerusform>%n favourited</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n boosted</source>
+        <translation>
+            <numerusform>%n boosted</numerusform>
+            <numerusform>%n boosted</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>Opal.About</name>
+    <message>
+        <source>About</source>
+        <translation>About</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>Version %1</translation>
+    </message>
+    <message>
+        <source>Development</source>
+        <translation>Development</translation>
+    </message>
+    <message>
+        <source>show contributors</source>
+        <translation>show contributors</translation>
+    </message>
+    <message>
+        <source>Homepage</source>
+        <translation>Homepage</translation>
+    </message>
+    <message>
+        <source>Changelog</source>
+        <translation>Changelog</translation>
+    </message>
+    <message>
+        <source>Translations</source>
+        <translation>Translations</translation>
+    </message>
+    <message>
+        <source>Source Code</source>
+        <translation>Source Code</translation>
+    </message>
+    <message>
+        <source>Donations</source>
+        <translation>Donations</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>License</translation>
+    </message>
+    <message numerus="yes">
+        <source>show license(s)</source>
+        <translation>
+            <numerusform>show license</numerusform>
+            <numerusform>show licenses</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Contributors</source>
+        <translation>Contributors</translation>
+    </message>
+    <message>
+        <source>Acknowledgements</source>
+        <translation>Acknowledgements</translation>
+    </message>
+    <message>
+        <source>Thank you!</source>
+        <translation>Thank you!</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>Details</translation>
+    </message>
+    <message>
+        <source>show details</source>
+        <translation>show details</translation>
+    </message>
+    <message>
+        <source>Download license texts</source>
+        <translation>Download license texts</translation>
+    </message>
+    <message>
+        <source>You are using a mobile data connection.</source>
+        <translation>You are using a mobile data connection.</translation>
+    </message>
+    <message numerus="yes">
+        <source>License(s)</source>
+        <translation>
+            <numerusform>License</numerusform>
+            <numerusform>Licenses</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Note: please check the source code for most accurate information.</source>
+        <translation>Note: please check the source code for most accurate information.</translation>
+    </message>
+    <message>
+        <source>Please refer to &lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;</source>
+        <translation>Please refer to &lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>News</source>
+        <translation>News</translation>
+    </message>
+    <message>
+        <source>Changes since version %1</source>
+        <translation>Changes since version %1</translation>
+    </message>
+</context>
+<context>
+    <name>Opal.About.Common</name>
+    <message>
+        <source>If you want to support my work, you can buy me a cup of coffee.</source>
+        <translation>If you want to support my work, you can buy me a cup of coffee.</translation>
+    </message>
+    <message>
+        <source>You can support this project by contributing, or by donating using any of these services.</source>
+        <translation>You can support this project by contributing, or by donating using any of these services.</translation>
+    </message>
+    <message>
+        <source>Your contributions to translations or code would be most welcome.</source>
+        <translation>Your contributions to translations or code would be most welcome.</translation>
+    </message>
+</context>
+<context>
+    <name>Opal.LinkHandler</name>
+    <message>
+        <source>Copied to clipboard: %1</source>
+        <translation>Copied to clipboard: %1</translation>
+    </message>
+    <message>
+        <source>Share link</source>
+        <translation>Share link</translation>
+    </message>
+    <message>
+        <source>Phone number</source>
+        <translation>Phone number</translation>
+    </message>
+    <message>
+        <source>External link</source>
+        <translation>External link</translation>
+    </message>
+    <message>
+        <source>Open in browser</source>
+        <translation>Open in browser</translation>
+    </message>
+    <message>
+        <source>Open externally</source>
+        <translation>Open externally</translation>
+    </message>
+    <message>
+        <source>Share</source>
+        <translation>Share</translation>
+    </message>
+    <message>
+        <source>Copy link</source>
+        <translation>Copy link</translation>
+    </message>
+    <message>
+        <source>Copy text</source>
+        <translation>Copy text</translation>
+    </message>
+    <message>
+        <source>No preview available.</source>
+        <translation>No preview available.</translation>
+    </message>
+    <message>
+        <source>The page is taking too long to load.</source>
+        <translation>The page is taking too long to load.</translation>
+    </message>
+</context>
+<context>
+    <name>PersonRow</name>
+    <message>
+        <source>Following ✓</source>
+        <translation>Following ✓</translation>
+    </message>
+    <message>
+        <source>Requested</source>
+        <translation>Requested</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>Follow</translation>
+    </message>
+</context>
+<context>
+    <name>PollContainer</name>
+    <message>
+        <source>Vote</source>
+        <translation>Vote</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>votes</translation>
+    </message>
+    <message>
+        <source>Closed</source>
+        <translation>Closed</translation>
+    </message>
+    <message>
+        <source>days left</source>
+        <translation>days left</translation>
+    </message>
+    <message>
+        <source>hours left</source>
+        <translation>hours left</translation>
+    </message>
+    <message>
+        <source>minutes left</source>
+        <translation>minutes left</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileHeader</name>
+    <message>
+        <source>Bot</source>
+        <translation>Bot</translation>
+    </message>
+    <message>
+        <source>Follows you</source>
+        <translation>Follows you</translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation>Group</translation>
+    </message>
+</context>
+<context>
+    <name>ProfilePage</name>
+    <message>
+        <source>About</source>
+        <extracomment>If there&apos;s no good translation for &quot;About&quot;, use &quot;Details&quot; (in details about profile).</extracomment>
+        <translation>About</translation>
+    </message>
+    <message>
+        <source>Followers</source>
+        <extracomment>Will show as: &quot;35 Followers&quot;</extracomment>
+        <translation>Followers</translation>
+    </message>
+    <message>
+        <source>Following</source>
+        <extracomment>Will show as: &quot;23 Following&quot;</extracomment>
+        <translation>Following</translation>
+    </message>
+    <message>
+        <source>Statuses</source>
+        <extracomment>Will show as: &quot;115 Statuses&quot;</extracomment>
+        <translation>Statuses</translation>
+    </message>
+    <message>
+        <source>Mention</source>
+        <translation>Mention</translation>
+    </message>
+    <message>
+        <source>Unfollow</source>
+        <extracomment>Is a button. Keep it as short as possible.</extracomment>
+        <translation>Unfollow</translation>
+    </message>
+    <message>
+        <source>Requested</source>
+        <extracomment>Is a button. Keep it as short as possible.</extracomment>
+        <translation>Requested</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <extracomment>Is a button. Keep it as short as possible.</extracomment>
+        <translation>Follow</translation>
+    </message>
+    <message>
+        <source>Unmute</source>
+        <extracomment>Is a button. Keep it as short as possible.</extracomment>
+        <translation>Unmute</translation>
+    </message>
+    <message>
+        <source>Mute</source>
+        <extracomment>Is a button. Keep it as short as possible.</extracomment>
+        <translation>Mute</translation>
+    </message>
+    <message>
+        <source>Unblock</source>
+        <extracomment>Is a button. Keep it as short as possible.</extracomment>
+        <translation>Unblock</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <extracomment>Is a button. Keep it as short as possible.</extracomment>
+        <translation>Block</translation>
+    </message>
+    <message>
+        <source>Joined</source>
+        <extracomment>Below the year the account was made. Will show as: &quot;2022 Joined&quot;</extracomment>
+        <translation>Joined</translation>
+    </message>
+</context>
+<context>
+    <name>QuotedPost</name>
+    <message>
+        <source>Conversation</source>
+        <translation>Conversation</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsPage</name>
+    <message>
+        <source>Settings</source>
+        <translation>Settings</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>Options</translation>
+    </message>
+    <message>
+        <source>Load Images in Toots</source>
+        <translation>Load Images in Toots</translation>
+    </message>
+    <message>
+        <source>Disable this option if you want to preserve your data connection</source>
+        <translation>Disable this option if you want to preserve your data connection</translation>
+    </message>
+    <message>
+        <source>Account</source>
+        <translation>Account</translation>
+    </message>
+    <message>
+        <source>Remove Account</source>
+        <translation>Remove Account</translation>
+    </message>
+    <message>
+        <source>Add Account</source>
+        <translation>Add Account</translation>
+    </message>
+    <message>
+        <source>Deauthorize this app from using your account and remove account data from phone</source>
+        <translation>Deauthorize this app from using your account and remove account data from phone</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <comment>About the app</comment>
+        <translation>About</translation>
+    </message>
+    <message>
+        <source>Quick Scroll Arrows</source>
+        <translation>Quick Scroll Arrows</translation>
+    </message>
+    <message>
+        <source>Show arrows to jump to top/bottom when scrolling fast</source>
+        <translation>Show arrows to jump to top/bottom when scrolling fast</translation>
+    </message>
+    <message>
+        <source>Font Size</source>
+        <translation>Font Size</translation>
+    </message>
+    <message>
+        <source>Sample text</source>
+        <translation>Sample text</translation>
+    </message>
+    <message>
+        <source>Account removed</source>
+        <translation>Account removed</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Remove</translation>
+    </message>
+    <message>
+        <source>Notification</source>
+        <translation>Notification</translation>
+    </message>
+    <message>
+        <source>Show notifications and create alerts</source>
+        <translation>Show notifications and create alerts</translation>
+    </message>
+    <message>
+        <source>Context Menu</source>
+        <translation>Context Menu</translation>
+    </message>
+    <message>
+        <source>Use context menu instead of button row.</source>
+        <translation>Use context menu instead of button row.</translation>
+    </message>
+    <message>
+        <source>Show in Bottom Navigation</source>
+        <extracomment>Section in Settings: which feeds the bottom navigation shows</extracomment>
+        <translation>Show in Bottom Navigation</translation>
+    </message>
+    <message>
+        <source>Home</source>
+        <translation>Home</translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation>Notifications</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Local</translation>
+    </message>
+    <message>
+        <source>Federated</source>
+        <translation>Federated</translation>
+    </message>
+    <message>
+        <source>Bookmarks</source>
+        <translation>Bookmarks</translation>
+    </message>
+    <message>
+        <source>Hashtags</source>
+        <translation>Hashtags</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Search</translation>
+    </message>
+    <message>
+        <source>Always shown</source>
+        <translation>Always shown</translation>
+    </message>
+    <message>
+        <source>Downloads the Twemoji emoji icon set (about 6 MB) and installs it on the phone, so emoji look the same and show quickly, also offline.</source>
+        <translation>Downloads the Twemoji emoji icon set (about 6 MB) and installs it on the phone, so emoji look the same and show quickly, also offline.</translation>
+    </message>
+    <message>
+        <source>Downloading … %1 %</source>
+        <translation>Downloading … %1 %</translation>
+    </message>
+    <message>
+        <source>Installed · Twemoji %1 · %2 MB</source>
+        <translation>Installed · Twemoji %1 · %2 MB</translation>
+    </message>
+    <message>
+        <source>Could not install Twemoji: %1</source>
+        <translation>Could not install Twemoji: %1</translation>
+    </message>
+    <message>
+        <source>Not installed</source>
+        <translation>Not installed</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Try again</translation>
+    </message>
+    <message>
+        <source>Enable emoji in PixelFish</source>
+        <translation>Enable emoji in PixelFish</translation>
+    </message>
+    <message>
+        <source>Authorize this app to access your Pixelfed account</source>
+        <translation>Authorize this app to access your Pixelfed account</translation>
+    </message>
+</context>
+<context>
+    <name>TootActionMenu</name>
+    <message>
+        <source>Unfavorite</source>
+        <translation>Unfavorite</translation>
+    </message>
+    <message>
+        <source>Favorite</source>
+        <translation>Favorite</translation>
+    </message>
+    <message>
+        <source>Unboost</source>
+        <translation>Unboost</translation>
+    </message>
+    <message>
+        <source>Boost</source>
+        <translation>Boost</translation>
+    </message>
+    <message>
+        <source>Reply</source>
+        <translation>Reply</translation>
+    </message>
+    <message>
+        <source>Quote</source>
+        <translation>Quote</translation>
+    </message>
+    <message>
+        <source>Remove Bookmark</source>
+        <translation>Remove Bookmark</translation>
+    </message>
+    <message>
+        <source>Bookmark</source>
+        <translation>Bookmark</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Delete</translation>
+    </message>
+    <message>
+        <source>Deleting</source>
+        <translation>Deleting</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Edit</translation>
+    </message>
+    <message>
+        <source>Mention</source>
+        <translation>Mention</translation>
+    </message>
+</context>
+<context>
+    <name>TootActionRow</name>
+    <message>
+        <source>Mention</source>
+        <translation>Mention</translation>
+    </message>
+</context>
+<context>
+    <name>TwemojiManager</name>
+    <message>
+        <source>The download was not the expected Twemoji release</source>
+        <translation>The download was not the expected Twemoji release</translation>
+    </message>
+</context>
+<context>
+    <name>VisualContainer</name>
+    <message>
+        <source>Reply</source>
+        <translation>Reply</translation>
+    </message>
+    <message>
+        <source>Quote</source>
+        <translation>Quote</translation>
+    </message>
+    <message>
+        <source>Deleting</source>
+        <translation>Deleting</translation>
+    </message>
+    <message>
+        <source>Loading...</source>
+        <translation>Loading...</translation>
+    </message>
+    <message>
+        <source>Load more</source>
+        <translation>Load more</translation>
+    </message>
+    <message>
+        <source>Conversation</source>
+        <translation>Conversation</translation>
+    </message>
+    <message>
+        <source>Show less</source>
+        <translation>Show less</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>Show more</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Delete</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Edit</translation>
+    </message>
+</context>
+<context>
+    <name>WelcomePage</name>
+    <message>
+        <source>Follow also</source>
+        <translation>Follow also</translation>
+    </message>
+    <message>
+        <source>Get started</source>
+        <translation>Get started</translation>
+    </message>
+    <message>
+        <source>Could not follow %1</source>
+        <translation>Could not follow %1</translation>
+    </message>
+    <message>
+        <source>Welcome to Pixelfed and the Fediverse</source>
+        <translation>Welcome to Pixelfed and the Fediverse</translation>
+    </message>
+    <message>
+        <source>Thank you for choosing PixelFish.</source>
+        <translation>Thank you for choosing PixelFish.</translation>
+    </message>
+    <message>
+        <source>PixelFish is developed by</source>
+        <translation>PixelFish is developed by</translation>
+    </message>
+    <message>
+        <source>Built on Tooter by</source>
+        <translation>Built on Tooter by</translation>
+    </message>
+</context>
+<context>
+    <name>harbour-pixelfish</name>
+    <message>
+        <source>Conversation</source>
+        <translation>Conversation</translation>
+    </message>
+</context>
+</TS>
