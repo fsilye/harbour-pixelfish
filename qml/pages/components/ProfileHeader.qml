@@ -3,7 +3,8 @@ import Sailfish.Silica 1.0
 import "../../lib/API.js" as Logic
 
 // The top of a profile: the banner image in its own colours, with the
-// avatar on it, and under it the name, the username and the badges.
+// avatar on it and the name and the username to the right of it; under it
+// the badges.
 Item {
     id: profileHeader
 
@@ -14,7 +15,7 @@ Item {
     property string bg: ""
 
     width: parent.width
-    height: banner.height + infoColumn.height + Theme.paddingLarge * 2
+    height: banner.height + (infoLbl.visible ? infoColumn.height + Theme.paddingLarge * 2 : Theme.paddingLarge)
 
     // The banner: the image as it is, with no tint over it
     Item {
@@ -64,6 +65,53 @@ Item {
                 }
             }
         }
+
+        // The name and the username, to the right of the avatar. On a
+        // banner image they have a dark back, to be read on any picture
+        Rectangle {
+            id: nameBack
+            visible: bgImage.status === Image.Ready
+            anchors {
+                left: nameColumn.left
+                leftMargin: -Theme.paddingMedium
+                verticalCenter: nameColumn.verticalCenter
+            }
+            width: Math.min(nameColumn.width, Math.max(profileTitle.contentWidth, profileDescription.contentWidth)) + 2 * Theme.paddingMedium
+            height: nameColumn.height + 2 * Theme.paddingSmall
+            radius: Theme.paddingSmall
+            color: Theme.rgba("black", 0.45)
+        }
+
+        Column {
+            id: nameColumn
+            anchors {
+                left: avatarImage.right
+                leftMargin: Theme.paddingLarge + Theme.paddingMedium
+                right: parent.right
+                rightMargin: Theme.horizontalPageMargin + Theme.paddingMedium
+                verticalCenter: parent.verticalCenter
+            }
+
+            Label {
+                id: profileTitle
+                text: Logic.emojifyText(title ? title : description.split('@')[0], font.pixelSize, appWindow.twemoji)
+                textFormat: Text.StyledText
+                font.pixelSize: Theme.fontSizeLarge
+                font.family: Theme.fontFamilyHeading
+                color: nameBack.visible ? "white" : Theme.highlightColor
+                truncationMode: TruncationMode.Fade
+                width: parent.width
+            }
+
+            Label {
+                id: profileDescription
+                text: "@" + description
+                font.pixelSize: Theme.fontSizeSmall
+                color: nameBack.visible ? Qt.rgba(1, 1, 1, 0.8) : Theme.secondaryHighlightColor
+                truncationMode: TruncationMode.Fade
+                width: parent.width
+            }
+        }
     }
 
     Column {
@@ -77,26 +125,6 @@ Item {
             rightMargin: Theme.horizontalPageMargin
         }
         spacing: Theme.paddingSmall
-
-        Label {
-            id: profileTitle
-            text: Logic.emojifyText(title ? title : description.split('@')[0], font.pixelSize, appWindow.twemoji)
-            textFormat: Text.StyledText
-            font.pixelSize: Theme.fontSizeLarge
-            font.family: Theme.fontFamilyHeading
-            color: Theme.highlightColor
-            truncationMode: TruncationMode.Fade
-            width: parent.width
-        }
-
-        Label {
-            id: profileDescription
-            text: "@" + description
-            font.pixelSize: Theme.fontSizeSmall
-            color: Theme.secondaryHighlightColor
-            truncationMode: TruncationMode.Fade
-            width: parent.width
-        }
 
         // Badges: group, follows you, locked, bot
         Row {
