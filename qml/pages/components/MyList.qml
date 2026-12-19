@@ -311,6 +311,14 @@ SilicaListView {
         NumberAnimation { properties: "x,y"; duration: 800; easing.type: Easing.InOutBack }
     }
 
+    // A row still fading in when the next one is put above it would stay
+    // see-through: its add transition stops half way, and the row is an
+    // empty gap. Rows that move finish their fade here
+    displaced: Transition {
+        NumberAnimation { properties: "x,y"; duration: 300 }
+        NumberAnimation { property: "opacity"; to: 1.0; duration: 300 }
+    }
+
     onCountChanged: {
         if (debug) console.log("count changed on: " + title)
         //deDouble()
