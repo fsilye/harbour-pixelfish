@@ -496,12 +496,7 @@ Page {
             bottom: (mainPage.isPortrait ? infoPanel.top : parent.bottom)
             bottomMargin: Theme.paddingLarge
         }
-        onClicked: {
-            pageStack.push(Qt.resolvedUrl("ConversationPage.qml"), {
-                               headerTitle: qsTr("New Toot"),
-                               type: "new"
-                           })
-        }
+        onClicked: pageStack.push(Qt.resolvedUrl("NewPostPage.qml"))
     }
 /*
     function onLinkActivated(href) {

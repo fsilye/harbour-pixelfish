@@ -114,10 +114,7 @@ CoverBackground {
         CoverAction {
             iconSource: "image://theme/icon-cover-new"
             onTriggered: {
-                pageStack.push(Qt.resolvedUrl("./../pages/ConversationPage.qml"), {
-                                   headerTitle: qsTr("New Toot"),
-                                   type: "new"
-                               })
+                pageStack.push(Qt.resolvedUrl("./../pages/NewPostPage.qml"))
                 appWindow.activate()
             }
         }

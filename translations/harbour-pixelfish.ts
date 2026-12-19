@@ -144,6 +144,25 @@
     </message>
 </context>
 <context>
+    <name>AltTextDialog</name>
+    <message>
+        <source>Photo %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Description (alt text)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Describe the photo for people who cannot see it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Screen readers read the description aloud. Say what the photo shows, and what matters in it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ConversationPage</name>
     <message>
         <source>Copy Link to Clipboard</source>
@@ -234,13 +253,6 @@
             <numerusform>%n character too many. Your server allows %1.</numerusform>
             <numerusform>%n characters too many. Your server allows %1.</numerusform>
         </translation>
-    </message>
-</context>
-<context>
-    <name>CoverPage</name>
-    <message>
-        <source>New Toot</source>
-        <translation>New Toot</translation>
     </message>
 </context>
 <context>
@@ -414,8 +426,20 @@
 <context>
     <name>ImageUploader</name>
     <message>
-        <source>The file %1 does not exists</source>
-        <translation></translation>
+        <source>The photo could not be read: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The photo could not be prepared: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The file %1 does not exist</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The file %1 could not be opened</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -504,10 +528,6 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>New Toot</source>
-        <translation type="unfinished">New Toot</translation>
-    </message>
-    <message>
         <source>Conversation</source>
         <translation type="unfinished"></translation>
     </message>
@@ -586,6 +606,154 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     <message>
         <source>Follow #%1</source>
         <translation>Follow #%1</translation>
+    </message>
+</context>
+<context>
+    <name>NewPostDetailsDialog</name>
+    <message>
+        <source>Publish</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n character(s) too many</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Caption</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Write a caption …</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Who can see it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unlisted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Followers only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sensitive content</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The photos are hidden behind a warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Warning (optional)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What the warning says</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Uploaded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Uploading</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Photo %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>preparing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>waiting</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A photo could not be uploaded. Go back to try it again or remove it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>NewPostPage</name>
+    <message>
+        <source>The server did not take the photo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 (error %2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New post</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>Choose up to %n photo(s).</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 of %2 photos. Tap a photo to describe it; press and hold to move or remove it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add a description</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add photos</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -837,6 +1005,13 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     </message>
 </context>
 <context>
+    <name>PrivacyNote</name>
+    <message>
+        <source>Location and camera data (EXIF) are removed from the photos before they are uploaded.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ProfileHeader</name>
     <message>
         <source>Bot</source>
@@ -915,6 +1090,45 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     <message>
         <source>Joined</source>
         <extracomment>Below the year the account was made. Will show as: &quot;2022 Joined&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PublishPage</name>
+    <message>
+        <source>Saving the description of photo %1 …</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The description of photo %1 could not be saved (error %2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Publishing …</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The server answered %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not reach the server.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No answer from the server. Trying again is safe: the post will not be published twice.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not published</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Or go back to change the post. Nothing is lost.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

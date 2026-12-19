@@ -71,6 +71,11 @@ DISTFILES += qml/harbour-pixelfish.qml \
     qml/pages/components/EmojiCell.qml \
     qml/pages/WelcomePage.qml \
     qml/pages/ServerAccountDialog.qml \
+    qml/pages/NewPostPage.qml \
+    qml/pages/NewPostDetailsDialog.qml \
+    qml/pages/PublishPage.qml \
+    qml/pages/components/AltTextDialog.qml \
+    qml/pages/components/PrivacyNote.qml \
     qml/pages/components/PersonRow.qml \
     qml/pages/components/HashtagList.qml \
     qml/pages/components/ProfileStat.qml \

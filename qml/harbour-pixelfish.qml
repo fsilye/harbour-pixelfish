@@ -56,6 +56,8 @@ ApplicationWindow {
 
     // Instance max characters - fetched from server, default to 500
     property int instanceMaxChars: 500
+    // The most photos in one post on the user's server (Pixelfed's album length)
+    property int instanceMaxMedia: 4
 
     // For requests that must finish after the page that made them is closed
     // (e.g. saving list changes when leaving the page)

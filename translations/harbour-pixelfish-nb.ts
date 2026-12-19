@@ -144,6 +144,25 @@
     </message>
 </context>
 <context>
+    <name>AltTextDialog</name>
+    <message>
+        <source>Photo %1</source>
+        <translation>Bilde %1</translation>
+    </message>
+    <message>
+        <source>Description (alt text)</source>
+        <translation>Beskrivelse (alt-tekst)</translation>
+    </message>
+    <message>
+        <source>Describe the photo for people who cannot see it</source>
+        <translation>Beskriv bildet for dem som ikke kan se det</translation>
+    </message>
+    <message>
+        <source>Screen readers read the description aloud. Say what the photo shows, and what matters in it.</source>
+        <translation>Skjermlesere leser beskrivelsen høyt. Si hva bildet viser, og hva som er viktig i det.</translation>
+    </message>
+</context>
+<context>
     <name>ConversationPage</name>
     <message>
         <source>Copy Link to Clipboard</source>
@@ -234,13 +253,6 @@
             <numerusform>%n tegn for mye. Serveren din tillater %1.</numerusform>
             <numerusform>%n tegn for mye. Serveren din tillater %1.</numerusform>
         </translation>
-    </message>
-</context>
-<context>
-    <name>CoverPage</name>
-    <message>
-        <source>New Toot</source>
-        <translation>Ny toot</translation>
     </message>
 </context>
 <context>
@@ -414,8 +426,20 @@
 <context>
     <name>ImageUploader</name>
     <message>
-        <source>The file %1 does not exists</source>
-        <translation>Filen %1 eksisterer ikke</translation>
+        <source>The photo could not be read: %1</source>
+        <translation>Bildet kunne ikke leses: %1</translation>
+    </message>
+    <message>
+        <source>The photo could not be prepared: %1</source>
+        <translation>Bildet kunne ikke klargjøres: %1</translation>
+    </message>
+    <message>
+        <source>The file %1 does not exist</source>
+        <translation>Filen %1 finnes ikke</translation>
+    </message>
+    <message>
+        <source>The file %1 could not be opened</source>
+        <translation>Filen %1 kunne ikke åpnes</translation>
     </message>
 </context>
 <context>
@@ -506,10 +530,6 @@ Pixelfed er et fritt, åpent og reklamefritt nettverk for å dele bilder. Det er
         <translation>@bruker eller #term</translation>
     </message>
     <message>
-        <source>New Toot</source>
-        <translation>Ny toot</translation>
-    </message>
-    <message>
         <source>Conversation</source>
         <translation>Konversasjon</translation>
     </message>
@@ -588,6 +608,154 @@ Pixelfed er et fritt, åpent og reklamefritt nettverk for å dele bilder. Det er
     <message>
         <source>Follow #%1</source>
         <translation>Følg #%1</translation>
+    </message>
+</context>
+<context>
+    <name>NewPostDetailsDialog</name>
+    <message>
+        <source>Publish</source>
+        <translation>Publiser</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Tilbake</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n character(s) too many</source>
+        <translation>
+            <numerusform>%n tegn for mye</numerusform>
+            <numerusform>%n tegn for mye</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Caption</source>
+        <translation>Bildetekst</translation>
+    </message>
+    <message>
+        <source>Write a caption …</source>
+        <translation>Skriv en bildetekst …</translation>
+    </message>
+    <message>
+        <source>Who can see it</source>
+        <translation>Hvem kan se det</translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation>Offentlig</translation>
+    </message>
+    <message>
+        <source>Unlisted</source>
+        <translation>Ikke listet</translation>
+    </message>
+    <message>
+        <source>Followers only</source>
+        <translation>Bare følgere</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Språk</translation>
+    </message>
+    <message>
+        <source>Sensitive content</source>
+        <translation>Sensitivt innhold</translation>
+    </message>
+    <message>
+        <source>The photos are hidden behind a warning</source>
+        <translation>Bildene skjules bak en advarsel</translation>
+    </message>
+    <message>
+        <source>Warning (optional)</source>
+        <translation>Advarsel (valgfritt)</translation>
+    </message>
+    <message>
+        <source>What the warning says</source>
+        <translation>Hva advarselen sier</translation>
+    </message>
+    <message>
+        <source>Uploaded</source>
+        <translation>Lastet opp</translation>
+    </message>
+    <message>
+        <source>Uploading</source>
+        <translation>Laster opp</translation>
+    </message>
+    <message>
+        <source>Photo %1</source>
+        <translation>Bilde %1</translation>
+    </message>
+    <message>
+        <source>%1 %</source>
+        <translation>%1 %</translation>
+    </message>
+    <message>
+        <source>preparing</source>
+        <translation>klargjør</translation>
+    </message>
+    <message>
+        <source>failed</source>
+        <translation>feilet</translation>
+    </message>
+    <message>
+        <source>waiting</source>
+        <translation>venter</translation>
+    </message>
+    <message>
+        <source>A photo could not be uploaded. Go back to try it again or remove it.</source>
+        <translation>Et bilde kunne ikke lastes opp. Gå tilbake for å prøve igjen eller fjerne det.</translation>
+    </message>
+</context>
+<context>
+    <name>NewPostPage</name>
+    <message>
+        <source>The server did not take the photo</source>
+        <translation>Serveren tok ikke imot bildet</translation>
+    </message>
+    <message>
+        <source>%1 (error %2)</source>
+        <translation>%1 (feil %2)</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Neste</translation>
+    </message>
+    <message>
+        <source>New post</source>
+        <translation>Nytt innlegg</translation>
+    </message>
+    <message numerus="yes">
+        <source>Choose up to %n photo(s).</source>
+        <translation>
+            <numerusform>Velg opptil %n bilde.</numerusform>
+            <numerusform>Velg opptil %n bilder.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 of %2 photos. Tap a photo to describe it; press and hold to move or remove it.</source>
+        <translation>%1 av %2 bilder. Trykk på et bilde for å beskrive det; trykk og hold for å flytte eller fjerne det.</translation>
+    </message>
+    <message>
+        <source>Add a description</source>
+        <translation>Legg til beskrivelse</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Prøv igjen</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>Flytt opp</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>Flytt ned</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Fjern</translation>
+    </message>
+    <message>
+        <source>Add photos</source>
+        <translation>Legg til bilder</translation>
     </message>
 </context>
 <context>
@@ -839,6 +1007,13 @@ Pixelfed er et fritt, åpent og reklamefritt nettverk for å dele bilder. Det er
     </message>
 </context>
 <context>
+    <name>PrivacyNote</name>
+    <message>
+        <source>Location and camera data (EXIF) are removed from the photos before they are uploaded.</source>
+        <translation>Posisjon og kameradata (EXIF) fjernes fra bildene før de lastes opp.</translation>
+    </message>
+</context>
+<context>
     <name>ProfileHeader</name>
     <message>
         <source>Bot</source>
@@ -918,6 +1093,45 @@ Pixelfed er et fritt, åpent og reklamefritt nettverk for å dele bilder. Det er
         <source>Joined</source>
         <extracomment>Below the year the account was made. Will show as: &quot;2022 Joined&quot;</extracomment>
         <translation>Ble med</translation>
+    </message>
+</context>
+<context>
+    <name>PublishPage</name>
+    <message>
+        <source>Saving the description of photo %1 …</source>
+        <translation>Lagrer beskrivelsen av bilde %1 …</translation>
+    </message>
+    <message>
+        <source>The description of photo %1 could not be saved (error %2).</source>
+        <translation>Beskrivelsen av bilde %1 kunne ikke lagres (feil %2).</translation>
+    </message>
+    <message>
+        <source>Publishing …</source>
+        <translation>Publiserer …</translation>
+    </message>
+    <message>
+        <source>The server answered %1.</source>
+        <translation>Serveren svarte %1.</translation>
+    </message>
+    <message>
+        <source>Could not reach the server.</source>
+        <translation>Fikk ikke kontakt med serveren.</translation>
+    </message>
+    <message>
+        <source>No answer from the server. Trying again is safe: the post will not be published twice.</source>
+        <translation>Ingen svar fra serveren. Det er trygt å prøve igjen: innlegget blir ikke publisert to ganger.</translation>
+    </message>
+    <message>
+        <source>Not published</source>
+        <translation>Ikke publisert</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Prøv igjen</translation>
+    </message>
+    <message>
+        <source>Or go back to change the post. Nothing is lost.</source>
+        <translation>Eller gå tilbake for å endre innlegget. Ingenting går tapt.</translation>
     </message>
 </context>
 <context>

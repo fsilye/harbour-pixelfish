@@ -144,6 +144,25 @@
     </message>
 </context>
 <context>
+    <name>AltTextDialog</name>
+    <message>
+        <source>Photo %1</source>
+        <translation>Photo %1</translation>
+    </message>
+    <message>
+        <source>Description (alt text)</source>
+        <translation>Description (alt text)</translation>
+    </message>
+    <message>
+        <source>Describe the photo for people who cannot see it</source>
+        <translation>Describe the photo for people who cannot see it</translation>
+    </message>
+    <message>
+        <source>Screen readers read the description aloud. Say what the photo shows, and what matters in it.</source>
+        <translation>Screen readers read the description aloud. Say what the photo shows, and what matters in it.</translation>
+    </message>
+</context>
+<context>
     <name>ConversationPage</name>
     <message>
         <source>Copy Link to Clipboard</source>
@@ -234,13 +253,6 @@
             <numerusform>%n character too many. Your server allows %1.</numerusform>
             <numerusform>%n characters too many. Your server allows %1.</numerusform>
         </translation>
-    </message>
-</context>
-<context>
-    <name>CoverPage</name>
-    <message>
-        <source>New Toot</source>
-        <translation>New Toot</translation>
     </message>
 </context>
 <context>
@@ -378,9 +390,9 @@
     </message>
     <message numerus="yes">
         <source>%n post(s) in the past week</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n post in the past week</numerusform>
+            <numerusform>%n posts in the past week</numerusform>
         </translation>
     </message>
     <message>
@@ -414,8 +426,20 @@
 <context>
     <name>ImageUploader</name>
     <message>
-        <source>The file %1 does not exists</source>
-        <translation>The file %1 does not exists</translation>
+        <source>The photo could not be read: %1</source>
+        <translation>The photo could not be read: %1</translation>
+    </message>
+    <message>
+        <source>The photo could not be prepared: %1</source>
+        <translation>The photo could not be prepared: %1</translation>
+    </message>
+    <message>
+        <source>The file %1 does not exist</source>
+        <translation>The file %1 does not exist</translation>
+    </message>
+    <message>
+        <source>The file %1 could not be opened</source>
+        <translation>The file %1 could not be opened</translation>
     </message>
 </context>
 <context>
@@ -506,10 +530,6 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         <translation>@user or #term</translation>
     </message>
     <message>
-        <source>New Toot</source>
-        <translation>New Toot</translation>
-    </message>
-    <message>
         <source>Conversation</source>
         <translation>Conversation</translation>
     </message>
@@ -588,6 +608,154 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     <message>
         <source>Follow #%1</source>
         <translation>Follow #%1</translation>
+    </message>
+</context>
+<context>
+    <name>NewPostDetailsDialog</name>
+    <message>
+        <source>Publish</source>
+        <translation>Publish</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Back</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n character(s) too many</source>
+        <translation>
+            <numerusform>%n character too many</numerusform>
+            <numerusform>%n characters too many</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Caption</source>
+        <translation>Caption</translation>
+    </message>
+    <message>
+        <source>Write a caption …</source>
+        <translation>Write a caption …</translation>
+    </message>
+    <message>
+        <source>Who can see it</source>
+        <translation>Who can see it</translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation>Public</translation>
+    </message>
+    <message>
+        <source>Unlisted</source>
+        <translation>Unlisted</translation>
+    </message>
+    <message>
+        <source>Followers only</source>
+        <translation>Followers only</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Language</translation>
+    </message>
+    <message>
+        <source>Sensitive content</source>
+        <translation>Sensitive content</translation>
+    </message>
+    <message>
+        <source>The photos are hidden behind a warning</source>
+        <translation>The photos are hidden behind a warning</translation>
+    </message>
+    <message>
+        <source>Warning (optional)</source>
+        <translation>Warning (optional)</translation>
+    </message>
+    <message>
+        <source>What the warning says</source>
+        <translation>What the warning says</translation>
+    </message>
+    <message>
+        <source>Uploaded</source>
+        <translation>Uploaded</translation>
+    </message>
+    <message>
+        <source>Uploading</source>
+        <translation>Uploading</translation>
+    </message>
+    <message>
+        <source>Photo %1</source>
+        <translation>Photo %1</translation>
+    </message>
+    <message>
+        <source>%1 %</source>
+        <translation>%1 %</translation>
+    </message>
+    <message>
+        <source>preparing</source>
+        <translation>preparing</translation>
+    </message>
+    <message>
+        <source>failed</source>
+        <translation>failed</translation>
+    </message>
+    <message>
+        <source>waiting</source>
+        <translation>waiting</translation>
+    </message>
+    <message>
+        <source>A photo could not be uploaded. Go back to try it again or remove it.</source>
+        <translation>A photo could not be uploaded. Go back to try it again or remove it.</translation>
+    </message>
+</context>
+<context>
+    <name>NewPostPage</name>
+    <message>
+        <source>The server did not take the photo</source>
+        <translation>The server did not take the photo</translation>
+    </message>
+    <message>
+        <source>%1 (error %2)</source>
+        <translation>%1 (error %2)</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Next</translation>
+    </message>
+    <message>
+        <source>New post</source>
+        <translation>New post</translation>
+    </message>
+    <message numerus="yes">
+        <source>Choose up to %n photo(s).</source>
+        <translation>
+            <numerusform>Choose up to %n photo.</numerusform>
+            <numerusform>Choose up to %n photos.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 of %2 photos. Tap a photo to describe it; press and hold to move or remove it.</source>
+        <translation>%1 of %2 photos. Tap a photo to describe it; press and hold to move or remove it.</translation>
+    </message>
+    <message>
+        <source>Add a description</source>
+        <translation>Add a description</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Try again</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>Move up</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>Move down</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Remove</translation>
+    </message>
+    <message>
+        <source>Add photos</source>
+        <translation>Add photos</translation>
     </message>
 </context>
 <context>
@@ -839,6 +1007,13 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     </message>
 </context>
 <context>
+    <name>PrivacyNote</name>
+    <message>
+        <source>Location and camera data (EXIF) are removed from the photos before they are uploaded.</source>
+        <translation>Location and camera data (EXIF) are removed from the photos before they are uploaded.</translation>
+    </message>
+</context>
+<context>
     <name>ProfileHeader</name>
     <message>
         <source>Bot</source>
@@ -921,6 +1096,45 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     </message>
 </context>
 <context>
+    <name>PublishPage</name>
+    <message>
+        <source>Saving the description of photo %1 …</source>
+        <translation>Saving the description of photo %1 …</translation>
+    </message>
+    <message>
+        <source>The description of photo %1 could not be saved (error %2).</source>
+        <translation>The description of photo %1 could not be saved (error %2).</translation>
+    </message>
+    <message>
+        <source>Publishing …</source>
+        <translation>Publishing …</translation>
+    </message>
+    <message>
+        <source>The server answered %1.</source>
+        <translation>The server answered %1.</translation>
+    </message>
+    <message>
+        <source>Could not reach the server.</source>
+        <translation>Could not reach the server.</translation>
+    </message>
+    <message>
+        <source>No answer from the server. Trying again is safe: the post will not be published twice.</source>
+        <translation>No answer from the server. Trying again is safe: the post will not be published twice.</translation>
+    </message>
+    <message>
+        <source>Not published</source>
+        <translation>Not published</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Try again</translation>
+    </message>
+    <message>
+        <source>Or go back to change the post. Nothing is lost.</source>
+        <translation>Or go back to change the post. Nothing is lost.</translation>
+    </message>
+</context>
+<context>
     <name>QuotedPost</name>
     <message>
         <source>Conversation</source>
@@ -947,7 +1161,7 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     </message>
     <message>
         <source>Your server&apos;s settings page opens in the web browser. Log in there and confirm with your password. On newer servers you find it under Security.</source>
-        <translation>Your server's settings page opens in the web browser. Log in there and confirm with your password. On newer servers you find it under Security.</translation>
+        <translation>Your server&apos;s settings page opens in the web browser. Log in there and confirm with your password. On newer servers you find it under Security.</translation>
     </message>
     <message>
         <source>Deleting removes your photos, videos, comments, followers and the people you follow from the server, for good. It cannot be undone.</source>
@@ -1112,7 +1326,7 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     </message>
     <message>
         <source>Logging out removes %1 from PixelFish only. To take away PixelFish&apos;s access, or to deactivate or delete the account, use your server&apos;s settings in the web browser.</source>
-        <translation>Logging out removes %1 from PixelFish only. To take away PixelFish's access, or to deactivate or delete the account, use your server's settings in the web browser.</translation>
+        <translation>Logging out removes %1 from PixelFish only. To take away PixelFish&apos;s access, or to deactivate or delete the account, use your server&apos;s settings in the web browser.</translation>
     </message>
     <message>
         <source>App access</source>

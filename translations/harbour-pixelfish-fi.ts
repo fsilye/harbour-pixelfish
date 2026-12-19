@@ -181,6 +181,29 @@
     </message>
 </context>
 <context>
+    <name>AltTextDialog</name>
+    <message>
+        <location filename="../qml/pages/components/AltTextDialog.qml" line="26"/>
+        <source>Photo %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/AltTextDialog.qml" line="44"/>
+        <source>Description (alt text)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/AltTextDialog.qml" line="45"/>
+        <source>Describe the photo for people who cannot see it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/AltTextDialog.qml" line="54"/>
+        <source>Screen readers read the description aloud. Say what the photo shows, and what matters in it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ConversationPage</name>
     <message>
         <location filename="../qml/pages/ConversationPage.qml" line="240"/>
@@ -293,14 +316,6 @@
             <numerusform></numerusform>
             <numerusform></numerusform>
         </translation>
-    </message>
-</context>
-<context>
-    <name>CoverPage</name>
-    <message>
-        <location filename="../qml/cover/CoverPage.qml" line="118"/>
-        <source>New Toot</source>
-        <translation>Uusi viesti</translation>
     </message>
 </context>
 <context>
@@ -511,9 +526,24 @@
 <context>
     <name>ImageUploader</name>
     <message>
-        <location filename="../src/imageuploader.cpp" line="85"/>
-        <source>The file %1 does not exists</source>
-        <translation>Tiedostoa %1 ei ole olemassa</translation>
+        <location filename="../src/imageuploader.cpp" line="87"/>
+        <source>The photo could not be read: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/imageuploader.cpp" line="105"/>
+        <source>The photo could not be prepared: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/imageuploader.cpp" line="124"/>
+        <source>The file %1 does not exist</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/imageuploader.cpp" line="136"/>
+        <source>The file %1 could not be opened</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -620,12 +650,7 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         <translation>@käyttäjä tai #termi</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="501"/>
-        <source>New Toot</source>
-        <translation>Uusi viesti</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/MainPage.qml" line="597"/>
+        <location filename="../qml/pages/MainPage.qml" line="592"/>
         <source>Conversation</source>
         <translation>Keskustelu</translation>
     </message>
@@ -721,6 +746,188 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         <location filename="../qml/pages/components/MyList.qml" line="187"/>
         <source>Follow #%1</source>
         <translation>Seuraa #%1</translation>
+    </message>
+</context>
+<context>
+    <name>NewPostDetailsDialog</name>
+    <message>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="49"/>
+        <source>Publish</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="50"/>
+        <source>Back</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="79"/>
+        <source>%n character(s) too many</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="80"/>
+        <source>Caption</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="81"/>
+        <source>Write a caption …</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="87"/>
+        <source>Who can see it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="89"/>
+        <source>Public</source>
+        <translation type="unfinished">Julkinen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="90"/>
+        <source>Unlisted</source>
+        <translation type="unfinished">Ei listattu</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="91"/>
+        <source>Followers only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="96"/>
+        <source>Language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="109"/>
+        <source>Sensitive content</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="110"/>
+        <source>The photos are hidden behind a warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="117"/>
+        <source>Warning (optional)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="118"/>
+        <source>What the warning says</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="122"/>
+        <source>Uploaded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="122"/>
+        <source>Uploading</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="136"/>
+        <source>Photo %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="170"/>
+        <source>%1 %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="171"/>
+        <source>preparing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="172"/>
+        <source>failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="173"/>
+        <source>waiting</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="185"/>
+        <source>A photo could not be uploaded. Go back to try it again or remove it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>NewPostPage</name>
+    <message>
+        <location filename="../qml/pages/NewPostPage.qml" line="152"/>
+        <source>The server did not take the photo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostPage.qml" line="158"/>
+        <source>%1 (error %2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostPage.qml" line="196"/>
+        <source>Next</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostPage.qml" line="197"/>
+        <source>New post</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/NewPostPage.qml" line="207"/>
+        <source>Choose up to %n photo(s).</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostPage.qml" line="208"/>
+        <source>%1 of %2 photos. Tap a photo to describe it; press and hold to move or remove it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostPage.qml" line="290"/>
+        <source>Add a description</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostPage.qml" line="297"/>
+        <source>Try again</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostPage.qml" line="302"/>
+        <source>Move up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostPage.qml" line="307"/>
+        <source>Move down</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostPage.qml" line="311"/>
+        <source>Remove</source>
+        <translation type="unfinished">Poista</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewPostPage.qml" line="336"/>
+        <source>Add photos</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1034,6 +1241,14 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     </message>
 </context>
 <context>
+    <name>PrivacyNote</name>
+    <message>
+        <location filename="../qml/pages/components/PrivacyNote.qml" line="21"/>
+        <source>Location and camera data (EXIF) are removed from the photos before they are uploaded.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ProfileHeader</name>
     <message>
         <location filename="../qml/pages/components/ProfileHeader.qml" line="118"/>
@@ -1130,6 +1345,54 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         <source>Joined</source>
         <extracomment>Below the year the account was made. Will show as: &quot;2022 Joined&quot;</extracomment>
         <translation>Liittynyt</translation>
+    </message>
+</context>
+<context>
+    <name>PublishPage</name>
+    <message>
+        <location filename="../qml/pages/PublishPage.qml" line="53"/>
+        <source>Saving the description of photo %1 …</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PublishPage.qml" line="57"/>
+        <source>The description of photo %1 could not be saved (error %2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PublishPage.qml" line="65"/>
+        <source>Publishing …</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PublishPage.qml" line="84"/>
+        <source>The server answered %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PublishPage.qml" line="85"/>
+        <source>Could not reach the server.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PublishPage.qml" line="113"/>
+        <source>No answer from the server. Trying again is safe: the post will not be published twice.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PublishPage.qml" line="150"/>
+        <source>Not published</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PublishPage.qml" line="165"/>
+        <source>Try again</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PublishPage.qml" line="177"/>
+        <source>Or go back to change the post. Nothing is lost.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1567,7 +1830,7 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
 <context>
     <name>harbour-pixelfish</name>
     <message>
-        <location filename="../qml/harbour-pixelfish.qml" line="80"/>
+        <location filename="../qml/harbour-pixelfish.qml" line="82"/>
         <source>Conversation</source>
         <translation type="unfinished">Keskustelu</translation>
     </message>
