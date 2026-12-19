@@ -118,19 +118,15 @@ SilicaGridView {
             }
         }
 
-        Image {
+        // Silica colours the Sailfish icons and the app's own SVG icons
+        // alike; a ColorOverlay left the app's icons white
+        HighlightImage {
             id: image
-            visible: false
-            source: model.icon
+            source: String(model.icon).replace(/\?$/, "")
             sourceSize.width: Theme.iconSizeMedium
             sourceSize.height: Theme.iconSizeMedium
             anchors.centerIn: parent
-        }
-
-        ColorOverlay {
-            source: image
-            color: (highlighted ? Theme.highlightColor : (model.active ? Theme.secondaryHighlightColor : Theme.primaryColor))
-            anchors.fill: image
+            color: highlighted ? Theme.highlightColor : (model.active ? Theme.secondaryHighlightColor : Theme.primaryColor)
         }
 
         onClicked: {

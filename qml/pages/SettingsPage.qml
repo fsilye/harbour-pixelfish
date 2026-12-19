@@ -155,6 +155,8 @@ Page {
                     text: modelData.name
                     description: required ? qsTr("Always shown") : ""
                     icon.source: modelData.icon
+                    // The app's own SVG icons in the same colour as the Sailfish ones
+                    icon.color: Theme.primaryColor
                     enabled: !required
                     checked: Logic.feedShown(modelData.slug)
                     onClicked: {
