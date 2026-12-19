@@ -336,8 +336,8 @@
         <translation>Konversasjon</translation>
     </message>
     <message>
-        <source>Open toot</source>
-        <translation>Åpne tooten</translation>
+        <source>Open post</source>
+        <translation>Åpne posten</translation>
     </message>
     <message>
         <source>Reload</source>

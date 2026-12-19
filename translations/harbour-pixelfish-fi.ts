@@ -418,7 +418,7 @@
     </message>
     <message>
         <location filename="../qml/pages/FavouritedByPage.qml" line="100"/>
-        <source>Open toot</source>
+        <source>Open post</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

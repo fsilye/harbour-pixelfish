@@ -337,7 +337,7 @@
         <translation>Rozmowa</translation>
     </message>
     <message>
-        <source>Open toot</source>
+        <source>Open post</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

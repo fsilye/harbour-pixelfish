@@ -97,7 +97,7 @@ Page {
 
                     Label {
                         width: parent.width
-                        text: qsTr("Open toot")
+                        text: qsTr("Open post")
                         horizontalAlignment: Text.AlignRight
                         font.pixelSize: Theme.fontSizeExtraSmall
                         color: Theme.highlightColor

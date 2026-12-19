@@ -336,8 +336,8 @@
         <translation>Conversation</translation>
     </message>
     <message>
-        <source>Open toot</source>
-        <translation>Open toot</translation>
+        <source>Open post</source>
+        <translation>Open post</translation>
     </message>
     <message>
         <source>Reload</source>
