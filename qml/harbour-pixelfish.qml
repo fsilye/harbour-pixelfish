@@ -106,6 +106,8 @@ ApplicationWindow {
             // The text follows the size in the phone's settings (Display >
             // Text size); the app's own font size is gone
             delete Logic.conf['fontScale']
+            // Photos always show: the setting to hide them is gone
+            delete Logic.conf['loadImages']
             appWindow.twemojiWanted = Logic.conf['twemoji'] === true
             if (typeof Logic.conf['quickScroll'] !== "undefined")
                 appWindow.quickScrollEnabled = Logic.conf['quickScroll']

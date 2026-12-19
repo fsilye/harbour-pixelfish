@@ -1201,14 +1201,6 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         <translation>Alternativ</translation>
     </message>
     <message>
-        <source>Load Images in Toots</source>
-        <translation>Läs in bilder i inlägg</translation>
-    </message>
-    <message>
-        <source>Disable this option if you want to preserve your data connection</source>
-        <translation>Inaktivera det här alternativet om du vill spara på din dataanslutning</translation>
-    </message>
-    <message>
         <source>Account</source>
         <translation>Konto</translation>
     </message>

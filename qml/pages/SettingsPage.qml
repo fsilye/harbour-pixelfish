@@ -40,17 +40,6 @@ Page {
             SectionHeader { text: qsTr("Options")}
 
             IconTextSwitch {
-                text: qsTr("Load Images in Toots")
-                description: qsTr("Disable this option if you want to preserve your data connection")
-                icon.source: "image://theme/icon-m-image"
-                checked: typeof Logic.conf['loadImages'] !== "undefined" && Logic.conf['loadImages']
-                onClicked: {
-                    Logic.conf['loadImages'] = checked
-                    Logic.saveData()
-                }
-            }
-
-            IconTextSwitch {
                 text: qsTr("Quick Scroll Arrows")
                 description: qsTr("Show arrows to jump to top/bottom when scrolling fast")
                 icon.source: "image://theme/icon-m-page-down"

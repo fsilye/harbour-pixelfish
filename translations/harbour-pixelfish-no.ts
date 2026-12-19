@@ -1211,14 +1211,6 @@ Pixelfed er et fritt, åpent og reklamefritt nettverk for å dele bilder. Det er
         <translation>Alternativer</translation>
     </message>
     <message>
-        <source>Load Images in Toots</source>
-        <translation>Last inn bilder i toots</translation>
-    </message>
-    <message>
-        <source>Disable this option if you want to preserve your data connection</source>
-        <translation>Deaktiver dette alternativet hvis du vil bevare datatilkoblingen din</translation>
-    </message>
-    <message>
         <source>Account</source>
         <translation>Konto</translation>
     </message>
