@@ -74,6 +74,8 @@ DISTFILES += qml/harbour-tooterb.qml \
     qml/pages/FavouritedByPage.qml \
     qml/pages/LanguagePage.qml \
     qml/pages/components/EmojiCell.qml \
+    qml/pages/WelcomePage.qml \
+    qml/pages/components/PersonRow.qml \
     qml/pages/components/HashtagList.qml \
     qml/pages/components/ListsList.qml \
     qml/pages/components/ProfileStat.qml \

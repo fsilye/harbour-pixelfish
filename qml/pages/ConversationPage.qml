@@ -139,19 +139,8 @@ Page {
             myList.positionViewAtEnd()
             sentBanner.showText(qsTr("Toot sent!"))
         } else {
-            // A new toot: open it
-            var m = Qt.createQmlObject('import QtQuick 2.0; ListModel { dynamicRoles:true }', appWindow, 'InternalQmlObject')
-            m.append(answer.item)
-            pageStack.replace(Qt.resolvedUrl("ConversationPage.qml"), {
-                                  headerTitle: qsTr("Conversation"),
-                                  "status_id": answer.item.status_id,
-                                  "status_url": answer.item.status_url,
-                                  "status_uri": answer.item.status_uri,
-                                  "username": "@" + answer.item.account_acct,
-                                  mdl: m,
-                                  type: "reply",
-                                  notice: qsTr("Toot sent!")
-                              })
+            // A new toot: back to where it was written, it shows in the feeds
+            pageStack.pop()
         }
     }
 

@@ -8,6 +8,7 @@ import "../lib/API.js" as Logic
 
 Page {
      property bool debug: false
+     property string pendingInstance: ""
 
     id: loginPage
     // The effective value will be restricted by ApplicationWindow.allowedOrientations
@@ -45,12 +46,24 @@ Page {
 
                 onReceivedAccessToken: {
                     console.log("Got access token: " + token.access_token)
-                    Logic.conf["api_user_token"] = token.access_token
-                                Logic.conf["login"] = true;
-                                Logic.api.setConfig("api_user_token", Logic.conf["api_user_token"])
-                                pageStack.replace(Qt.resolvedUrl("MainPage.qml"), {})
-                            }
+                    // Kept as an account, like the start-up does with old settings:
+                    // the feeds read the active account, and other settings stay
+                    if (!Logic.conf.accounts)
+                        Logic.conf.accounts = []
+                    Logic.conf.accounts.push({
+                                                 instance: loginPage.pendingInstance,
+                                                 api_user_token: token.access_token,
+                                                 login: true,
+                                                 type: 0
+                                             })
+                    Logic.setActiveAccount(Logic.conf.accounts.length - 1)
+                    // The first login: the welcome page, once, over the main page
+                    var welcome = !Logic.conf['welcomeShown']
+                    Logic.conf['welcomeShown'] = true
+                    Logic.saveData()
+                    pageStack.replace(Qt.resolvedUrl("MainPage.qml"), { showWelcome: welcome })
                 }
+            }
 
             TextField {
                 id: instance
@@ -71,13 +84,10 @@ Page {
                                                   function(data) {
 
                                                       if (debug) console.log(data)
+                                                      // Not put in place of Logic.conf: that dropped the
+                                                      // accounts and settings, and the feeds stayed empty
                                                       var conf = JSON.parse(data)
-                                                      conf.instance = instance.text;
-                                                      conf.login = false;
-
-                                                      Logic.conf = conf;
-                                                      if(debug) console.log(JSON.stringify(conf))
-                                                      if(debug) console.log(JSON.stringify(Logic.conf))
+                                                      loginPage.pendingInstance = instance.text
                                                       // we got our application
 
                                                       mastodonOAuth.clientId = conf["client_id"]

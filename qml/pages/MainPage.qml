@@ -10,6 +10,8 @@ Page {
     id: mainPage
     property bool debug: false
     property bool isFirstPage: true
+    // Set by the first login: the welcome page comes once this page is in place
+    property bool showWelcome: false
     property bool isTablet: true //Screen.sizeCategory >= Screen.Large
     // for people search
     property string suggestedUser: ""
@@ -19,6 +21,13 @@ Page {
     property bool quickAccountSwitchHintActive: !Logic.conf.multipleAccountsHintCompleted && Logic.conf.accounts.length > 1
     
     allowedOrientations: Orientation.All
+
+    onStatusChanged: {
+        if (status === PageStatus.Active && showWelcome) {
+            showWelcome = false
+            pageStack.push(Qt.resolvedUrl("WelcomePage.qml"))
+        }
+    }
 
 
 /*

@@ -114,6 +114,18 @@
         <source>License (CC-BY 4.0)</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Welcome</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The page shown after the first login, with the people behind Tooter and accounts to follow.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show the welcome page</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>AddMembersPage</name>
@@ -956,6 +968,21 @@
     </message>
 </context>
 <context>
+    <name>PersonRow</name>
+    <message>
+        <source>Following ✓</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Requested</source>
+        <translation>请求</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>关注</translation>
+    </message>
+</context>
+<context>
     <name>PollContainer</name>
     <message>
         <source>Vote</source>
@@ -1401,6 +1428,33 @@
     <name>harbour-tooterb</name>
     <message>
         <source>Conversation</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WelcomePage</name>
+    <message>
+        <source>Welcome to Mastodon and the Fediverse</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Thank you for choosing Tooter.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tooter is developed by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Follow also</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Get started</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not follow %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

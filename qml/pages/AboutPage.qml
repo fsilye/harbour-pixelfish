@@ -58,6 +58,16 @@ AboutPageBase {
     // for now, we use a custom contributors list, as the one Opal provides doesn't work well with links
     extraSections: [
         InfoSection {
+            title: qsTr("Welcome")
+            text: qsTr("The page shown after the first login, with the people behind Tooter and accounts to follow.")
+            buttons: [
+                InfoButton {
+                    text: qsTr("Show the welcome page")
+                    onClicked: pageStack.push(Qt.resolvedUrl("WelcomePage.qml"))
+                }
+            ]
+        },
+        InfoSection {
             visible: appWindow.twemoji
             title: qsTr("Emoji")
             text: qsTr("Emoji are shown with Twemoji, downloaded and installed on the phone. The graphics are by Twitter, Inc and other contributors, kept up by the jdecked/twemoji project, and licensed under CC-BY 4.0.")

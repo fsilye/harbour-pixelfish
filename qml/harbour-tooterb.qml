@@ -128,6 +128,9 @@ ApplicationWindow {
             }
 
             var currentAccount = Logic.getActiveAccount()
+            // Logged in before the welcome page came (1.13): not shown to them
+            if (typeof Logic.conf['welcomeShown'] === "undefined" && currentAccount && currentAccount.login)
+                Logic.conf['welcomeShown'] = true
 
             if (currentAccount.instance) {
                 Logic.api = Logic.mastodonAPI({
