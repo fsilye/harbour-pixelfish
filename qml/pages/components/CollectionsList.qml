@@ -41,15 +41,17 @@ SilicaGridView {
         }
     }
 
-    // The newest first photo of each of the first posts
+    // The first photo of each of the first three posts. The collection's
+    // own thumb is the first post's photo again, at another address: it is
+    // used only when no posts came with the collection
     function previews(items, thumb) {
         var urls = []
-        if (thumb) urls.push(String(thumb))
         for (var i = 0; items && i < items.length && urls.length < 3; i++) {
             var m = items[i] && items[i].media_attachments
             var u = m && m.length ? String(m[0].preview_url || m[0].url || "") : ""
             if (u !== "" && urls.indexOf(u) === -1) urls.push(u)
         }
+        if (urls.length === 0 && thumb) urls.push(String(thumb))
         return urls
     }
 
@@ -152,7 +154,8 @@ SilicaGridView {
                 visible: model.thumb1 !== ""
                 x: Math.round(parent.width * 2 / 3)
                 width: parent.width - x
-                height: Math.round(parent.height / 2) - 1
+                // With two posts the second fills the right side
+                height: model.thumb2 !== "" ? Math.round(parent.height / 2) - 1 : parent.height
                 fillMode: Image.PreserveAspectCrop
                 clip: true
                 asynchronous: true
@@ -161,7 +164,7 @@ SilicaGridView {
                 source: model.thumb1
             }
             Image {
-                visible: model.thumb1 !== ""
+                visible: model.thumb2 !== ""
                 x: Math.round(parent.width * 2 / 3)
                 y: Math.round(parent.height / 2)
                 width: parent.width - x
@@ -171,7 +174,7 @@ SilicaGridView {
                 asynchronous: true
                 sourceSize.width: width
                 sourceSize.height: height
-                source: model.thumb2 !== "" ? model.thumb2 : model.thumb1
+                source: model.thumb2
             }
         }
 
