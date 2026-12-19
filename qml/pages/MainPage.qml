@@ -223,6 +223,13 @@ Page {
             onOpenDrawer: isPortrait ? infoPanel.open = setDrawer : infoPanel.open = true
         }
 
+        StoriesList {
+            id: tlStories
+            width: isPortrait ? slideshow.itemWidth : slideshow.itemWidth - Theme.itemSizeLarge
+            height: slideshow.itemHeight
+            onOpenDrawer: isPortrait ? infoPanel.open = setDrawer : infoPanel.open = true
+        }
+
         Item {
             id: tlSearch
 
@@ -464,6 +471,7 @@ Page {
             // Hashtags: pick up hashtags followed elsewhere
             if (currentFeed() === "hashtags") tlHashtags.reloadIfStale()
             if (currentFeed() === "collections") tlCollections.reloadIfStale()
+            if (currentFeed() === "stories") tlStories.reloadIfStale()
             mainPage.checkNotificationsSeen()
         }
         anchors {
@@ -486,7 +494,7 @@ Page {
 
     function feedItem(slug) {
         return { "home": tlHome, "notifications": tlNotifications, "local": tlLocal,
-                 "federated": tlPublic, "bookmarks": tlBookmarks, "hashtags": tlHashtags, "collections": tlCollections,
+                 "federated": tlPublic, "bookmarks": tlBookmarks, "hashtags": tlHashtags, "collections": tlCollections, "stories": tlStories,
                  "search": tlSearch }[slug] || null
     }
 
@@ -533,7 +541,7 @@ Page {
         width: Theme.iconSizeLarge
         height: width
         visible: ( !isPortrait ? true : !infoPanel.open ) &&
-                 ["hashtags", "collections", "search"].indexOf(currentFeed()) === -1
+                 ["hashtags", "collections", "stories", "search"].indexOf(currentFeed()) === -1
         icon.source: "image://theme/icon-l-add"
         anchors {
             right: (mainPage.isPortrait ? parent.right : infoPanel.left)

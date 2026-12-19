@@ -49,6 +49,10 @@ DISTFILES += qml/harbour-pixelfish.qml \
     qml/pages/CollectionEditPage.qml \
     qml/pages/CollectionPickerPage.qml \
     qml/pages/NewCollectionDialog.qml \
+    qml/pages/NewStoryPage.qml \
+    qml/pages/StoryViewerPage.qml \
+    qml/pages/components/StoriesList.qml \
+    qml/pages/components/StoryAvatar.qml \
     qml/pages/components/CollectionsList.qml \
     qml/pages/SettingsPage.qml \
     qml/pages/components/HoldInteractionHint.qml \
@@ -90,6 +94,7 @@ DISTFILES += qml/harbour-pixelfish.qml \
     qml/pages/components/NotificationRow.qml \
     qml/pages/components/DiscoverView.qml \
     qml/images/icon-m-hashtag.svg \
+    qml/images/icon-m-stories.svg \
     qml/pages/LoginPage.qml \
     qml/pages/Browser.qml \
     qml/images/icon-s-following \

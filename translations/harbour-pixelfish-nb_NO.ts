@@ -1171,6 +1171,73 @@ Pixelfed er et fritt, åpent og reklamefritt nettverk for å dele bilder. Det er
     </message>
 </context>
 <context>
+    <name>NewStoryPage</name>
+    <message>
+        <source>You have posted as many stories as your server allows today</source>
+        <extracomment>The server&apos;s daily limit of stories is reached</extracomment>
+        <translation>Du har lagt ut så mange stories som serveren din tillater i dag</translation>
+    </message>
+    <message>
+        <source>The story could not be posted (error %1)</source>
+        <extracomment>Posting a story failed; %1 is the error number</extracomment>
+        <translation>Storien kunne ikke legges ut (feil %1)</translation>
+    </message>
+    <message>
+        <source>The server did not take the photo</source>
+        <translation>Serveren tok ikke imot bildet</translation>
+    </message>
+    <message>
+        <source>Choose a JPEG or PNG photo</source>
+        <extracomment>A story takes only JPEG and PNG photos</extracomment>
+        <translation>Velg et JPEG- eller PNG-bilde</translation>
+    </message>
+    <message>
+        <source>Choose another photo</source>
+        <extracomment>Chooses another photo for the story</extracomment>
+        <translation>Velg et annet bilde</translation>
+    </message>
+    <message>
+        <source>New story</source>
+        <extracomment>The heading of the page to post a story</extracomment>
+        <translation>Ny story</translation>
+    </message>
+    <message>
+        <source>Tap to choose a photo</source>
+        <extracomment>In the empty photo box of a new story</extracomment>
+        <translation>Trykk for å velge et bilde</translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <extracomment>How many seconds a story shows</extracomment>
+        <translation>Varighet</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <extracomment>Seconds, for the duration of a story</extracomment>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>Allow answers</source>
+        <extracomment>Whether others may answer the story</extracomment>
+        <translation>Tillat svar</translation>
+    </message>
+    <message>
+        <source>Allow reactions</source>
+        <extracomment>Whether others may react to the story</extracomment>
+        <translation>Tillat reaksjoner</translation>
+    </message>
+    <message>
+        <source>Share</source>
+        <extracomment>Posts the story</extracomment>
+        <translation>Del</translation>
+    </message>
+    <message>
+        <source>A story is gone after 24 hours</source>
+        <extracomment>Under the page to post a story</extracomment>
+        <translation>En story forsvinner etter 24 timer</translation>
+    </message>
+</context>
+<context>
     <name>NotificationRow</name>
     <message>
         <source>%1 min</source>
@@ -1838,6 +1905,124 @@ Button in a follow request. Keep it short</extracomment>
         <source>Collections</source>
         <extracomment>The tab with the user&apos;s collections of posts</extracomment>
         <translation>Samlinger</translation>
+    </message>
+    <message>
+        <source>Stories</source>
+        <extracomment>The tab with the stories of the last 24 hours</extracomment>
+        <translation>Stories</translation>
+    </message>
+</context>
+<context>
+    <name>StoriesList</name>
+    <message>
+        <source>Stories</source>
+        <translation>Stories</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <extracomment>How long ago a story was posted, in minutes. Keep it short</extracomment>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>%1 h</source>
+        <extracomment>How long ago a story was posted, in hours. Keep it short</extracomment>
+        <translation>%1 t</translation>
+    </message>
+    <message>
+        <source>New story</source>
+        <extracomment>Opens the page to post a story</extracomment>
+        <translation>Ny story</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Last på nytt</translation>
+    </message>
+    <message>
+        <source>Your story</source>
+        <extracomment>The user&apos;s own story in the Stories tab</extracomment>
+        <translation>Din story</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n photo(s)</source>
+        <extracomment>Under the user&apos;s own story: how many photos it has</extracomment>
+        <translation>
+            <numerusform>%n bilde</numerusform>
+            <numerusform>%n bilder</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Tap to post one</source>
+        <extracomment>Under the user&apos;s own story when there is none</extracomment>
+        <translation>Trykk for å legge ut en</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <extracomment>Stories in the Stories tab not seen yet</extracomment>
+        <translation>Nye</translation>
+    </message>
+    <message>
+        <source>Seen</source>
+        <extracomment>Stories in the Stories tab seen already</extracomment>
+        <translation>Sett</translation>
+    </message>
+    <message>
+        <source>Stories are not turned on on your server</source>
+        <extracomment>The server does not have stories</extracomment>
+        <translation>Stories er ikke slått på på serveren din</translation>
+    </message>
+    <message>
+        <source>Could not load stories</source>
+        <extracomment>The stories could not be fetched</extracomment>
+        <translation>Kunne ikke hente stories</translation>
+    </message>
+    <message>
+        <source>No new stories</source>
+        <extracomment>No one the user follows has a story now</extracomment>
+        <translation>Ingen nye stories</translation>
+    </message>
+    <message>
+        <source>Stories from people you follow show here for 24 hours</source>
+        <extracomment>Hint when no one has a story now</extracomment>
+        <translation>Stories fra folk du følger vises her i 24 timer</translation>
+    </message>
+</context>
+<context>
+    <name>StoryViewerPage</name>
+    <message>
+        <source>Sent</source>
+        <extracomment>An answer to a story was sent</extracomment>
+        <translation>Sendt</translation>
+    </message>
+    <message>
+        <source>The answer could not be sent</source>
+        <extracomment>An answer to a story could not be sent</extracomment>
+        <translation>Svaret kunne ikke sendes</translation>
+    </message>
+    <message>
+        <source>The story could not be deleted</source>
+        <extracomment>The user&apos;s story could not be deleted</extracomment>
+        <translation>Storien kunne ikke slettes</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>%1 h</source>
+        <translation>%1 t</translation>
+    </message>
+    <message>
+        <source>Your story</source>
+        <translation>Din story</translation>
+    </message>
+    <message>
+        <source>Deleting the story</source>
+        <translation>Sletter storien</translation>
+    </message>
+    <message>
+        <source>Answer %1…</source>
+        <extracomment>The field to answer a story; %1 is the name of whose it is</extracomment>
+        <translation>Svar %1…</translation>
     </message>
 </context>
 <context>

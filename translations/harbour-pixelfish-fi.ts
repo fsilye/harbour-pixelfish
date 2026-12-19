@@ -1024,18 +1024,18 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         <translation>Kirjanmerkit</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="276"/>
+        <location filename="../qml/pages/MainPage.qml" line="283"/>
         <source>Discover</source>
         <extracomment>The tab to find photos, people and hashtags</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="286"/>
+        <location filename="../qml/pages/MainPage.qml" line="293"/>
         <source>@user or #term</source>
         <translation>@käyttäjä tai #termi</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="637"/>
+        <location filename="../qml/pages/MainPage.qml" line="645"/>
         <source>Conversation</source>
         <translation>Keskustelu</translation>
     </message>
@@ -1417,6 +1417,86 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     <message>
         <location filename="../qml/pages/NewPostPage.qml" line="338"/>
         <source>Add photos</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>NewStoryPage</name>
+    <message>
+        <location filename="../qml/pages/NewStoryPage.qml" line="44"/>
+        <source>You have posted as many stories as your server allows today</source>
+        <extracomment>The server&apos;s daily limit of stories is reached</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewStoryPage.qml" line="47"/>
+        <source>The story could not be posted (error %1)</source>
+        <extracomment>Posting a story failed; %1 is the error number</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewStoryPage.qml" line="55"/>
+        <source>The server did not take the photo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewStoryPage.qml" line="88"/>
+        <source>Choose a JPEG or PNG photo</source>
+        <extracomment>A story takes only JPEG and PNG photos</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewStoryPage.qml" line="105"/>
+        <source>Choose another photo</source>
+        <extracomment>Chooses another photo for the story</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewStoryPage.qml" line="117"/>
+        <source>New story</source>
+        <extracomment>The heading of the page to post a story</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewStoryPage.qml" line="145"/>
+        <source>Tap to choose a photo</source>
+        <extracomment>In the empty photo box of a new story</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewStoryPage.qml" line="158"/>
+        <source>Duration</source>
+        <extracomment>How many seconds a story shows</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewStoryPage.qml" line="160"/>
+        <source>%1 s</source>
+        <extracomment>Seconds, for the duration of a story</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewStoryPage.qml" line="167"/>
+        <source>Allow answers</source>
+        <extracomment>Whether others may answer the story</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewStoryPage.qml" line="175"/>
+        <source>Allow reactions</source>
+        <extracomment>Whether others may react to the story</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewStoryPage.qml" line="192"/>
+        <source>Share</source>
+        <extracomment>Posts the story</extracomment>
+        <translation type="unfinished">Jaa</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewStoryPage.qml" line="213"/>
+        <source>A story is gone after 24 hours</source>
+        <extracomment>Under the page to post a story</extracomment>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2105,22 +2185,22 @@ Button in a follow request. Keep it short</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="148"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="150"/>
         <source>Discover</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="166"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="168"/>
         <source>Account</source>
         <translation>Tili</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="241"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="243"/>
         <source>Add Account</source>
         <translation>Lisää tili</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="257"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="259"/>
         <source>Authorize this app to access your Pixelfed account</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2172,47 +2252,53 @@ Button in a follow request. Keep it short</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="154"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="149"/>
+        <source>Stories</source>
+        <extracomment>The tab with the stories of the last 24 hours</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="156"/>
         <source>Always shown</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="196"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="198"/>
         <source>Logging out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="214"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="216"/>
         <source>Log out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="266"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="268"/>
         <source>Press and hold an account to log out.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="278"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="280"/>
         <source>Account on the server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="306"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="308"/>
         <source>Logging out removes %1 from PixelFish only. To take away PixelFish&apos;s access, or to deactivate or delete the account, use your server&apos;s settings in the web browser.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="313"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="315"/>
         <source>App access</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="320"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="322"/>
         <source>Deactivate account</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="328"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="330"/>
         <source>Delete account</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2244,6 +2330,141 @@ Button in a follow request. Keep it short</extracomment>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="126"/>
         <source>Try again</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StoriesList</name>
+    <message>
+        <location filename="../qml/pages/components/StoriesList.qml" line="13"/>
+        <source>Stories</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/StoriesList.qml" line="90"/>
+        <source>%1 min</source>
+        <extracomment>How long ago a story was posted, in minutes. Keep it short</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/StoriesList.qml" line="92"/>
+        <source>%1 h</source>
+        <extracomment>How long ago a story was posted, in hours. Keep it short</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/StoriesList.qml" line="103"/>
+        <source>New story</source>
+        <extracomment>Opens the page to post a story</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/StoriesList.qml" line="108"/>
+        <source>Reload</source>
+        <translation type="unfinished">Lataa uudelleen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/StoriesList.qml" line="160"/>
+        <source>Your story</source>
+        <extracomment>The user&apos;s own story in the Stories tab</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/components/StoriesList.qml" line="168"/>
+        <source>%n photo(s)</source>
+        <extracomment>Under the user&apos;s own story: how many photos it has</extracomment>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/StoriesList.qml" line="170"/>
+        <source>Tap to post one</source>
+        <extracomment>Under the user&apos;s own story when there is none</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/StoriesList.qml" line="183"/>
+        <source>New</source>
+        <extracomment>Stories in the Stories tab not seen yet</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/StoriesList.qml" line="185"/>
+        <source>Seen</source>
+        <extracomment>Stories in the Stories tab seen already</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/StoriesList.qml" line="244"/>
+        <source>Stories are not turned on on your server</source>
+        <extracomment>The server does not have stories</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/StoriesList.qml" line="247"/>
+        <source>Could not load stories</source>
+        <extracomment>The stories could not be fetched</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/StoriesList.qml" line="249"/>
+        <source>No new stories</source>
+        <extracomment>No one the user follows has a story now</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/StoriesList.qml" line="252"/>
+        <source>Stories from people you follow show here for 24 hours</source>
+        <extracomment>Hint when no one has a story now</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StoryViewerPage</name>
+    <message>
+        <location filename="../qml/pages/StoryViewerPage.qml" line="74"/>
+        <source>Sent</source>
+        <extracomment>An answer to a story was sent</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StoryViewerPage.qml" line="79"/>
+        <source>The answer could not be sent</source>
+        <extracomment>An answer to a story could not be sent</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StoryViewerPage.qml" line="96"/>
+        <source>The story could not be deleted</source>
+        <extracomment>The user&apos;s story could not be deleted</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StoryViewerPage.qml" line="103"/>
+        <source>%1 min</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StoryViewerPage.qml" line="104"/>
+        <source>%1 h</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StoryViewerPage.qml" line="231"/>
+        <source>Your story</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StoryViewerPage.qml" line="252"/>
+        <source>Deleting the story</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StoryViewerPage.qml" line="273"/>
+        <source>Answer %1…</source>
+        <extracomment>The field to answer a story; %1 is the name of whose it is</extracomment>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2432,19 +2653,19 @@ Button in a follow request. Keep it short</extracomment>
 <context>
     <name>harbour-pixelfish</name>
     <message>
-        <location filename="../qml/harbour-pixelfish.qml" line="97"/>
+        <location filename="../qml/harbour-pixelfish.qml" line="99"/>
         <source>Your server cannot make collections from apps yet. Use its web page instead.</source>
         <extracomment>The server is too old to make collections from the app</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/harbour-pixelfish.qml" line="99"/>
+        <location filename="../qml/harbour-pixelfish.qml" line="101"/>
         <source>The collection could not be made. %1</source>
         <extracomment>Making a collection failed; %1 is the server&apos;s reason, may be empty</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/harbour-pixelfish.qml" line="231"/>
+        <location filename="../qml/harbour-pixelfish.qml" line="233"/>
         <source>Conversation</source>
         <translation type="unfinished">Keskustelu</translation>
     </message>

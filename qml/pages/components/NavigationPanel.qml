@@ -20,6 +20,7 @@ SilicaGridView {
         { icon: "../../images/icon-m-bookmark.svg?", slug: "bookmarks", name: "Bookmarks" },
         { icon: "../../images/icon-m-hashtag.svg?", slug: "hashtags", name: "Hashtags" },
         { icon: "image://theme/icon-m-media-albums?", slug: "collections", name: "Collections" },
+        { icon: "../../images/icon-m-stories.svg?", slug: "stories", name: "Stories" },
         { icon: "image://theme/icon-m-search?", slug: "search", name: "Discover" }
     ]
 

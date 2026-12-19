@@ -243,7 +243,7 @@ function copyRow(row) {
  * The feeds on the main page, in their order, by slug. Those in requiredFeeds
  * are always shown; the others can be hidden in Settings (conf.hiddenFeeds).
  */
-var feeds = ["home", "notifications", "local", "federated", "bookmarks", "hashtags", "collections", "search"]
+var feeds = ["home", "notifications", "local", "federated", "bookmarks", "hashtags", "collections", "stories", "search"]
 var requiredFeeds = ["home", "notifications", "local", "search"]
 
 function feedShown(slug) {

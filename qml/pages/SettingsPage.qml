@@ -145,6 +145,8 @@ Page {
                     { "slug": "hashtags", "name": qsTr("Hashtags"), "icon": "../images/icon-m-hashtag.svg" },
                     //: The tab with the user's collections of posts
                     { "slug": "collections", "name": qsTr("Collections"), "icon": "image://theme/icon-m-media-albums" },
+                    //: The tab with the stories of the last 24 hours
+                    { "slug": "stories", "name": qsTr("Stories"), "icon": "../images/icon-m-stories.svg" },
                     { "slug": "search", "name": qsTr("Discover"), "icon": "image://theme/icon-m-search" }
                 ]
 

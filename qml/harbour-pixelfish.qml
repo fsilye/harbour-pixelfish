@@ -57,6 +57,8 @@ ApplicationWindow {
     signal followedTagsChanged()
     // A collection was changed, deleted or got a post: the Collections tab reloads
     signal collectionsChanged()
+    // A story was posted, seen or deleted: the Stories tab reloads
+    signal storiesChanged()
 
     // Makes a collection with the posts chosen (Pixelfed, POST /api/v1.2/
     // collections), then opens it. On failure the dialog comes back with what
