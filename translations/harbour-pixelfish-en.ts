@@ -300,9 +300,9 @@
     <message numerus="yes">
         <source>%n post(s)</source>
         <translation>
-           <numerusform>%n post</numerusform>
-           <numerusform>%n posts</numerusform>
-       </translation>
+            <numerusform>%n post</numerusform>
+            <numerusform>%n posts</numerusform>
+        </translation>
     </message>
     <message>
         <source>Draft</source>
@@ -339,7 +339,7 @@
     </message>
     <message>
         <source>New collection</source>
-        <extracomment>Opens the server&apos;s web page to make a collection</extracomment>
+        <extracomment>Opens the dialog to make a collection, with this post chosen</extracomment>
         <translation>New collection</translation>
     </message>
     <message>
@@ -363,9 +363,9 @@
     <message numerus="yes">
         <source>%n post(s)</source>
         <translation>
-           <numerusform>%n post</numerusform>
-           <numerusform>%n posts</numerusform>
-       </translation>
+            <numerusform>%n post</numerusform>
+            <numerusform>%n posts</numerusform>
+        </translation>
     </message>
     <message>
         <source>Could not load collections</source>
@@ -376,8 +376,8 @@
         <translation>No collections yet</translation>
     </message>
     <message>
-        <source>Pull down to make one on your server&apos;s web page</source>
-        <translation>Pull down to make one on your server&apos;s web page</translation>
+        <source>Pull down to make one</source>
+        <translation>Pull down to make one</translation>
     </message>
 </context>
 <context>
@@ -388,7 +388,7 @@
     </message>
     <message>
         <source>New collection</source>
-        <extracomment>Opens the server&apos;s web page to make a collection</extracomment>
+        <extracomment>Opens the dialog to make a collection</extracomment>
         <translation>New collection</translation>
     </message>
     <message>
@@ -404,9 +404,9 @@
         <source>%n post(s)</source>
         <extracomment>Under a collection: how many posts it has</extracomment>
         <translation>
-           <numerusform>%n post</numerusform>
-           <numerusform>%n posts</numerusform>
-       </translation>
+            <numerusform>%n post</numerusform>
+            <numerusform>%n posts</numerusform>
+        </translation>
     </message>
     <message>
         <source>draft</source>
@@ -429,9 +429,9 @@
         <translation>No collections yet</translation>
     </message>
     <message>
-        <source>Pull down to make one on your server&apos;s web page</source>
+        <source>Pull down to make one</source>
         <extracomment>Hint when the user has no collections</extracomment>
-        <translation>Pull down to make one on your server&apos;s web page</translation>
+        <translation>Pull down to make one</translation>
     </message>
 </context>
 <context>
@@ -954,6 +954,67 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         <source>Earlier</source>
         <extracomment>Heading in Notifications</extracomment>
         <translation>Earlier</translation>
+    </message>
+</context>
+<context>
+    <name>NewCollectionDialog</name>
+    <message>
+        <source>Create</source>
+        <extracomment>Accepts the dialog for a new collection</extracomment>
+        <translation>Create</translation>
+    </message>
+    <message>
+        <source>New collection</source>
+        <extracomment>The heading of the dialog to make a collection</extracomment>
+        <translation>New collection</translation>
+    </message>
+    <message>
+        <source>Open the web page</source>
+        <extracomment>Opens the server&apos;s web page to make a collection</extracomment>
+        <translation>Open the web page</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <extracomment>The title of a collection</extracomment>
+        <translation>Title</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <extracomment>The description of a collection</extracomment>
+        <translation>Description</translation>
+    </message>
+    <message>
+        <source>Visible to</source>
+        <extracomment>Who sees a collection</extracomment>
+        <translation>Visible to</translation>
+    </message>
+    <message>
+        <source>Everyone</source>
+        <extracomment>A collection everyone sees</extracomment>
+        <translation>Everyone</translation>
+    </message>
+    <message>
+        <source>Followers only</source>
+        <extracomment>A collection only followers see</extracomment>
+        <translation>Followers only</translation>
+    </message>
+    <message>
+        <source>Draft</source>
+        <extracomment>A collection that is not published</extracomment>
+        <translation>Draft</translation>
+    </message>
+    <message numerus="yes">
+        <source>Your photos · %n chosen</source>
+        <extracomment>Above the user&apos;s photos in the dialog for a new collection; %n is how many are chosen</extracomment>
+        <translation>
+            <numerusform>Your photos · %n chosen</numerusform>
+            <numerusform>Your photos · %n chosen</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Tap to choose · at most %1</source>
+        <extracomment>Under the photos in the dialog for a new collection</extracomment>
+        <translation>Tap to choose · at most %1</translation>
     </message>
 </context>
 <context>
@@ -1923,6 +1984,16 @@ Button in a follow request. Keep it short</extracomment>
     <message>
         <source>Conversation</source>
         <translation>Conversation</translation>
+    </message>
+    <message>
+        <source>Your server cannot make collections from apps yet. Use its web page instead.</source>
+        <extracomment>The server is too old to make collections from the app</extracomment>
+        <translation>Your server cannot make collections from apps yet. Use its web page instead.</translation>
+    </message>
+    <message>
+        <source>The collection could not be made. %1</source>
+        <extracomment>Making a collection failed; %1 is the server&apos;s reason, may be empty</extracomment>
+        <translation>The collection could not be made. %1</translation>
     </message>
 </context>
 </TS>

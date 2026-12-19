@@ -300,9 +300,9 @@
     <message numerus="yes">
         <source>%n post(s)</source>
         <translation>
-           <numerusform>%n post</numerusform>
-           <numerusform>%n poster</numerusform>
-       </translation>
+            <numerusform>%n post</numerusform>
+            <numerusform>%n poster</numerusform>
+        </translation>
     </message>
     <message>
         <source>Draft</source>
@@ -339,7 +339,7 @@
     </message>
     <message>
         <source>New collection</source>
-        <extracomment>Opens the server&apos;s web page to make a collection</extracomment>
+        <extracomment>Opens the dialog to make a collection, with this post chosen</extracomment>
         <translation>Ny samling</translation>
     </message>
     <message>
@@ -363,9 +363,9 @@
     <message numerus="yes">
         <source>%n post(s)</source>
         <translation>
-           <numerusform>%n post</numerusform>
-           <numerusform>%n poster</numerusform>
-       </translation>
+            <numerusform>%n post</numerusform>
+            <numerusform>%n poster</numerusform>
+        </translation>
     </message>
     <message>
         <source>Could not load collections</source>
@@ -376,8 +376,8 @@
         <translation>Ingen samlinger ennå</translation>
     </message>
     <message>
-        <source>Pull down to make one on your server&apos;s web page</source>
-        <translation>Trekk ned for å lage en på serverens nettside</translation>
+        <source>Pull down to make one</source>
+        <translation>Trekk ned for å lage en</translation>
     </message>
 </context>
 <context>
@@ -388,7 +388,7 @@
     </message>
     <message>
         <source>New collection</source>
-        <extracomment>Opens the server&apos;s web page to make a collection</extracomment>
+        <extracomment>Opens the dialog to make a collection</extracomment>
         <translation>Ny samling</translation>
     </message>
     <message>
@@ -404,9 +404,9 @@
         <source>%n post(s)</source>
         <extracomment>Under a collection: how many posts it has</extracomment>
         <translation>
-           <numerusform>%n post</numerusform>
-           <numerusform>%n poster</numerusform>
-       </translation>
+            <numerusform>%n post</numerusform>
+            <numerusform>%n poster</numerusform>
+        </translation>
     </message>
     <message>
         <source>draft</source>
@@ -429,9 +429,9 @@
         <translation>Ingen samlinger ennå</translation>
     </message>
     <message>
-        <source>Pull down to make one on your server&apos;s web page</source>
+        <source>Pull down to make one</source>
         <extracomment>Hint when the user has no collections</extracomment>
-        <translation>Trekk ned for å lage en på serverens nettside</translation>
+        <translation>Trekk ned for å lage en</translation>
     </message>
 </context>
 <context>
@@ -954,6 +954,67 @@ Pixelfed er et fritt, åpent og reklamefritt nettverk for å dele bilder. Det er
         <source>Earlier</source>
         <extracomment>Heading in Notifications</extracomment>
         <translation>Tidligere</translation>
+    </message>
+</context>
+<context>
+    <name>NewCollectionDialog</name>
+    <message>
+        <source>Create</source>
+        <extracomment>Accepts the dialog for a new collection</extracomment>
+        <translation>Opprett</translation>
+    </message>
+    <message>
+        <source>New collection</source>
+        <extracomment>The heading of the dialog to make a collection</extracomment>
+        <translation>Ny samling</translation>
+    </message>
+    <message>
+        <source>Open the web page</source>
+        <extracomment>Opens the server&apos;s web page to make a collection</extracomment>
+        <translation>Åpne nettsiden</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <extracomment>The title of a collection</extracomment>
+        <translation>Tittel</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <extracomment>The description of a collection</extracomment>
+        <translation>Beskrivelse</translation>
+    </message>
+    <message>
+        <source>Visible to</source>
+        <extracomment>Who sees a collection</extracomment>
+        <translation>Synlig for</translation>
+    </message>
+    <message>
+        <source>Everyone</source>
+        <extracomment>A collection everyone sees</extracomment>
+        <translation>Alle</translation>
+    </message>
+    <message>
+        <source>Followers only</source>
+        <extracomment>A collection only followers see</extracomment>
+        <translation>Bare følgere</translation>
+    </message>
+    <message>
+        <source>Draft</source>
+        <extracomment>A collection that is not published</extracomment>
+        <translation>Utkast</translation>
+    </message>
+    <message numerus="yes">
+        <source>Your photos · %n chosen</source>
+        <extracomment>Above the user&apos;s photos in the dialog for a new collection; %n is how many are chosen</extracomment>
+        <translation>
+            <numerusform>Bildene dine · %n valgt</numerusform>
+            <numerusform>Bildene dine · %n valgt</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Tap to choose · at most %1</source>
+        <extracomment>Under the photos in the dialog for a new collection</extracomment>
+        <translation>Trykk for å velge · opptil %1</translation>
     </message>
 </context>
 <context>
@@ -1923,6 +1984,16 @@ Button in a follow request. Keep it short</extracomment>
     <message>
         <source>Conversation</source>
         <translation>Samtale</translation>
+    </message>
+    <message>
+        <source>Your server cannot make collections from apps yet. Use its web page instead.</source>
+        <extracomment>The server is too old to make collections from the app</extracomment>
+        <translation>Serveren din kan ikke lage samlinger fra apper ennå. Bruk nettsiden i stedet.</translation>
+    </message>
+    <message>
+        <source>The collection could not be made. %1</source>
+        <extracomment>Making a collection failed; %1 is the server&apos;s reason, may be empty</extracomment>
+        <translation>Samlingen kunne ikke lages. %1</translation>
     </message>
 </context>
 </TS>

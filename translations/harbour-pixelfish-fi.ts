@@ -296,76 +296,76 @@
 <context>
     <name>CollectionPage</name>
     <message>
-        <location filename="../qml/pages/CollectionPage.qml" line="71"/>
+        <location filename="../qml/pages/CollectionPage.qml" line="75"/>
         <source>Conversation</source>
         <translation type="unfinished">Keskustelu</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPage.qml" line="93"/>
+        <location filename="../qml/pages/CollectionPage.qml" line="97"/>
         <source>The last post of a collection cannot be taken out</source>
         <extracomment>A collection&apos;s last post cannot be taken out of it</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPage.qml" line="95"/>
+        <location filename="../qml/pages/CollectionPage.qml" line="99"/>
         <source>The post could not be taken out</source>
         <extracomment>Taking a post out of a collection failed</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPage.qml" line="106"/>
+        <location filename="../qml/pages/CollectionPage.qml" line="110"/>
         <source>The collection could not be deleted</source>
         <extracomment>Deleting a collection failed</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPage.qml" line="160"/>
+        <location filename="../qml/pages/CollectionPage.qml" line="166"/>
         <source>Edit</source>
         <extracomment>Pulley menu of a collection</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPage.qml" line="179"/>
+        <location filename="../qml/pages/CollectionPage.qml" line="185"/>
         <source>Delete</source>
         <extracomment>Pulley menu of a collection</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPage.qml" line="181"/>
+        <location filename="../qml/pages/CollectionPage.qml" line="187"/>
         <source>Deleting the collection</source>
         <extracomment>While a collection is about to be deleted</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPage.qml" line="186"/>
+        <location filename="../qml/pages/CollectionPage.qml" line="192"/>
         <source>Copy link</source>
         <extracomment>Pulley menu of a collection</extracomment>
         <translation type="unfinished">Kopioi linkki</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPage.qml" line="190"/>
+        <location filename="../qml/pages/CollectionPage.qml" line="196"/>
         <source>Link copied</source>
         <extracomment>The link to a collection is copied</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPage.qml" line="196"/>
+        <location filename="../qml/pages/CollectionPage.qml" line="202"/>
         <source>Open in browser</source>
         <extracomment>Pulley menu of a collection</extracomment>
         <translation type="unfinished">Avaa selaimessa</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPage.qml" line="200"/>
+        <location filename="../qml/pages/CollectionPage.qml" line="206"/>
         <source>Reload</source>
         <translation type="unfinished">Lataa uudelleen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPage.qml" line="208"/>
+        <location filename="../qml/pages/CollectionPage.qml" line="214"/>
         <source>Untitled</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/CollectionPage.qml" line="210"/>
+        <location filename="../qml/pages/CollectionPage.qml" line="216"/>
         <source>%n post(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -373,25 +373,25 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPage.qml" line="218"/>
+        <location filename="../qml/pages/CollectionPage.qml" line="224"/>
         <source>Draft</source>
         <extracomment>A collection that is not published</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPage.qml" line="221"/>
+        <location filename="../qml/pages/CollectionPage.qml" line="227"/>
         <source>Followers only</source>
         <extracomment>A collection only followers see</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPage.qml" line="249"/>
+        <location filename="../qml/pages/CollectionPage.qml" line="255"/>
         <source>Taking the post out</source>
         <extracomment>While a post is about to be taken out of a collection</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPage.qml" line="302"/>
+        <location filename="../qml/pages/CollectionPage.qml" line="308"/>
         <source>No posts to show</source>
         <extracomment>A collection with no posts to show</extracomment>
         <translation type="unfinished"></translation>
@@ -414,7 +414,7 @@
     <message>
         <location filename="../qml/pages/CollectionPickerPage.qml" line="99"/>
         <source>New collection</source>
-        <extracomment>Opens the server&apos;s web page to make a collection</extracomment>
+        <extracomment>Opens the dialog to make a collection, with this post chosen</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -459,36 +459,36 @@
     </message>
     <message>
         <location filename="../qml/pages/CollectionPickerPage.qml" line="236"/>
-        <source>Pull down to make one on your server&apos;s web page</source>
+        <source>Pull down to make one</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>CollectionsList</name>
     <message>
-        <location filename="../qml/pages/components/CollectionsList.qml" line="13"/>
+        <location filename="../qml/pages/components/CollectionsList.qml" line="12"/>
         <source>Collections</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/CollectionsList.qml" line="35"/>
+        <location filename="../qml/pages/components/CollectionsList.qml" line="34"/>
         <source>New collection</source>
-        <extracomment>Opens the server&apos;s web page to make a collection</extracomment>
+        <extracomment>Opens the dialog to make a collection</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/CollectionsList.qml" line="39"/>
+        <location filename="../qml/pages/components/CollectionsList.qml" line="38"/>
         <source>Reload</source>
         <translation type="unfinished">Lataa uudelleen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/CollectionsList.qml" line="183"/>
+        <location filename="../qml/pages/components/CollectionsList.qml" line="185"/>
         <source>Untitled</source>
         <extracomment>A collection with no title</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/components/CollectionsList.qml" line="192"/>
+        <location filename="../qml/pages/components/CollectionsList.qml" line="194"/>
         <source>%n post(s)</source>
         <extracomment>Under a collection: how many posts it has</extracomment>
         <translation type="unfinished">
@@ -497,32 +497,32 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/CollectionsList.qml" line="195"/>
+        <location filename="../qml/pages/components/CollectionsList.qml" line="197"/>
         <source>draft</source>
         <extracomment>Under a collection that is not published</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/CollectionsList.qml" line="198"/>
+        <location filename="../qml/pages/components/CollectionsList.qml" line="200"/>
         <source>followers only</source>
         <extracomment>Under a collection only followers see</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/CollectionsList.qml" line="221"/>
+        <location filename="../qml/pages/components/CollectionsList.qml" line="223"/>
         <source>Could not load collections</source>
         <extracomment>The collections could not be fetched</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/CollectionsList.qml" line="223"/>
+        <location filename="../qml/pages/components/CollectionsList.qml" line="225"/>
         <source>No collections yet</source>
         <extracomment>The user has no collections</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/CollectionsList.qml" line="226"/>
-        <source>Pull down to make one on your server&apos;s web page</source>
+        <location filename="../qml/pages/components/CollectionsList.qml" line="228"/>
+        <source>Pull down to make one</source>
         <extracomment>Hint when the user has no collections</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -645,52 +645,52 @@
 <context>
     <name>DiscoverView</name>
     <message>
-        <location filename="../qml/pages/components/DiscoverView.qml" line="85"/>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="90"/>
         <source>Conversation</source>
         <translation type="unfinished">Keskustelu</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/DiscoverView.qml" line="118"/>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="127"/>
         <source>Reload</source>
         <extracomment>Pulley menu in Discover: fetch it all again</extracomment>
         <translation type="unfinished">Lataa uudelleen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/DiscoverView.qml" line="138"/>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="147"/>
         <source>Popular hashtags</source>
         <extracomment>Heading in Discover</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/DiscoverView.qml" line="175"/>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="184"/>
         <source>Accounts to follow</source>
         <extracomment>Heading in Discover</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/DiscoverView.qml" line="223"/>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="232"/>
         <source>Popular photos</source>
         <extracomment>Heading in Discover: the photos people like most</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/DiscoverView.qml" line="230"/>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="239"/>
         <source>Today</source>
         <extracomment>Discover: the most liked photos of today, this month, this year</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/DiscoverView.qml" line="230"/>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="239"/>
         <source>This month</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/DiscoverView.qml" line="230"/>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="239"/>
         <source>This year</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/DiscoverView.qml" line="322"/>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="331"/>
         <source>No photos to show</source>
         <extracomment>Discover: the server sent no popular photos</extracomment>
         <translation type="unfinished"></translation>
@@ -1158,6 +1158,78 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         <location filename="../qml/pages/components/MyList.qml" line="265"/>
         <source>Follow #%1</source>
         <translation>Seuraa #%1</translation>
+    </message>
+</context>
+<context>
+    <name>NewCollectionDialog</name>
+    <message>
+        <location filename="../qml/pages/NewCollectionDialog.qml" line="94"/>
+        <source>Create</source>
+        <extracomment>Accepts the dialog for a new collection</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewCollectionDialog.qml" line="102"/>
+        <source>New collection</source>
+        <extracomment>The heading of the dialog to make a collection</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewCollectionDialog.qml" line="123"/>
+        <source>Open the web page</source>
+        <extracomment>Opens the server&apos;s web page to make a collection</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewCollectionDialog.qml" line="131"/>
+        <source>Title</source>
+        <extracomment>The title of a collection</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewCollectionDialog.qml" line="144"/>
+        <source>Description</source>
+        <extracomment>The description of a collection</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewCollectionDialog.qml" line="156"/>
+        <source>Visible to</source>
+        <extracomment>Who sees a collection</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewCollectionDialog.qml" line="161"/>
+        <source>Everyone</source>
+        <extracomment>A collection everyone sees</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewCollectionDialog.qml" line="163"/>
+        <source>Followers only</source>
+        <extracomment>A collection only followers see</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewCollectionDialog.qml" line="165"/>
+        <source>Draft</source>
+        <extracomment>A collection that is not published</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/NewCollectionDialog.qml" line="171"/>
+        <source>Your photos · %n chosen</source>
+        <extracomment>Above the user&apos;s photos in the dialog for a new collection; %n is how many are chosen</extracomment>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NewCollectionDialog.qml" line="251"/>
+        <source>Tap to choose · at most %1</source>
+        <extracomment>Under the photos in the dialog for a new collection</extracomment>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2354,7 +2426,19 @@ Button in a follow request. Keep it short</extracomment>
 <context>
     <name>harbour-pixelfish</name>
     <message>
-        <location filename="../qml/harbour-pixelfish.qml" line="169"/>
+        <location filename="../qml/harbour-pixelfish.qml" line="97"/>
+        <source>Your server cannot make collections from apps yet. Use its web page instead.</source>
+        <extracomment>The server is too old to make collections from the app</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/harbour-pixelfish.qml" line="99"/>
+        <source>The collection could not be made. %1</source>
+        <extracomment>Making a collection failed; %1 is the server&apos;s reason, may be empty</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/harbour-pixelfish.qml" line="231"/>
         <source>Conversation</source>
         <translation type="unfinished">Keskustelu</translation>
     </message>

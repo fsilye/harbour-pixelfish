@@ -58,6 +58,68 @@ ApplicationWindow {
     // A collection was changed, deleted or got a post: the Collections tab reloads
     signal collectionsChanged()
 
+    // Makes a collection with the posts chosen (Pixelfed, POST /api/v1.2/
+    // collections), then opens it. On failure the dialog comes back with what
+    // was filled in and why; a server without this API (404, 405) gets a
+    // button to its web page. fields: title, description, visibility,
+    // status_ids (strings: the ids are too long for numbers)
+    function createCollection(fields) {
+        var body = { "title": fields.title, "description": fields.description, "visibility": fields.visibility }
+        if (fields.status_ids && fields.status_ids.length) body.status_ids = fields.status_ids
+        Logic.api.post("v1.2/collections", body, function(c) {
+            collectionsChanged()
+            if (!c || !c.id) return
+            pushWhenIdle(Qt.resolvedUrl("pages/CollectionPage.qml"), {
+                             "collectionId": String(c.id),
+                             "collectionTitle": c.title || fields.title,
+                             "collectionDescription": c.description || "",
+                             "visibility": c.visibility || fields.visibility,
+                             "postCount": c.post_count || 0,
+                             "collectionUrl": c.url || "",
+                             "username": c.account && c.account.acct ? c.account.acct : "",
+                             "isOwner": true
+                         })
+        }, function(status, answer) {
+            var reason = ""
+            try {
+                var a = JSON.parse(answer)
+                reason = a.error || a.message || ""
+            } catch (e) {}
+            var tooOld = status === 404 || status === 405
+            pushWhenIdle(Qt.resolvedUrl("pages/NewCollectionDialog.qml"), {
+                             "collectionTitle": fields.title,
+                             "collectionDescription": fields.description,
+                             "visibility": fields.visibility,
+                             "chosen": fields.status_ids || [],
+                             "serverTooOld": tooOld,
+                             "errorText": tooOld
+                                          //: The server is too old to make collections from the app
+                                          ? qsTr("Your server cannot make collections from apps yet. Use its web page instead.")
+                                          //: Making a collection failed; %1 is the server's reason, may be empty
+                                          : qsTr("The collection could not be made. %1").arg(reason)
+                         })
+        })
+    }
+
+    // Pushes a page once the page stack is not moving, e.g. after a dialog closed
+    function pushWhenIdle(url, props) {
+        pendingPush = { "url": url, "props": props }
+        pushTimer.restart()
+    }
+    property var pendingPush: null
+    Timer {
+        id: pushTimer
+        interval: 100
+        repeat: true
+        onTriggered: {
+            if (pageStack.busy || !appWindow.pendingPush) return
+            stop()
+            var p = appWindow.pendingPush
+            appWindow.pendingPush = null
+            pageStack.push(p.url, p.props)
+        }
+    }
+
     // The user's server, for its web pages (e.g. a new collection)
     function serverUrl(path) {
         var a = Logic.getActiveAccount()

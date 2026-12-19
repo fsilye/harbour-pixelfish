@@ -5,8 +5,7 @@ import "../../lib/API.js" as Logic
 // The Collections tab: the user's own collections (Pixelfed,
 // GET /api/v1.1/collections/self, 9 at a time), two in a row, each with
 // its first photos, its title and how many posts it has. A tap opens it.
-// The server has no API to make a collection: "New collection" opens the
-// server's web page for it.
+// "New collection" opens the dialog to make one (NewCollectionDialog).
 SilicaGridView {
     id: collectionsList
 
@@ -31,9 +30,9 @@ SilicaGridView {
 
     PullDownMenu {
         MenuItem {
-            //: Opens the server's web page to make a collection
+            //: Opens the dialog to make a collection
             text: qsTr("New collection")
-            onClicked: Qt.openUrlExternally(appWindow.serverUrl("/i/collections/create"))
+            onClicked: pageStack.push(Qt.resolvedUrl("../NewCollectionDialog.qml"))
         }
         MenuItem {
             text: qsTr("Reload")
@@ -226,7 +225,7 @@ SilicaGridView {
               : qsTr("No collections yet")
         hintText: collectionsList.loadFailed ? ""
                                              //: Hint when the user has no collections
-                                             : qsTr("Pull down to make one on your server's web page")
+                                             : qsTr("Pull down to make one")
     }
 
     BusyIndicator {

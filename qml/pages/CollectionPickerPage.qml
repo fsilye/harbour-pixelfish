@@ -95,9 +95,9 @@ Page {
 
         PullDownMenu {
             MenuItem {
-                //: Opens the server's web page to make a collection
+                //: Opens the dialog to make a collection, with this post chosen
                 text: qsTr("New collection")
-                onClicked: Qt.openUrlExternally(appWindow.serverUrl("/i/collections/create"))
+                onClicked: pageStack.push(Qt.resolvedUrl("NewCollectionDialog.qml"), { "chosen": [pickerPage.statusId] })
             }
             MenuItem {
                 text: qsTr("Reload")
@@ -233,7 +233,7 @@ Page {
             text: pickerPage.loadFailed
                   ? qsTr("Could not load collections")
                   : qsTr("No collections yet")
-            hintText: qsTr("Pull down to make one on your server's web page")
+            hintText: qsTr("Pull down to make one")
         }
 
         VerticalScrollDecorator {}

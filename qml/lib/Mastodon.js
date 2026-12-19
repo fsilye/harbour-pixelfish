@@ -5,9 +5,10 @@
 var debug = false;
 var mastodonAPI = function(config) {
     var apiBase = config.instance + "/api/v1/";
-    // v2/ and Pixelfed's own v1.1/ endpoints are not under /api/v1/
+    // v2/ and Pixelfed's own v1.1/ and v1.2/ endpoints are not under /api/v1/
     var urlFor = function(endpoint) {
         return endpoint.indexOf("v2/") === 0 || endpoint.indexOf("v1.1/") === 0
+                || endpoint.indexOf("v1.2/") === 0
                 ? config.instance + "/api/" + endpoint
                 : apiBase + endpoint
     }

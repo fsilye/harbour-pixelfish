@@ -339,7 +339,7 @@
     </message>
     <message>
         <source>New collection</source>
-        <extracomment>Opens the server&apos;s web page to make a collection</extracomment>
+        <extracomment>Opens the dialog to make a collection, with this post chosen</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -376,7 +376,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Pull down to make one on your server&apos;s web page</source>
+        <source>Pull down to make one</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -388,7 +388,7 @@
     </message>
     <message>
         <source>New collection</source>
-        <extracomment>Opens the server&apos;s web page to make a collection</extracomment>
+        <extracomment>Opens the dialog to make a collection</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -429,7 +429,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Pull down to make one on your server&apos;s web page</source>
+        <source>Pull down to make one</source>
         <extracomment>Hint when the user has no collections</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -951,6 +951,67 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     <message>
         <source>Earlier</source>
         <extracomment>Heading in Notifications</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>NewCollectionDialog</name>
+    <message>
+        <source>Create</source>
+        <extracomment>Accepts the dialog for a new collection</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New collection</source>
+        <extracomment>The heading of the dialog to make a collection</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open the web page</source>
+        <extracomment>Opens the server&apos;s web page to make a collection</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <extracomment>The title of a collection</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <extracomment>The description of a collection</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Visible to</source>
+        <extracomment>Who sees a collection</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Everyone</source>
+        <extracomment>A collection everyone sees</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Followers only</source>
+        <extracomment>A collection only followers see</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Draft</source>
+        <extracomment>A collection that is not published</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>Your photos · %n chosen</source>
+        <extracomment>Above the user&apos;s photos in the dialog for a new collection; %n is how many are chosen</extracomment>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Tap to choose · at most %1</source>
+        <extracomment>Under the photos in the dialog for a new collection</extracomment>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1921,6 +1982,16 @@ Button in a follow request. Keep it short</extracomment>
     <message>
         <source>Conversation</source>
         <translation type="unfinished">Gesprek</translation>
+    </message>
+    <message>
+        <source>Your server cannot make collections from apps yet. Use its web page instead.</source>
+        <extracomment>The server is too old to make collections from the app</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The collection could not be made. %1</source>
+        <extracomment>Making a collection failed; %1 is the server&apos;s reason, may be empty</extracomment>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>
