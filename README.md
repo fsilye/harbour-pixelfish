@@ -20,15 +20,16 @@ Sailfish OS 5.2.0.22 or newer.
 | Version | Content |
 |---|---|
 | 0.1   | New name, icon and cover. Login against Pixelfed only. Mastodon-only parts (lists, trends, hashtag statistics) removed |
-| 0.2   | Home feed with photo cards, post page with a swipeable carousel |
-| 0.3   | Profile: the posts as a grid of photos or as a list; follow and mention at the top, mute and block in the pulley menu |
 | 0.3.5 | Log out; deactivate or delete the account on the server, and manage the app's access there |
 | 0.4   | New post: several photos, order, alt text per photo, EXIF and GPS stripped before upload |
-| 0.5   | Notifications and Discover |
-| 0.6   | Hashtags, bookmarks and collections |
-| 0.7   | Stories (maybe) |
-| 0.8   | Camera: take a photo inside the app and upload it |
-| 0.9   | Cover with several views |
+| 0.4.1 | Profile: the posts as a grid of photos or as a list; follow and mention at the top, mute and block in the pulley menu |
+| 0.5   | Home feed with photo cards, post page with a swipeable carousel |
+| 0.6   | Notifications |
+| 0.7   | Discover |
+| 0.8   | Hashtags, bookmarks and collections |
+| 0.9   | Stories (maybe) |
+| 0.10  | Camera: take a photo inside the app and upload it |
+| 0.11  | Cover with several views |
 | 1.0   | Release on Chum and/or Harbour |
 
 ## Building

@@ -980,6 +980,14 @@ Pixelfed er et fritt, åpent og reklamefritt nettverk for å dele bilder. Det er
     </message>
 </context>
 <context>
+    <name>PhotoBlock</name>
+    <message>
+        <source>Sensitive content. Tap to show.</source>
+        <extracomment>Over a photo marked as sensitive, until it is tapped</extracomment>
+        <translation>Sensitivt innhold. Trykk for å vise.</translation>
+    </message>
+</context>
+<context>
     <name>PollContainer</name>
     <message>
         <source>Vote</source>

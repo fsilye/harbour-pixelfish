@@ -31,6 +31,14 @@ BackgroundItem {
 
     // Pre-compute both color variants - regex only runs when content changes, not on press
     property bool isNotificationCompact: myList.type === "notifications" && (model.type === "favourite" || model.type === "reblog")
+    // A post with photos or a video: they come first, over the whole width,
+    // and the text under them
+    property bool photoMode: model.type !== "gap" && !isNotificationCompact
+                             && typeof attachments !== "undefined" && attachments !== null
+                             && attachments.count > 0 && String(attachments.get(0).type) !== "audio"
+    // The post a conversation page is about: its photos can be swiped
+    property bool isMainPost: typeof myList.type !== "undefined" && myList.type === "conversation"
+                              && typeof myList.mainStatusId !== "undefined" && model.status_id === myList.mainStatusId
     // Emoji as Twemoji pictures
     property string emojiContent: Logic.emojify(baseDisplayContent, Theme.fontSizeSmall * appWindow.fontScale, appWindow.twemoji)
     property string processedContent: isNotificationCompact ? emojiContent :
@@ -282,6 +290,9 @@ BackgroundItem {
     }
     // This is a hack which will go away when all the loaders are finished?
     height:  {
+        // With photos the layout is different: measured from where the
+        // last part ends
+        if (photoMode) return tootMenu.y + tootMenu.height + Theme.paddingMedium
         var commonheight =  tootMenu.height + miniHeader.height
         commonheight += (typeof attachments !== "undefined" && attachments.count ? media.height + Theme.paddingLarge + Theme.paddingMedium: Theme.paddingLarge)
         commonheight += lblContent.height + (isLongPost ? showMoreLabel.height : 0)
@@ -531,12 +542,12 @@ BackgroundItem {
                     Math.min( implicitHeight, Theme.itemSizeExtraLarge * 1.5 )
                 } else content.length ? ( contentWarningLabel.paintedHeight > paintedHeight ? contentWarningLabel.paintedHeight : paintedHeight ) : 0
         anchors {
-            left: miniHeader.left
-            leftMargin: Theme.paddingMedium
-            right: miniHeader.right
-            rightMargin: Theme.horizontalPageMargin + Theme.paddingMedium
-            top: miniHeader.bottom
-            topMargin: Theme.paddingLarge
+            left: photoMode ? parent.left : miniHeader.left
+            leftMargin: photoMode ? Theme.horizontalPageMargin : Theme.paddingMedium
+            right: photoMode ? parent.right : miniHeader.right
+            rightMargin: photoMode ? Theme.horizontalPageMargin : Theme.horizontalPageMargin + Theme.paddingMedium
+            top: photoMode ? photos.bottom : miniHeader.bottom
+            topMargin: photoMode ? Theme.paddingMedium : Theme.paddingLarge
             bottomMargin: Theme.paddingLarge
         }
         onLinkActivated: {
@@ -653,12 +664,28 @@ BackgroundItem {
         }
     }
 
-    // Displays media in Toots
+    // Photos and videos first, over the whole width
+    PhotoBlock {
+        id: photos
+        visible: photoMode
+        model: photoMode ? attachments : emptyAttachmentsModel
+        carousel: isMainPost
+        sensitive: typeof status_sensitive !== "undefined" && status_sensitive === true
+        spoiler: typeof status_spoiler_text !== "undefined" && status_spoiler_text ? status_spoiler_text : ""
+        anchors {
+            left: parent.left
+            right: parent.right
+            top: avatar.bottom
+            topMargin: Theme.paddingMedium
+        }
+    }
+
+    // Displays media in Toots (audio; photos are in PhotoBlock above)
     MediaBlock {
         id: media
-        visible: typeof attachments !== "undefined"
-        model: typeof attachments !== "undefined" ? attachments : emptyAttachmentsModel
-        height: Theme.itemSizeExtraLarge
+        visible: !photoMode && typeof attachments !== "undefined"
+        model: !photoMode && typeof attachments !== "undefined" ? attachments : emptyAttachmentsModel
+        height: photoMode ? 0 : Theme.itemSizeExtraLarge
         anchors {
             left: lblContent.left
             leftMargin: isPortrait ? 0 : Theme.itemSizeSmall
@@ -704,10 +731,10 @@ BackgroundItem {
         id: tootMenu
         width: miniHeader.width
         anchors {
-            left:  ! Logic.conf['conMen'] ? miniHeader.left : parent.left
-            leftMargin: ! Logic.conf['conMen'] ? Theme.paddingMedium : 0
-            right:   ! Logic.conf['conMen'] ? miniHeader.right : parent.right
-            rightMargin: ! Logic.conf['conMen'] ? Theme.paddingMedium : 0
+            left:  ! Logic.conf['conMen'] ? (photoMode ? lblContent.left : miniHeader.left) : parent.left
+            leftMargin: ! Logic.conf['conMen'] && !photoMode ? Theme.paddingMedium : 0
+            right:   ! Logic.conf['conMen'] ? (photoMode ? lblContent.right : miniHeader.right) : parent.right
+            rightMargin: ! Logic.conf['conMen'] && !photoMode ? Theme.paddingMedium : 0
             topMargin: ! Logic.conf['conMen'] ? Theme.paddingLarge : 0
             top: {
                 // in revserse order return the closest visible container

@@ -990,6 +990,14 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     </message>
 </context>
 <context>
+    <name>PhotoBlock</name>
+    <message>
+        <source>Sensitive content. Tap to show.</source>
+        <extracomment>Over a photo marked as sensitive, until it is tapped</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>PollContainer</name>
     <message>
         <source>Vote</source>

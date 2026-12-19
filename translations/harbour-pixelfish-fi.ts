@@ -1207,6 +1207,15 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
     </message>
 </context>
 <context>
+    <name>PhotoBlock</name>
+    <message>
+        <location filename="../qml/pages/components/PhotoBlock.qml" line="225"/>
+        <source>Sensitive content. Tap to show.</source>
+        <extracomment>Over a photo marked as sensitive, until it is tapped</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>PollContainer</name>
     <message>
         <location filename="../qml/pages/components/PollContainer.qml" line="146"/>
@@ -1337,7 +1346,7 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         <translation>Seuraa</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="476"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="481"/>
         <source>No posts yet</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1756,54 +1765,54 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
 <context>
     <name>VisualContainer</name>
     <message>
-        <location filename="../qml/pages/components/VisualContainer.qml" line="149"/>
+        <location filename="../qml/pages/components/VisualContainer.qml" line="157"/>
         <source>Reply</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/VisualContainer.qml" line="162"/>
+        <location filename="../qml/pages/components/VisualContainer.qml" line="170"/>
         <source>Quote</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/VisualContainer.qml" line="185"/>
+        <location filename="../qml/pages/components/VisualContainer.qml" line="193"/>
         <source>Deleting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/VisualContainer.qml" line="259"/>
+        <location filename="../qml/pages/components/VisualContainer.qml" line="267"/>
         <source>Loading...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/VisualContainer.qml" line="259"/>
+        <location filename="../qml/pages/components/VisualContainer.qml" line="267"/>
         <source>Load more</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/VisualContainer.qml" line="556"/>
-        <location filename="../qml/pages/components/VisualContainer.qml" line="803"/>
+        <location filename="../qml/pages/components/VisualContainer.qml" line="567"/>
+        <location filename="../qml/pages/components/VisualContainer.qml" line="830"/>
         <source>Conversation</source>
         <translation type="unfinished">Keskustelu</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/VisualContainer.qml" line="628"/>
+        <location filename="../qml/pages/components/VisualContainer.qml" line="639"/>
         <source>Show less</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/VisualContainer.qml" line="628"/>
+        <location filename="../qml/pages/components/VisualContainer.qml" line="639"/>
         <source>Show more</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/VisualContainer.qml" line="737"/>
+        <location filename="../qml/pages/components/VisualContainer.qml" line="764"/>
         <source>Delete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/VisualContainer.qml" line="755"/>
-        <location filename="../qml/pages/components/VisualContainer.qml" line="758"/>
+        <location filename="../qml/pages/components/VisualContainer.qml" line="782"/>
+        <location filename="../qml/pages/components/VisualContainer.qml" line="785"/>
         <source>Edit</source>
         <translation type="unfinished"></translation>
     </message>

@@ -62,6 +62,7 @@ DISTFILES += qml/harbour-pixelfish.qml \
     qml/pages/components/MyList.qml \
     qml/pages/components/ProfileHeader.qml \
     qml/pages/components/MediaBlock.qml \
+    qml/pages/components/PhotoBlock.qml \
     qml/pages/components/MediaItem.qml \
     qml/cover/CoverPage.qml \
     qml/pages/MainPage.qml \
