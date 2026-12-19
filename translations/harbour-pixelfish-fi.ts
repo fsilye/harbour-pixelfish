@@ -400,47 +400,47 @@
 <context>
     <name>CollectionPickerPage</name>
     <message>
-        <location filename="../qml/pages/CollectionPickerPage.qml" line="82"/>
+        <location filename="../qml/pages/CollectionPickerPage.qml" line="88"/>
         <source>The last post of a collection cannot be taken out</source>
         <extracomment>A collection&apos;s last post cannot be taken out of it</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPickerPage.qml" line="85"/>
+        <location filename="../qml/pages/CollectionPickerPage.qml" line="91"/>
         <source>The collection could not be changed</source>
         <extracomment>Putting a post in a collection, or taking it out, failed</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPickerPage.qml" line="99"/>
+        <location filename="../qml/pages/CollectionPickerPage.qml" line="122"/>
         <source>New collection</source>
         <extracomment>Opens the dialog to make a collection, with this post chosen</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPickerPage.qml" line="103"/>
+        <location filename="../qml/pages/CollectionPickerPage.qml" line="126"/>
         <source>Reload</source>
         <translation type="unfinished">Lataa uudelleen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPickerPage.qml" line="117"/>
+        <location filename="../qml/pages/CollectionPickerPage.qml" line="140"/>
         <source>Add to collection</source>
         <extracomment>The heading of the page to put a post in collections</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPickerPage.qml" line="138"/>
+        <location filename="../qml/pages/CollectionPickerPage.qml" line="161"/>
         <source>Choose the collections for this post</source>
         <extracomment>Above the list of the user&apos;s collections, to put a post in</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPickerPage.qml" line="181"/>
+        <location filename="../qml/pages/CollectionPickerPage.qml" line="204"/>
         <source>Untitled</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/CollectionPickerPage.qml" line="187"/>
+        <location filename="../qml/pages/CollectionPickerPage.qml" line="210"/>
         <source>%n post(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -448,17 +448,17 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPickerPage.qml" line="234"/>
+        <location filename="../qml/pages/CollectionPickerPage.qml" line="257"/>
         <source>Could not load collections</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPickerPage.qml" line="235"/>
+        <location filename="../qml/pages/CollectionPickerPage.qml" line="258"/>
         <source>No collections yet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CollectionPickerPage.qml" line="236"/>
+        <location filename="../qml/pages/CollectionPickerPage.qml" line="259"/>
         <source>Pull down to make one</source>
         <translation type="unfinished"></translation>
     </message>
@@ -541,55 +541,61 @@
         <translation>Kopioi linkki leikepöydälle</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationPage.qml" line="328"/>
+        <location filename="../qml/pages/ConversationPage.qml" line="267"/>
+        <source>Add to collection</source>
+        <extracomment>In the pulley menu of a post</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ConversationPage.qml" line="350"/>
         <source>Quoting @%1</source>
         <translation>Sitaatti @%1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationPage.qml" line="410"/>
+        <location filename="../qml/pages/ConversationPage.qml" line="432"/>
         <source>Write your warning here</source>
         <extracomment>placeholderText in Toot content warning panel</extracomment>
         <translation>Kirjoita varoituksesi tähän</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationPage.qml" line="433"/>
+        <location filename="../qml/pages/ConversationPage.qml" line="455"/>
         <source>What&apos;s on your mind?</source>
         <extracomment>placeholderText in Toot text panel</extracomment>
         <translation>Mitä mielessäsi?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationPage.qml" line="553"/>
-        <location filename="../qml/pages/ConversationPage.qml" line="1121"/>
+        <location filename="../qml/pages/ConversationPage.qml" line="575"/>
+        <location filename="../qml/pages/ConversationPage.qml" line="1143"/>
         <source>Edit Alt Text</source>
         <translation>Muokkaa kuvatekstiä</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationPage.qml" line="564"/>
+        <location filename="../qml/pages/ConversationPage.qml" line="586"/>
         <source>Remove</source>
         <translation>Poista</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationPage.qml" line="567"/>
+        <location filename="../qml/pages/ConversationPage.qml" line="589"/>
         <source>Removing</source>
         <translation>Poistetaan</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationPage.qml" line="746"/>
+        <location filename="../qml/pages/ConversationPage.qml" line="768"/>
         <source>Public</source>
         <translation>Julkinen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationPage.qml" line="750"/>
+        <location filename="../qml/pages/ConversationPage.qml" line="772"/>
         <source>Unlisted</source>
         <translation>Ei listattu</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationPage.qml" line="754"/>
+        <location filename="../qml/pages/ConversationPage.qml" line="776"/>
         <source>Followers-only</source>
         <translation>Vain seuraajille</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationPage.qml" line="758"/>
+        <location filename="../qml/pages/ConversationPage.qml" line="780"/>
         <source>Direct</source>
         <translation>Suora</translation>
     </message>
@@ -599,17 +605,17 @@
         <translation>Viesti lähetetty!</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationPage.qml" line="1122"/>
+        <location filename="../qml/pages/ConversationPage.qml" line="1144"/>
         <source>Save</source>
         <translation>Tallenna</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationPage.qml" line="1128"/>
+        <location filename="../qml/pages/ConversationPage.qml" line="1150"/>
         <source>Describe this media for visually impaired users</source>
         <translation>Kuvaile tämä media näkövammaisille käyttäjille</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationPage.qml" line="1137"/>
+        <location filename="../qml/pages/ConversationPage.qml" line="1159"/>
         <source>Alt text helps make content accessible to people who are blind or have low vision.</source>
         <translation>Vaihtoehtoinen teksti auttaa tekemään sisällöstä saavutettavan sokeille tai heikosti näkeville henkilöille.</translation>
     </message>
@@ -634,7 +640,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/ConversationPage.qml" line="823"/>
+        <location filename="../qml/pages/ConversationPage.qml" line="845"/>
         <source>%n character(s) too many. Your server allows %1.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -2296,20 +2302,20 @@ Button in a follow request. Keep it short</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/TootActionMenu.qml" line="258"/>
+        <location filename="../qml/pages/components/TootActionMenu.qml" line="252"/>
         <source>Add to collection</source>
-        <extracomment>In the menu of the user&apos;s own post</extracomment>
+        <extracomment>In the menu of a post</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/TootActionMenu.qml" line="289"/>
-        <location filename="../qml/pages/components/TootActionMenu.qml" line="292"/>
+        <location filename="../qml/pages/components/TootActionMenu.qml" line="283"/>
+        <location filename="../qml/pages/components/TootActionMenu.qml" line="286"/>
         <source>Edit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/TootActionMenu.qml" line="316"/>
-        <location filename="../qml/pages/components/TootActionMenu.qml" line="320"/>
+        <location filename="../qml/pages/components/TootActionMenu.qml" line="310"/>
+        <location filename="../qml/pages/components/TootActionMenu.qml" line="314"/>
         <source>Mention</source>
         <translation type="unfinished">Maininta</translation>
     </message>

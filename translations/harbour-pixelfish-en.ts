@@ -526,6 +526,11 @@
             <numerusform>%n characters too many. Your server allows %1.</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Add to collection</source>
+        <extracomment>In the pulley menu of a post</extracomment>
+        <translation>Add to collection</translation>
+    </message>
 </context>
 <context>
     <name>DiscoverView</name>
@@ -1887,7 +1892,7 @@ Button in a follow request. Keep it short</extracomment>
     </message>
     <message>
         <source>Add to collection</source>
-        <extracomment>In the menu of the user&apos;s own post</extracomment>
+        <extracomment>In the menu of a post</extracomment>
         <translation>Add to collection</translation>
     </message>
 </context>

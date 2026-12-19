@@ -245,16 +245,10 @@ ContextMenu {
 
     MenuItem {
         id: altCollection
-        // The user's own photos and videos can be put in their collections
-        visible: {
-            if (model.type === "follow") return false
-            if (typeof model.attachments === "undefined" || !model.attachments || !model.attachments.count) return false
-            var activeAccount = Logic.conf.accounts && Logic.conf.accounts[Logic.conf.activeAccount]
-            if (!activeAccount || !activeAccount.userInfo) return false
-            var myUsername = activeAccount.userInfo.account_username
-            return model.account_acct === myUsername || model.account_username === myUsername
-        }
-        //: In the menu of the user's own post
+        // A post with a photo or a video can be put in the user's collections
+        visible: model.type !== "follow" && typeof model.attachments !== "undefined"
+                 && !!model.attachments && model.attachments.count > 0
+        //: In the menu of a post
         text: qsTr("Add to collection")
         onClicked: {
             var a = model.attachments.get(0)

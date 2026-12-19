@@ -2,10 +2,11 @@ import QtQuick 2.2
 import Sailfish.Silica 1.0
 import "../lib/API.js" as Logic
 
-// Which of the user's collections a post of theirs is in: a tap puts it in
-// or takes it out (Pixelfed, POST /api/v1.1/collections/add and /remove).
-// Only the user's own photos and videos can be in a collection, and a
-// collection cannot be left empty.
+// Which of the user's collections a post is in: a tap puts it in or takes
+// it out. Pixelfed's v1.2 API takes any post whose owner lets others
+// collect it (POST /api/v1.2/collections/:id/items, DELETE .../items/:post);
+// a server without it gets v1.1 (POST /api/v1.1/collections/add, /remove),
+// which takes only the user's own posts. A collection cannot be left empty.
 Page {
     id: pickerPage
 
@@ -64,26 +65,48 @@ Page {
                 if (collectionModel.get(i).cid === id) return i
             return -1
         }
-        Logic.api.post("v1.1/collections/" + (wasIn ? "remove" : "add"),
-                       { "collection_id": id, "post_id": statusId }, function() {
+        var done = function() {
             var i = find()
             if (i === -1) return
             collectionModel.setProperty(i, "busy", false)
             collectionModel.setProperty(i, "inIt", !wasIn)
             collectionModel.setProperty(i, "postCount", Math.max(0, collectionModel.get(i).postCount + (wasIn ? -1 : 1)))
+            errorLabel.text = ""
             appWindow.collectionsChanged()
-        }, function(status, answer) {
+        }
+        var failed = function(status, answer) {
             var i = find()
             if (i !== -1) collectionModel.setProperty(i, "busy", false)
             var reason = ""
-            try { reason = JSON.parse(answer).error || "" } catch (e) {}
-            errorLabel.text = wasIn && status === 400
+            try {
+                var a = JSON.parse(answer)
+                reason = a.rejected && a.rejected.length && a.rejected[0].error ? a.rejected[0].error
+                                                                                : (a.error || a.message || "")
+            } catch (e) {}
+            errorLabel.text = wasIn && (status === 400 || status === 422) && reason === ""
                     //: A collection's last post cannot be taken out of it
                     ? qsTr("The last post of a collection cannot be taken out")
                     : (reason !== "" ? reason
                                      //: Putting a post in a collection, or taking it out, failed
                                      : qsTr("The collection could not be changed"))
-        })
+        }
+        // The older API, for a server without v1.2
+        var v11 = function() {
+            Logic.api.post("v1.1/collections/" + (wasIn ? "remove" : "add"),
+                           { "collection_id": id, "post_id": statusId }, done, failed)
+        }
+        if (wasIn) {
+            Logic.api.delete("v1.2/collections/" + id + "/items/" + statusId, function(data, status) {
+                if (status === 200) done()
+                else if (status === 404 || status === 405) v11()
+                else failed(status, "")
+            })
+        } else {
+            Logic.api.post("v1.2/collections/" + id + "/items", { "status_ids": [statusId] }, done, function(status, answer) {
+                if (status === 404 || status === 405) v11()
+                else failed(status, answer)
+            })
+        }
     }
 
     Component.onCompleted: load()

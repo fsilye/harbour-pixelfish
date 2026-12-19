@@ -249,6 +249,28 @@ Page {
                 onClicked: Clipboard.text = status_link
             }
 
+            // The post shown, when it has a photo or a video
+            MenuItem {
+                property string preview: {
+                    if (!mdl) return ""
+                    for (var i = 0; i < mdl.count; i++) {
+                        var row = mdl.get(i)
+                        if (String(row.status_id) !== String(status_id)) continue
+                        if (!row.attachments || !row.attachments.count) return ""
+                        var a = row.attachments.get(0)
+                        return String(a.preview_url || a.url || "")
+                    }
+                    return ""
+                }
+                visible: preview !== "" && status_id !== ""
+                //: In the pulley menu of a post
+                text: qsTr("Add to collection")
+                onClicked: pageStack.push(Qt.resolvedUrl("CollectionPickerPage.qml"), {
+                                              "statusId": String(status_id),
+                                              "preview": preview
+                                          })
+            }
+
         }
     }
 
