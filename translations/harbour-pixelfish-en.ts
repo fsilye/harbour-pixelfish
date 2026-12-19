@@ -576,6 +576,11 @@
         <extracomment>Discover: the server sent no popular photos</extracomment>
         <translation>No photos to show</translation>
     </message>
+    <message>
+        <source>View Starter Kits</source>
+        <extracomment>Pulley menu in Discover: opens the lists of people to follow (Starter Kits)</extracomment>
+        <translation>View Starter Kits</translation>
+    </message>
 </context>
 <context>
     <name>EmojiSelect</name>
@@ -1906,6 +1911,182 @@ Button in a follow request. Keep it short</extracomment>
     <message>
         <source>Downloads the Twemoji emoji icon set (about 6 MB) and installs it on the phone.</source>
         <translation>Downloads the Twemoji emoji icon set (about 6 MB) and installs it on the phone.</translation>
+    </message>
+</context>
+<context>
+    <name>StarterKitPage</name>
+    <message>
+        <source>You follow as many accounts as your server allows</source>
+        <extracomment>Follow all stopped at the server&apos;s limit of accounts one may follow</extracomment>
+        <translation>You follow as many accounts as your server allows</translation>
+    </message>
+    <message numerus="yes">
+        <source>You now follow %n people</source>
+        <extracomment>After Follow all in a Starter Kit</extracomment>
+        <translation>
+            <numerusform>You now follow %n person</numerusform>
+            <numerusform>You now follow %n people</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Could not follow everyone</source>
+        <extracomment>Follow all in a Starter Kit failed</extracomment>
+        <translation>Could not follow everyone</translation>
+    </message>
+    <message>
+        <source>Could not follow %1</source>
+        <extracomment>Following someone failed</extracomment>
+        <translation>Could not follow %1</translation>
+    </message>
+    <message>
+        <source>Copy link</source>
+        <extracomment>Pulley menu of a Starter Kit</extracomment>
+        <translation>Copy link</translation>
+    </message>
+    <message>
+        <source>Link copied</source>
+        <extracomment>The link to a Starter Kit is copied</extracomment>
+        <translation>Link copied</translation>
+    </message>
+    <message>
+        <source>Open in browser</source>
+        <extracomment>Pulley menu of a Starter Kit</extracomment>
+        <translation>Open in browser</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Reload</translation>
+    </message>
+    <message>
+        <source>by %1</source>
+        <extracomment>Who made a Starter Kit</extracomment>
+        <translation>by %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n people</source>
+        <translation>
+            <numerusform>%n person</numerusform>
+            <numerusform>%n people</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Follow all %1</source>
+        <extracomment>Follows everyone in a Starter Kit one does not follow yet</extracomment>
+        <translation>Follow all %1</translation>
+    </message>
+    <message>
+        <source>Following ✓</source>
+        <translation>Following ✓</translation>
+    </message>
+    <message>
+        <source>Requested</source>
+        <translation>Requested</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>Follow</translation>
+    </message>
+    <message>
+        <source>Waiting</source>
+        <extracomment>Someone asked to be in a Starter Kit who has not said yes yet</extracomment>
+        <translation>Waiting</translation>
+    </message>
+    <message>
+        <source>Could not load the Starter Kit</source>
+        <extracomment>A Starter Kit could not be fetched</extracomment>
+        <translation>Could not load the Starter Kit</translation>
+    </message>
+    <message>
+        <source>Nobody in this Starter Kit yet</source>
+        <extracomment>A Starter Kit with nobody in it</extracomment>
+        <translation>Nobody in this Starter Kit yet</translation>
+    </message>
+    <message>
+        <source>Pull down to try again</source>
+        <translation>Pull down to try again</translation>
+    </message>
+</context>
+<context>
+    <name>StarterKitsPage</name>
+    <message>
+        <source>Open in browser</source>
+        <extracomment>Pulley menu of Starter Kits: the server&apos;s own page, where kits are made</extracomment>
+        <translation>Open in browser</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <extracomment>Pulley menu of Starter Kits</extracomment>
+        <translation>Reload</translation>
+    </message>
+    <message>
+        <source>Starter Kits</source>
+        <extracomment>The name of Pixelfed&apos;s lists of people to follow</extracomment>
+        <translation>Starter Kits</translation>
+    </message>
+    <message>
+        <source>Popular</source>
+        <extracomment>Starter Kits: the most followed, the newest, the user&apos;s own</extracomment>
+        <translation>Popular</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>New</translation>
+    </message>
+    <message>
+        <source>Mine</source>
+        <translation>Mine</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n people</source>
+        <extracomment>The number of people in a Starter Kit</extracomment>
+        <translation>
+            <numerusform>%n person</numerusform>
+            <numerusform>%n people</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Sensitive</source>
+        <extracomment>A Starter Kit marked as sensitive: its photos are not shown</extracomment>
+        <translation>Sensitive</translation>
+    </message>
+    <message>
+        <source>Your server does not have Starter Kits yet</source>
+        <extracomment>The server is too old for Starter Kits</extracomment>
+        <translation>Your server does not have Starter Kits yet</translation>
+    </message>
+    <message>
+        <source>Starter Kits are turned off on your server</source>
+        <extracomment>The server has Starter Kits turned off</extracomment>
+        <translation>Starter Kits are turned off on your server</translation>
+    </message>
+    <message>
+        <source>Could not load Starter Kits</source>
+        <extracomment>Starter Kits could not be fetched</extracomment>
+        <translation>Could not load Starter Kits</translation>
+    </message>
+    <message>
+        <source>You have no Starter Kits</source>
+        <extracomment>The user has made no Starter Kits</extracomment>
+        <translation>You have no Starter Kits</translation>
+    </message>
+    <message>
+        <source>No Starter Kits to show</source>
+        <extracomment>The server sent no Starter Kits</extracomment>
+        <translation>No Starter Kits to show</translation>
+    </message>
+    <message>
+        <source>Starter Kits came with Pixelfed 0.16</source>
+        <extracomment>Starter Kits came with Pixelfed 0.16</extracomment>
+        <translation>Starter Kits came with Pixelfed 0.16</translation>
+    </message>
+    <message>
+        <source>Make one on the server&apos;s web page: pull down and choose Open in browser</source>
+        <extracomment>Where to make a Starter Kit, for now</extracomment>
+        <translation>Make one on the server&apos;s web page: pull down and choose Open in browser</translation>
+    </message>
+    <message>
+        <source>Pull down to try again</source>
+        <translation>Pull down to try again</translation>
     </message>
 </context>
 <context>

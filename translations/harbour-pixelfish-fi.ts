@@ -651,52 +651,58 @@
 <context>
     <name>DiscoverView</name>
     <message>
-        <location filename="../qml/pages/components/DiscoverView.qml" line="90"/>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="91"/>
         <source>Conversation</source>
         <translation type="unfinished">Keskustelu</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/DiscoverView.qml" line="127"/>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="128"/>
+        <source>View Starter Kits</source>
+        <extracomment>Pulley menu in Discover: opens the lists of people to follow (Starter Kits)</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="133"/>
         <source>Reload</source>
         <extracomment>Pulley menu in Discover: fetch it all again</extracomment>
         <translation type="unfinished">Lataa uudelleen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/DiscoverView.qml" line="147"/>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="153"/>
         <source>Popular hashtags</source>
         <extracomment>Heading in Discover</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/DiscoverView.qml" line="184"/>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="190"/>
         <source>Accounts to follow</source>
         <extracomment>Heading in Discover</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/DiscoverView.qml" line="232"/>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="238"/>
         <source>Popular photos</source>
         <extracomment>Heading in Discover: the photos people like most</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/DiscoverView.qml" line="239"/>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="245"/>
         <source>Today</source>
         <extracomment>Discover: the most liked photos of today, this month, this year</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/DiscoverView.qml" line="239"/>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="245"/>
         <source>This month</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/DiscoverView.qml" line="239"/>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="245"/>
         <source>This year</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/DiscoverView.qml" line="331"/>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="337"/>
         <source>No photos to show</source>
         <extracomment>Discover: the server sent no popular photos</extracomment>
         <translation type="unfinished"></translation>
@@ -2325,6 +2331,216 @@ Button in a follow request. Keep it short</extracomment>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="142"/>
         <source>Try again</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StarterKitPage</name>
+    <message>
+        <location filename="../qml/pages/StarterKitPage.qml" line="118"/>
+        <source>You follow as many accounts as your server allows</source>
+        <extracomment>Follow all stopped at the server&apos;s limit of accounts one may follow</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/StarterKitPage.qml" line="121"/>
+        <source>You now follow %n people</source>
+        <extracomment>After Follow all in a Starter Kit</extracomment>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitPage.qml" line="125"/>
+        <source>Could not follow everyone</source>
+        <extracomment>Follow all in a Starter Kit failed</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitPage.qml" line="140"/>
+        <source>Could not follow %1</source>
+        <extracomment>Following someone failed</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitPage.qml" line="210"/>
+        <source>Copy link</source>
+        <extracomment>Pulley menu of a Starter Kit</extracomment>
+        <translation type="unfinished">Kopioi linkki</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitPage.qml" line="214"/>
+        <source>Link copied</source>
+        <extracomment>The link to a Starter Kit is copied</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitPage.qml" line="220"/>
+        <source>Open in browser</source>
+        <extracomment>Pulley menu of a Starter Kit</extracomment>
+        <translation type="unfinished">Avaa selaimessa</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitPage.qml" line="224"/>
+        <source>Reload</source>
+        <translation type="unfinished">Lataa uudelleen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitPage.qml" line="257"/>
+        <source>by %1</source>
+        <extracomment>Who made a Starter Kit</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/StarterKitPage.qml" line="258"/>
+        <source>%n people</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitPage.qml" line="283"/>
+        <source>Follow all %1</source>
+        <extracomment>Follows everyone in a Starter Kit one does not follow yet</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitPage.qml" line="338"/>
+        <source>Following ✓</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitPage.qml" line="339"/>
+        <source>Requested</source>
+        <translation type="unfinished">Pyydetty</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitPage.qml" line="340"/>
+        <source>Follow</source>
+        <translation type="unfinished">Seuraa</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitPage.qml" line="349"/>
+        <source>Waiting</source>
+        <extracomment>Someone asked to be in a Starter Kit who has not said yes yet</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitPage.qml" line="404"/>
+        <source>Could not load the Starter Kit</source>
+        <extracomment>A Starter Kit could not be fetched</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitPage.qml" line="406"/>
+        <source>Nobody in this Starter Kit yet</source>
+        <extracomment>A Starter Kit with nobody in it</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitPage.qml" line="407"/>
+        <source>Pull down to try again</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StarterKitsPage</name>
+    <message>
+        <location filename="../qml/pages/StarterKitsPage.qml" line="171"/>
+        <source>Open in browser</source>
+        <extracomment>Pulley menu of Starter Kits: the server&apos;s own page, where kits are made</extracomment>
+        <translation type="unfinished">Avaa selaimessa</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitsPage.qml" line="176"/>
+        <source>Reload</source>
+        <extracomment>Pulley menu of Starter Kits</extracomment>
+        <translation type="unfinished">Lataa uudelleen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitsPage.qml" line="185"/>
+        <source>Starter Kits</source>
+        <extracomment>The name of Pixelfed&apos;s lists of people to follow</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitsPage.qml" line="194"/>
+        <source>Popular</source>
+        <extracomment>Starter Kits: the most followed, the newest, the user&apos;s own</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitsPage.qml" line="194"/>
+        <source>New</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitsPage.qml" line="194"/>
+        <source>Mine</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/StarterKitsPage.qml" line="248"/>
+        <source>%n people</source>
+        <extracomment>The number of people in a Starter Kit</extracomment>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitsPage.qml" line="250"/>
+        <source>Sensitive</source>
+        <extracomment>A Starter Kit marked as sensitive: its photos are not shown</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitsPage.qml" line="280"/>
+        <source>Your server does not have Starter Kits yet</source>
+        <extracomment>The server is too old for Starter Kits</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitsPage.qml" line="283"/>
+        <source>Starter Kits are turned off on your server</source>
+        <extracomment>The server has Starter Kits turned off</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitsPage.qml" line="286"/>
+        <source>Could not load Starter Kits</source>
+        <extracomment>Starter Kits could not be fetched</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitsPage.qml" line="289"/>
+        <source>You have no Starter Kits</source>
+        <extracomment>The user has made no Starter Kits</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitsPage.qml" line="291"/>
+        <source>No Starter Kits to show</source>
+        <extracomment>The server sent no Starter Kits</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitsPage.qml" line="294"/>
+        <source>Starter Kits came with Pixelfed 0.16</source>
+        <extracomment>Starter Kits came with Pixelfed 0.16</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitsPage.qml" line="297"/>
+        <source>Make one on the server&apos;s web page: pull down and choose Open in browser</source>
+        <extracomment>Where to make a Starter Kit, for now</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterKitsPage.qml" line="298"/>
+        <source>Pull down to try again</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

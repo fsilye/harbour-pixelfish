@@ -5,6 +5,7 @@ import "../../lib/API.js" as Logic
 // Discover: hashtags that are popular now, accounts to follow, and the
 // photos people like most today, this month or this year.
 // The search field of the Discover tab is put at the top (searchHeader).
+// The pulley menu opens Starter Kits.
 // A tap on a hashtag gives tagClicked: the tab opens its page.
 SilicaFlickable {
     id: discover
@@ -122,6 +123,11 @@ SilicaFlickable {
     }
 
     PullDownMenu {
+        MenuItem {
+            //: Pulley menu in Discover: opens the lists of people to follow (Starter Kits)
+            text: qsTr("View Starter Kits")
+            onClicked: pageStack.push(Qt.resolvedUrl("../StarterKitsPage.qml"))
+        }
         MenuItem {
             //: Pulley menu in Discover: fetch it all again
             text: qsTr("Reload")

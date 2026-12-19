@@ -28,8 +28,9 @@ Sailfish OS 5.2.0.22 or newer.
 | 0.7   | Discover |
 | 0.8   | Hashtags, bookmarks and collections |
 | 0.9   | Stories (maybe) |
-| 0.10  | Camera: take a photo inside the app and upload it |
-| 0.11  | Cover with several views |
+| 0.10  | Starter Kits: lists of people to follow, from the pulley menu of Discover (servers with Pixelfed 0.16 or newer) |
+| 0.11  | Camera: take a photo inside the app and upload it |
+| 0.12  | Cover with several views |
 | 1.0   | Release on Chum and/or Harbour |
 
 ## Building

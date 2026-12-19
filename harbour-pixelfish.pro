@@ -46,6 +46,8 @@ DISTFILES += qml/harbour-pixelfish.qml \
     qml/pages/ProfilePage.qml \
     qml/pages/AccountListPage.qml \
     qml/pages/CollectionPage.qml \
+    qml/pages/StarterKitsPage.qml \
+    qml/pages/StarterKitPage.qml \
     qml/pages/CollectionEditPage.qml \
     qml/pages/CollectionPickerPage.qml \
     qml/pages/NewCollectionDialog.qml \
@@ -93,6 +95,8 @@ DISTFILES += qml/harbour-pixelfish.qml \
     qml/pages/components/ProfileStat.qml \
     qml/pages/components/NotificationRow.qml \
     qml/pages/components/DiscoverView.qml \
+    qml/pages/components/KitCover.qml \
+    qml/pages/components/RoundAvatar.qml \
     qml/images/icon-m-hashtag.svg \
     qml/images/icon-m-stories.svg \
     qml/images/icon-m-collections.svg \
