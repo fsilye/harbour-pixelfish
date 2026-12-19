@@ -43,6 +43,10 @@ Page {
                 text: qsTr("Quick Scroll Arrows")
                 description: qsTr("Show arrows to jump to top/bottom when scrolling fast")
                 icon.source: "image://theme/icon-m-page-down"
+                // The same size for the Sailfish icons and the app's own SVG icons,
+                // which are otherwise drawn at their own 64 points
+                icon.sourceSize.width: Theme.iconSizeMedium
+                icon.sourceSize.height: Theme.iconSizeMedium
                 checked: typeof Logic.conf['quickScroll'] === "undefined" || Logic.conf['quickScroll']
                 onClicked: {
                     Logic.conf['quickScroll'] = checked
@@ -54,6 +58,10 @@ Page {
                 text: qsTr("Notification")
                 description: qsTr("Show notifications and create alerts")
                 icon.source: "image://theme/icon-m-browser-notifications"
+                // The same size for the Sailfish icons and the app's own SVG icons,
+                // which are otherwise drawn at their own 64 points
+                icon.sourceSize.width: Theme.iconSizeMedium
+                icon.sourceSize.height: Theme.iconSizeMedium
                 checked: typeof Logic.conf['notify'] === "undefined" || Logic.conf['notify']
                 onClicked: {
                     Logic.conf['notify'] = checked
@@ -64,6 +72,10 @@ Page {
                 text: qsTr("Context Menu")
                 description: qsTr("Use context menu instead of button row.")
                 icon.source: "image://theme/icon-m-menu"
+                // The same size for the Sailfish icons and the app's own SVG icons,
+                // which are otherwise drawn at their own 64 points
+                icon.sourceSize.width: Theme.iconSizeMedium
+                icon.sourceSize.height: Theme.iconSizeMedium
                 checked: typeof Logic.conf['conMen'] === "undefined" || Logic.conf['conMen']
                 onClicked: {
                     Logic.conf['conMen'] = checked
@@ -78,6 +90,10 @@ Page {
                 text: qsTr("Enable emoji in PixelFish")
                 description: qsTr("Downloads the Twemoji emoji icon set (about 6 MB) and installs it on the phone, so emoji look the same and show quickly, also offline.")
                 icon.source: "../images/icon-m-emoji.svg"
+                // The same size for the Sailfish icons and the app's own SVG icons,
+                // which are otherwise drawn at their own 64 points
+                icon.sourceSize.width: Theme.iconSizeMedium
+                icon.sourceSize.height: Theme.iconSizeMedium
                 automaticCheck: false
                 checked: appWindow.twemojiWanted
                 busy: TwemojiManager.busy
@@ -155,6 +171,10 @@ Page {
                     text: modelData.name
                     description: required ? qsTr("Always shown") : ""
                     icon.source: modelData.icon
+                    // The same size for the Sailfish icons and the app's own SVG icons,
+                    // which are otherwise drawn at their own 64 points
+                    icon.sourceSize.width: Theme.iconSizeMedium
+                    icon.sourceSize.height: Theme.iconSizeMedium
                     // The app's own SVG icons in the same colour as the Sailfish ones
                     icon.color: Theme.primaryColor
                     enabled: !required
