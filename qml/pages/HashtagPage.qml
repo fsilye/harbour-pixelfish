@@ -3,8 +3,9 @@ import Sailfish.Silica 1.0
 import "../lib/API.js" as Logic
 import "./components/"
 
-// All toots with one hashtag, newest first like the other timelines.
-// Opened from the Hashtags list; swipe back (or use the back indicator)
+// All toots with one hashtag, newest first like the other timelines. The
+// pulley menu follows or unfollows the hashtag.
+// Opened from the Hashtags list and from Discover; swipe back (or use the back indicator)
 // to return to the list.
 Page {
     id: hashtagPage
@@ -19,6 +20,8 @@ Page {
         description: qsTr("Hashtag")
         clip: true
         mdl: ListModel {}
+        // Follow or Unfollow #tag in the pulley menu, and no New post
+        isTagSearch: true
         type: "timelines/tag/" + encodeURIComponent(hashtagPage.tag)
         vars: {}
         conf: Logic.conf

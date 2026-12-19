@@ -53,6 +53,9 @@ ApplicationWindow {
     // is in colour. Seen: the newest notification id the user has seen, per
     // account, in conf.notificationSeen
     property bool newNotifications: false
+    // A hashtag was followed or unfollowed: the Hashtags tab reloads
+    signal followedTagsChanged()
+
     // The app was in the background: a tap on the cover brings it back
     property bool wasInBackground: false
 

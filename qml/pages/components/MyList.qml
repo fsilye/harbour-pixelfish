@@ -384,9 +384,8 @@ SilicaListView {
                 if (messageObject.success) {
                     tagFollowing = messageObject.followed === true
                     if (debug) console.log("#" + currentTag + (tagFollowing ? " followed" : " unfollowed"))
-                    // Refresh the "Hashtags" tab so the change shows up directly
-                    if (tagFollowing && typeof tlHashtags !== "undefined")
-                        tlHashtags.reload()
+                    // The Hashtags tab shows the change at once
+                    appWindow.followedTagsChanged()
                 }
                 return
             }
@@ -471,7 +470,9 @@ SilicaListView {
 
     // Fetch the follow state of the tag when a tag search view is set up,
     // so the pull-down menu can offer Follow or Unfollow
-    onTypeChanged: {
+    onTypeChanged: queryTagFollowing()
+    onIsTagSearchChanged: queryTagFollowing()
+    function queryTagFollowing() {
         if (isTagSearch && currentTag.length > 0) {
             if (debug) console.log("Querying follow state of #" + currentTag)
             worker.sendMessage({

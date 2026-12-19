@@ -251,7 +251,8 @@ Page {
                 DiscoverView {
                     anchors.fill: parent
                     searchHeader: headerContainer
-                    onTagClicked: tlSearch.search = "#" + tag
+                    // The newest posts with the hashtag, on a page of their own
+                    onTagClicked: pageStack.push(Qt.resolvedUrl("HashtagPage.qml"), { "tag": tag })
                 }
             }
 

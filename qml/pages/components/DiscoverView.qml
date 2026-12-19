@@ -5,7 +5,7 @@ import "../../lib/API.js" as Logic
 // Discover: hashtags that are popular now, accounts to follow, and the
 // photos people like most today, this month or this year.
 // The search field of the Discover tab is put at the top (searchHeader).
-// A hashtag is shown by the tab itself: tagClicked.
+// A tap on a hashtag gives tagClicked: the tab opens its page.
 SilicaFlickable {
     id: discover
 

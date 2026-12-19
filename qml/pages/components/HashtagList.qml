@@ -161,6 +161,12 @@ SilicaListView {
                               })
     }
 
+    // A hashtag followed or unfollowed on its page
+    Connections {
+        target: appWindow
+        onFollowedTagsChanged: hashtagList.reload()
+    }
+
     // Called when the page is shown: follows made elsewhere show up,
     // without asking the server more than once a minute
     // TO-DO, refactor the timers, preferably right out.
