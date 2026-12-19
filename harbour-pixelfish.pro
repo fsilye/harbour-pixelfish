@@ -82,6 +82,7 @@ DISTFILES += qml/harbour-pixelfish.qml \
     qml/pages/components/HashtagList.qml \
     qml/pages/components/ProfileStat.qml \
     qml/pages/components/NotificationRow.qml \
+    qml/pages/components/DiscoverView.qml \
     qml/images/icon-m-hashtag.svg \
     qml/pages/LoginPage.qml \
     qml/pages/Browser.qml \

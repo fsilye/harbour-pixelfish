@@ -446,6 +446,27 @@ WorkerScript.onMessage = function(msg) {
         return;
     }
 
+    /** GET: Discover, the photos people like most (Pixelfed v1.1). Only
+     *  posts with a picture or a video are kept */
+    if (msg.mode === "discover") {
+        API.get(msg.action, msg.params, function(data) {
+            var count = 0
+            for (var di = 0; Array.isArray(data) && di < data.length; di++) {
+                var s = data[di]
+                if (!s || !s.media_attachments || !s.media_attachments.length) continue
+                var post = parseToot(s)
+                post['id'] = post['status_id']
+                msg.model.append(post)
+                count++
+            }
+            msg.model.sync()
+            WorkerScript.sendMessage({ 'action': msg.action, 'mode': msg.mode, 'success': true, 'itemsCount': count })
+        }, function(status) {
+            WorkerScript.sendMessage({ 'action': msg.action, 'mode': msg.mode, 'success': false, 'status': status })
+        })
+        return;
+    }
+
     /** POST: create a list (POST /api/v1/lists) */
 
     if (msg.method === "POST" && msg.action === "lists") {

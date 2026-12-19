@@ -224,15 +224,35 @@ Page {
 
             width:  slideshow ? (isPortrait ? slideshow.itemWidth : slideshow.itemWidth - Theme.itemSizeLarge) : 0
             height: slideshow ? slideshow.itemHeight : 0
+            // No search: Discover. The search field goes back to the tab
+            // before each view; a view with room for it at its top takes it
+            function showView(component) {
+                headerContainer.parent = tlSearch
+                loader.sourceComponent = component
+            }
             onSearchChanged: {
                 if (debug) console.log(search)
-                loader.sourceComponent = loading
+                if (search === "") {
+                    showView(discoverComponent)
+                    return
+                }
+                showView(loading)
                 if (search.charAt(0) === "@") {
                     suggestedUser = tlSearch.search.substring(1)
-                    loader.sourceComponent = userListComponent
+                    showView(userListComponent)
                 } else if (search.charAt(0) === "#") {
-                    loader.sourceComponent = tagListComponent
-                } else loader.sourceComponent = wordListComponent
+                    showView(tagListComponent)
+                } else showView(wordListComponent)
+            }
+            Component.onCompleted: showView(discoverComponent)
+
+            Component {
+                id: discoverComponent
+                DiscoverView {
+                    anchors.fill: parent
+                    searchHeader: headerContainer
+                    onTagClicked: tlSearch.search = "#" + tag
+                }
             }
 
             Loader {
@@ -244,7 +264,8 @@ Page {
                 id: headerContainer
                 width: tlSearch.width
                 PageHeader {
-                    title: qsTr("Search")
+                    //: The tab to find photos, people and hashtags
+                    title: qsTr("Discover")
                 }
 
                 SearchField {
@@ -256,6 +277,8 @@ Page {
 
                     placeholderText: qsTr("@user or #term")
                     text: tlSearch.search
+                    // Cleared: back to Discover
+                    onTextChanged: if (text === "" && tlSearch.search !== "") tlSearch.search = ""
                     EnterKey.iconSource: "image://theme/icon-m-enter-close"
                     //onTextChanged: {
                     EnterKey.onClicked: {

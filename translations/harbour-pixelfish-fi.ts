@@ -319,6 +319,60 @@
     </message>
 </context>
 <context>
+    <name>DiscoverView</name>
+    <message>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="85"/>
+        <source>Conversation</source>
+        <translation type="unfinished">Keskustelu</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="118"/>
+        <source>Reload</source>
+        <extracomment>Pulley menu in Discover: fetch it all again</extracomment>
+        <translation type="unfinished">Lataa uudelleen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="138"/>
+        <source>Popular hashtags</source>
+        <extracomment>Heading in Discover</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="175"/>
+        <source>Accounts to follow</source>
+        <extracomment>Heading in Discover</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="223"/>
+        <source>Popular photos</source>
+        <extracomment>Heading in Discover: the photos people like most</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="230"/>
+        <source>Today</source>
+        <extracomment>Discover: the most liked photos of today, this month, this year</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="230"/>
+        <source>This month</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="230"/>
+        <source>This year</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/DiscoverView.qml" line="322"/>
+        <source>No photos to show</source>
+        <extracomment>Discover: the server sent no popular photos</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>EmojiSelect</name>
     <message>
         <location filename="../qml/pages/components/EmojiSelect.qml" line="124"/>
@@ -610,47 +664,48 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
 <context>
     <name>MainPage</name>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="138"/>
+        <location filename="../qml/pages/MainPage.qml" line="150"/>
         <source>Press and hold the home tab to switch account</source>
         <translation>Pidä aloitusvälilehdettä painettuna vaihtaaksesi tiliä</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="148"/>
+        <location filename="../qml/pages/MainPage.qml" line="160"/>
         <source>Home</source>
         <translation>Etusivu</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="160"/>
+        <location filename="../qml/pages/MainPage.qml" line="172"/>
         <source>Notifications</source>
         <translation>Ilmoitukset</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="171"/>
+        <location filename="../qml/pages/MainPage.qml" line="183"/>
         <source>Local</source>
         <translation>Paikallinen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="182"/>
+        <location filename="../qml/pages/MainPage.qml" line="194"/>
         <source>Federated</source>
         <translation>Federointi</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="192"/>
+        <location filename="../qml/pages/MainPage.qml" line="204"/>
         <source>Bookmarks</source>
         <translation>Kirjanmerkit</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="235"/>
-        <source>Search</source>
-        <translation>Haku</translation>
+        <location filename="../qml/pages/MainPage.qml" line="268"/>
+        <source>Discover</source>
+        <extracomment>The tab to find photos, people and hashtags</extracomment>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="245"/>
+        <location filename="../qml/pages/MainPage.qml" line="278"/>
         <source>@user or #term</source>
         <translation>@käyttäjä tai #termi</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="592"/>
+        <location filename="../qml/pages/MainPage.qml" line="628"/>
         <source>Conversation</source>
         <translation>Keskustelu</translation>
     </message>
@@ -784,17 +839,17 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
 <context>
     <name>NewPostDetailsDialog</name>
     <message>
-        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="49"/>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="51"/>
         <source>Publish</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="50"/>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="52"/>
         <source>Back</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="79"/>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="81"/>
         <source>%n character(s) too many</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -802,97 +857,97 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="80"/>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="82"/>
         <source>Caption</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="81"/>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="83"/>
         <source>Write a caption …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="87"/>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="89"/>
         <source>Who can see it</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="89"/>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="91"/>
         <source>Public</source>
         <translation type="unfinished">Julkinen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="90"/>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="92"/>
         <source>Unlisted</source>
         <translation type="unfinished">Ei listattu</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="91"/>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="93"/>
         <source>Followers only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="96"/>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="98"/>
         <source>Language</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="109"/>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="111"/>
         <source>Sensitive content</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="110"/>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="112"/>
         <source>The photos are hidden behind a warning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="117"/>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="119"/>
         <source>Warning (optional)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="118"/>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="120"/>
         <source>What the warning says</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="122"/>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="124"/>
         <source>Uploaded</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="122"/>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="124"/>
         <source>Uploading</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="136"/>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="138"/>
         <source>Photo %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="170"/>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="172"/>
         <source>%1 %</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="171"/>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="173"/>
         <source>preparing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="172"/>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="174"/>
         <source>failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="173"/>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="175"/>
         <source>waiting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="185"/>
+        <location filename="../qml/pages/NewPostDetailsDialog.qml" line="187"/>
         <source>A photo could not be uploaded. Go back to try it again or remove it.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -900,27 +955,27 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
 <context>
     <name>NewPostPage</name>
     <message>
-        <location filename="../qml/pages/NewPostPage.qml" line="152"/>
+        <location filename="../qml/pages/NewPostPage.qml" line="154"/>
         <source>The server did not take the photo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostPage.qml" line="158"/>
+        <location filename="../qml/pages/NewPostPage.qml" line="160"/>
         <source>%1 (error %2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostPage.qml" line="196"/>
+        <location filename="../qml/pages/NewPostPage.qml" line="198"/>
         <source>Next</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostPage.qml" line="197"/>
+        <location filename="../qml/pages/NewPostPage.qml" line="199"/>
         <source>New post</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/NewPostPage.qml" line="207"/>
+        <location filename="../qml/pages/NewPostPage.qml" line="209"/>
         <source>Choose up to %n photo(s).</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -928,37 +983,37 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostPage.qml" line="208"/>
+        <location filename="../qml/pages/NewPostPage.qml" line="210"/>
         <source>%1 of %2 photos. Tap a photo to describe it; press and hold to move or remove it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostPage.qml" line="290"/>
+        <location filename="../qml/pages/NewPostPage.qml" line="292"/>
         <source>Add a description</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostPage.qml" line="297"/>
+        <location filename="../qml/pages/NewPostPage.qml" line="299"/>
         <source>Try again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostPage.qml" line="302"/>
+        <location filename="../qml/pages/NewPostPage.qml" line="304"/>
         <source>Move up</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostPage.qml" line="307"/>
+        <location filename="../qml/pages/NewPostPage.qml" line="309"/>
         <source>Move down</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostPage.qml" line="311"/>
+        <location filename="../qml/pages/NewPostPage.qml" line="313"/>
         <source>Remove</source>
         <translation type="unfinished">Poista</translation>
     </message>
     <message>
-        <location filename="../qml/pages/NewPostPage.qml" line="336"/>
+        <location filename="../qml/pages/NewPostPage.qml" line="338"/>
         <source>Add photos</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1503,47 +1558,47 @@ Button in a follow request. Keep it short</extracomment>
 <context>
     <name>PublishPage</name>
     <message>
-        <location filename="../qml/pages/PublishPage.qml" line="53"/>
+        <location filename="../qml/pages/PublishPage.qml" line="55"/>
         <source>Saving the description of photo %1 …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PublishPage.qml" line="57"/>
+        <location filename="../qml/pages/PublishPage.qml" line="59"/>
         <source>The description of photo %1 could not be saved (error %2).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PublishPage.qml" line="65"/>
+        <location filename="../qml/pages/PublishPage.qml" line="67"/>
         <source>Publishing …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PublishPage.qml" line="84"/>
+        <location filename="../qml/pages/PublishPage.qml" line="86"/>
         <source>The server answered %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PublishPage.qml" line="85"/>
+        <location filename="../qml/pages/PublishPage.qml" line="87"/>
         <source>Could not reach the server.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PublishPage.qml" line="113"/>
+        <location filename="../qml/pages/PublishPage.qml" line="115"/>
         <source>No answer from the server. Trying again is safe: the post will not be published twice.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PublishPage.qml" line="150"/>
+        <location filename="../qml/pages/PublishPage.qml" line="152"/>
         <source>Not published</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PublishPage.qml" line="165"/>
+        <location filename="../qml/pages/PublishPage.qml" line="167"/>
         <source>Try again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PublishPage.qml" line="177"/>
+        <location filename="../qml/pages/PublishPage.qml" line="179"/>
         <source>Or go back to change the post. Nothing is lost.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1648,6 +1703,11 @@ Button in a follow request. Keep it short</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="146"/>
+        <source>Discover</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../qml/pages/SettingsPage.qml" line="164"/>
         <source>Account</source>
         <translation>Tili</translation>
@@ -1702,11 +1762,6 @@ Button in a follow request. Keep it short</extracomment>
         <location filename="../qml/pages/SettingsPage.qml" line="145"/>
         <source>Hashtags</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="146"/>
-        <source>Search</source>
-        <translation>Haku</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="152"/>
@@ -1963,7 +2018,7 @@ Button in a follow request. Keep it short</extracomment>
 <context>
     <name>harbour-pixelfish</name>
     <message>
-        <location filename="../qml/harbour-pixelfish.qml" line="81"/>
+        <location filename="../qml/harbour-pixelfish.qml" line="156"/>
         <source>Conversation</source>
         <translation type="unfinished">Keskustelu</translation>
     </message>

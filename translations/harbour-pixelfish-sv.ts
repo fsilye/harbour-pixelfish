@@ -256,6 +256,51 @@
     </message>
 </context>
 <context>
+    <name>DiscoverView</name>
+    <message>
+        <source>Conversation</source>
+        <translation type="unfinished">Konversation</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <extracomment>Pulley menu in Discover: fetch it all again</extracomment>
+        <translation type="unfinished">Läs in igen</translation>
+    </message>
+    <message>
+        <source>Popular hashtags</source>
+        <extracomment>Heading in Discover</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Accounts to follow</source>
+        <extracomment>Heading in Discover</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Popular photos</source>
+        <extracomment>Heading in Discover: the photos people like most</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <extracomment>Discover: the most liked photos of today, this month, this year</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This month</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This year</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No photos to show</source>
+        <extracomment>Discover: the server sent no popular photos</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>EmojiSelect</name>
     <message>
         <source>Emojis</source>
@@ -520,16 +565,17 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         <translation>Bokmärken</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>Sök</translation>
-    </message>
-    <message>
         <source>@user or #term</source>
         <translation>@user eller #term</translation>
     </message>
     <message>
         <source>Conversation</source>
         <translation>Konversation</translation>
+    </message>
+    <message>
+        <source>Discover</source>
+        <extracomment>The tab to find photos, people and hashtags</extracomment>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1378,10 +1424,6 @@ Button in a follow request. Keep it short</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>Sök</translation>
-    </message>
-    <message>
         <source>Always shown</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1447,6 +1489,10 @@ Button in a follow request. Keep it short</extracomment>
     </message>
     <message>
         <source>Delete account</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Discover</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

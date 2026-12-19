@@ -256,6 +256,51 @@
     </message>
 </context>
 <context>
+    <name>DiscoverView</name>
+    <message>
+        <source>Conversation</source>
+        <translation>Konversasjon</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <extracomment>Pulley menu in Discover: fetch it all again</extracomment>
+        <translation>Last på nytt</translation>
+    </message>
+    <message>
+        <source>Popular hashtags</source>
+        <extracomment>Heading in Discover</extracomment>
+        <translation>Populære emneknagger</translation>
+    </message>
+    <message>
+        <source>Accounts to follow</source>
+        <extracomment>Heading in Discover</extracomment>
+        <translation>Kontoer å følge</translation>
+    </message>
+    <message>
+        <source>Popular photos</source>
+        <extracomment>Heading in Discover: the photos people like most</extracomment>
+        <translation>Populære bilder</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <extracomment>Discover: the most liked photos of today, this month, this year</extracomment>
+        <translation>I dag</translation>
+    </message>
+    <message>
+        <source>This month</source>
+        <translation>Denne måneden</translation>
+    </message>
+    <message>
+        <source>This year</source>
+        <translation>I år</translation>
+    </message>
+    <message>
+        <source>No photos to show</source>
+        <extracomment>Discover: the server sent no popular photos</extracomment>
+        <translation>Ingen bilder å vise</translation>
+    </message>
+</context>
+<context>
     <name>EmojiSelect</name>
     <message>
         <source>Emojis</source>
@@ -522,16 +567,17 @@ Pixelfed er et fritt, åpent og reklamefritt nettverk for å dele bilder. Det er
         <translation>Bokmerker</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>Søk</translation>
-    </message>
-    <message>
         <source>@user or #term</source>
         <translation>@bruker eller #term</translation>
     </message>
     <message>
         <source>Conversation</source>
         <translation>Konversasjon</translation>
+    </message>
+    <message>
+        <source>Discover</source>
+        <extracomment>The tab to find photos, people and hashtags</extracomment>
+        <translation>Utforsk</translation>
     </message>
 </context>
 <context>
@@ -1379,10 +1425,6 @@ Button in a follow request. Keep it short</extracomment>
         <translation>Emneknagger</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>Søk</translation>
-    </message>
-    <message>
         <source>Always shown</source>
         <translation>Vises alltid</translation>
     </message>
@@ -1449,6 +1491,10 @@ Button in a follow request. Keep it short</extracomment>
     <message>
         <source>Delete account</source>
         <translation>Slett kontoen</translation>
+    </message>
+    <message>
+        <source>Discover</source>
+        <translation>Utforsk</translation>
     </message>
 </context>
 <context>

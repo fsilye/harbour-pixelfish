@@ -104,8 +104,8 @@ var mastodonAPI = function(config) {
             // ajax function
             var http = new XMLHttpRequest()
 
-            // Support v2 endpoints by checking prefix
-            var url = endpoint.indexOf("v2/") === 0
+            // Support v2 endpoints, and Pixelfed's own v1.1, by checking prefix
+            var url = endpoint.indexOf("v2/") === 0 || endpoint.indexOf("v1.1/") === 0
                 ? config.instance + "/api/" + endpoint
                 : apiBase + endpoint;
 

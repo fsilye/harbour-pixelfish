@@ -143,7 +143,7 @@ Page {
                     { "slug": "federated", "name": qsTr("Federated"), "icon": "image://theme/icon-m-website" },
                     { "slug": "bookmarks", "name": qsTr("Bookmarks"), "icon": "../images/icon-m-bookmark.svg" },
                     { "slug": "hashtags", "name": qsTr("Hashtags"), "icon": "../images/icon-m-hashtag.svg" },
-                    { "slug": "search", "name": qsTr("Search"), "icon": "image://theme/icon-m-search" }
+                    { "slug": "search", "name": qsTr("Discover"), "icon": "image://theme/icon-m-search" }
                 ]
 
                 IconTextSwitch {
