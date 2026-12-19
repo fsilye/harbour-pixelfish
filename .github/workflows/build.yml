@@ -1,0 +1,82 @@
+# Builds the PixelFish RPMs for the phone.
+#
+# - Every push to master and every pull request: the RPMs are in the run's
+#   artifacts (Actions -> the run -> Artifacts), kept for 30 days.
+# - A tag with the version, e.g. 0.2.0: the RPMs are also attached to a
+#   GitHub release. The tag must match Version in rpm/harbour-pixelfish.spec.
+# - "Run workflow" on the Actions page builds by hand.
+name: Build RPM
+
+on:
+  push:
+    branches: [master]
+    tags: ['[0-9]*']
+    paths-ignore: ['**.md', 'design/**', 'CHANGES-Tooter', 'LICENSE']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # The SDK target. RPMs built for it run on Sailfish OS 5.2.0.22 and newer,
+  # as the spec file requires
+  RELEASE: 5.0.0.43
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [aarch64, armv7hl, i486]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the tag matches the spec version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          version=$(sed -n 's/^Version:[[:space:]]*//p' rpm/harbour-pixelfish.spec)
+          if [ "$version" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match Version ${version} in rpm/harbour-pixelfish.spec"
+            exit 1
+          fi
+
+      # The SDK takes the version from git tags when it finds a git repository.
+      # Without it, the version comes from the spec file, as in a local build
+      - name: Build from the sources only
+        run: rm -rf .git design
+
+      - name: Build ${{ matrix.arch }}
+        uses: coderus/github-sfos-build@sfos5
+        with:
+          release: ${{ env.RELEASE }}
+          arch: ${{ matrix.arch }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: harbour-pixelfish-${{ matrix.arch }}
+          path: RPMS/*.rpm
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: RPMS
+          pattern: harbour-pixelfish-*
+          merge-multiple: true
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: PixelFish ${{ github.ref_name }}
+          body: |
+            PixelFish ${{ github.ref_name }} for Sailfish OS 5.2.0.22 or newer.
+            Most phones need the aarch64 RPM; older 32-bit phones armv7hl; the emulator i486.
+          files: RPMS/*.rpm

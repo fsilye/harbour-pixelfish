@@ -33,8 +33,12 @@ Sailfish OS 5.2.0.22 or newer.
 
 ## Building
 
-Build with the Sailfish SDK (`sfdk` / `mb2`). Pushing a tag such as `0.1.0`
-makes GitHub Actions build the RPMs and publish a release.
+Build with the Sailfish SDK (`sfdk` / `mb2`).
+
+GitHub Actions builds the RPMs (aarch64, armv7hl, i486) on every push to
+master; they are in the run's artifacts on the Actions page. Pushing a tag
+with the version, e.g. `0.2.0`, also publishes them as a release. The tag
+must match `Version` in `rpm/harbour-pixelfish.spec`.
 
 ## License
 
