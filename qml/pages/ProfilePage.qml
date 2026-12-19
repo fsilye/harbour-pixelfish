@@ -171,6 +171,34 @@ Page {
         })
     }
 
+    // Loads the next page when the end of the grid or the list is near.
+    // Also after each load: a page of only replies adds nothing, and then
+    // nothing scrolls to ask again
+    property int emptyLoads: 0
+    property int countBefore: 0
+    function loadMoreIfNear() {
+        if (list.mdl.count === 0 || list.loadStarted || list.deduping || list.reachedEnd) return
+        var view = gridMode ? grid : list
+        var margin = gridMode ? 2 * grid.cellHeight : list.height / 2
+        if (view.contentY + view.height <= view.originY + view.contentHeight - margin) return
+        // Pages that keep adding nothing: stop after a few
+        emptyLoads = list.mdl.count === countBefore ? emptyLoads + 1 : 0
+        if (emptyLoads > 5) return
+        countBefore = list.mdl.count
+        list.loadStarted = true
+        list.loadData("append")
+    }
+
+    Connections {
+        target: list
+        onLoadStartedChanged: if (!list.loadStarted) moreTimer.restart()
+    }
+    Timer {
+        id: moreTimer
+        interval: 300
+        onTriggered: loadMoreIfNear()
+    }
+
     function refresh() {
         if (user_id === "") return
         loadAccount()
@@ -395,6 +423,8 @@ Page {
         mdl: ListModel {}
         // Nothing to ask for until the account is known
         type: user_id !== "" ? "accounts/" + user_id + "/statuses" : ""
+        // Only the user's own posts: their replies to others have no photos
+        params: [ { name: "exclude_replies", data: "true" } ]
         vars: {}
         conf: Logic.conf
     }
@@ -468,13 +498,7 @@ Page {
         }
 
         // The next page of posts near the end
-        onContentYChanged: {
-            if (gridMode && list.mdl.count > 0 && contentY + height > originY + contentHeight - 2 * cellHeight
-                    && !list.loadStarted && !list.deduping && !list.reachedEnd) {
-                list.loadStarted = true
-                list.loadData("append")
-            }
-        }
+        onContentYChanged: if (gridMode) loadMoreIfNear()
 
         ViewPlaceholder {
             enabled: list.mdl.count === 0 && !list.initialLoadPending && !emptyTimer.running

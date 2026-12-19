@@ -355,6 +355,11 @@ SilicaListView {
                         linkprev = items[items.length - 1].id
                 }
 
+                // Replies left out by the worker: the next page starts after
+                // the last toot the server sent, not the last one shown
+                if (messageObject.nextMaxId && messageObject.mode === "append")
+                    linkprev = messageObject.nextMaxId
+
                 // Reset reachedEnd on successful prepend (user refreshed)
                 if (messageObject.mode === "prepend" && messageObject.itemsCount > 0) {
                     reachedEnd = false

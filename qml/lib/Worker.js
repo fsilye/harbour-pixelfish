@@ -32,15 +32,20 @@ WorkerScript.onMessage = function(msg) {
     // An empty list sends none: then no toot is known from an earlier call
     knownIdsSet = {}
     knownIdsCount = 0
-    if (msg.params[2]) {
-        if ( msg.params[2]["name"] === "ids" ) {
-            var idsArray = msg.params[2]["data"]
-            knownIdsSet = {}
+    var wantsNoReplies = false
+    for (var ri = 0; ri < msg.params.length; ri++)
+        if (msg.params[ri] && msg.params[ri]["name"] === "exclude_replies") wantsNoReplies = true
+    // Looked for by name: a list with params of its own (the profile)
+    // has it further back
+    for (var pi = msg.params.length - 1; pi >= 0; pi--) {
+        if (msg.params[pi] && msg.params[pi]["name"] === "ids") {
+            var idsArray = msg.params[pi]["data"]
             for (var k = 0; k < idsArray.length; k++) {
                 knownIdsSet[idsArray[k]] = true
             }
             knownIdsCount = idsArray.length
-            msg.params.pop()
+            msg.params.splice(pi, 1)
+            break
         }
     }
 
@@ -722,6 +727,19 @@ WorkerScript.onMessage = function(msg) {
             return
         }
 
+        // A profile asks for no replies, but a server may send them anyway:
+        // leave them out here. The count and the next page still go by
+        // what the server sent, so that a page of only replies is not
+        // taken for the end
+        var serverCount = items.length
+        var nextMaxId = ""
+        if (wantsNoReplies && items.length) {
+            var lastId = items[items.length - 1]['id']
+            var kept = items.filter(function(it) { return !it['status_in_reply_to_id'] })
+            if (kept.length < items.length) nextMaxId = lastId
+            items = kept
+        }
+
         if(msg.model && items.length) {
             addDataToModel(msg.model, msg.mode, items)
         } else {
@@ -731,7 +749,8 @@ WorkerScript.onMessage = function(msg) {
 
         if (debug) console.log("Get em all?")
 
-        WorkerScript.sendMessage({ 'updatedAll': true, 'itemsCount': items.length, 'mode': msg.mode})
+        WorkerScript.sendMessage({ 'updatedAll': true, 'itemsCount': serverCount, 'mode': msg.mode,
+                                   'nextMaxId': nextMaxId })
 
     }, function(status) {
         // error handler (we should probably handle other kinds of errors here as well)
