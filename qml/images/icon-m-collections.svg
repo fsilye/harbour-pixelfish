@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <title>icon-m-collections</title>
-  <!-- Collections: a collage of three photos, one big and two small, as in the Collections tab. Made for harbour-pixelfish, GPL-3.0 like the rest of the app. -->
+  <!-- Collections: one picture made of three, a big one with a mountain and the sun and two small ones, as in the Collections tab. Made for harbour-pixelfish, GPL-3.0 like the rest of the app. -->
   <rect width="64" height="64" fill="#fff" fill-opacity="0"/>
   <g fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
-    <rect x="7" y="11" width="29" height="42" rx="3"/>
-    <rect x="40" y="11" width="17" height="19" rx="3"/>
-    <rect x="40" y="34" width="17" height="19" rx="3"/>
-    <path d="M 11 46 L 19 35 L 24 41 L 27 37 L 33 46"/>
+    <rect x="7" y="11" width="50" height="42" rx="3"/>
+    <path d="M 38 11 L 38 53"/>
+    <path d="M 38 32 L 57 32"/>
+    <path d="M 11 46 L 19 35 L 24 41 L 27 37 L 34 46"/>
   </g>
-  <circle cx="27" cy="20" r="3" fill="#fff"/>
+  <circle cx="28" cy="20" r="3" fill="#fff"/>
 </svg>

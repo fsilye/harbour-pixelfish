@@ -259,7 +259,9 @@ ContextMenu {
         }
 
         Icon {
-            source: "../../images/icon-m-collections.svg?" + Theme.highlightColor
+            // Coloured like the bookmark icon: a colour after "?" works only for Sailfish icons
+            source: "../../images/icon-m-collections.svg"
+            color: Theme.highlightColor
             width: Theme.iconSizeSmall
             height: width
             anchors {
