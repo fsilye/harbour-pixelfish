@@ -44,6 +44,7 @@ DISTFILES += qml/harbour-pixelfish.qml \
     qml/images/pixelfish-cover-new.svg \
     qml/pages/ConversationPage.qml \
     qml/pages/ProfilePage.qml \
+    qml/pages/AccountListPage.qml \
     qml/pages/SettingsPage.qml \
     qml/pages/components/HoldInteractionHint.qml \
     qml/pages/components/InfoBanner.qml \

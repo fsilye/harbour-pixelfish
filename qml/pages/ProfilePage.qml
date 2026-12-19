@@ -206,6 +206,15 @@ Page {
     }
 
     // Opens one post from the grid, as a tap on it in the list does
+    // The accounts that follow this one, or that it follows
+    function openAccounts(kind) {
+        pageStack.push(Qt.resolvedUrl("AccountListPage.qml"), {
+                           "userId": String(user_id),
+                           "kind": kind,
+                           "acct": username
+                       })
+    }
+
     function openPost(index) {
         var item = list.mdl.get(index)
         var m = Qt.createQmlObject('import QtQuick 2.0; ListModel { dynamicRoles:true }', Qt.application, 'InternalQmlObject')
@@ -311,6 +320,8 @@ Page {
                     label:
                         //: Will show as: "35 Followers"
                         qsTr("Followers")
+                    clickable: user_id !== ""
+                    onClicked: profilePage.openAccounts("followers")
                 }
                 ProfileStat {
                     width: statsRow.boxWidth
@@ -318,6 +329,8 @@ Page {
                     label:
                         //: Will show as: "23 Following"
                         qsTr("Following")
+                    clickable: user_id !== ""
+                    onClicked: profilePage.openAccounts("following")
                 }
             }
 

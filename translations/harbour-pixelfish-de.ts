@@ -144,6 +144,34 @@
     </message>
 </context>
 <context>
+    <name>AccountListPage</name>
+    <message>
+        <source>Followers</source>
+        <extracomment>The heading of the list of the accounts that follow someone</extracomment>
+        <translation type="unfinished">Folgende</translation>
+    </message>
+    <message>
+        <source>Following</source>
+        <extracomment>The heading of the list of the accounts someone follows</extracomment>
+        <translation type="unfinished">Folgt</translation>
+    </message>
+    <message>
+        <source>The list could not be shown</source>
+        <extracomment>The list of followers or followed accounts could not be fetched</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No followers yet</source>
+        <extracomment>An account that no one follows</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Follows no one yet</source>
+        <extracomment>An account that follows no one</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>AltTextDialog</name>
     <message>
         <source>Photo %1</source>

@@ -181,6 +181,39 @@
     </message>
 </context>
 <context>
+    <name>AccountListPage</name>
+    <message>
+        <location filename="../qml/pages/AccountListPage.qml" line="98"/>
+        <source>Followers</source>
+        <extracomment>The heading of the list of the accounts that follow someone</extracomment>
+        <translation type="unfinished">Seuraajat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountListPage.qml" line="100"/>
+        <source>Following</source>
+        <extracomment>The heading of the list of the accounts someone follows</extracomment>
+        <translation type="unfinished">Seuraa</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountListPage.qml" line="149"/>
+        <source>The list could not be shown</source>
+        <extracomment>The list of followers or followed accounts could not be fetched</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountListPage.qml" line="152"/>
+        <source>No followers yet</source>
+        <extracomment>An account that no one follows</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountListPage.qml" line="154"/>
+        <source>Follows no one yet</source>
+        <extracomment>An account that follows no one</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>AltTextDialog</name>
     <message>
         <location filename="../qml/pages/components/AltTextDialog.qml" line="26"/>
@@ -1439,17 +1472,17 @@ Button in a follow request. Keep it short</extracomment>
 <context>
     <name>ProfileHeader</name>
     <message>
-        <location filename="../qml/pages/components/ProfileHeader.qml" line="118"/>
+        <location filename="../qml/pages/components/ProfileHeader.qml" line="146"/>
         <source>Group</source>
         <translation>Ryhmä</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/ProfileHeader.qml" line="136"/>
+        <location filename="../qml/pages/components/ProfileHeader.qml" line="164"/>
         <source>Follows you</source>
         <translation>Seuraa sinua</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/ProfileHeader.qml" line="173"/>
+        <location filename="../qml/pages/components/ProfileHeader.qml" line="201"/>
         <source>Bot</source>
         <translation>Bot</translation>
     </message>
@@ -1457,99 +1490,99 @@ Button in a follow request. Keep it short</extracomment>
 <context>
     <name>ProfilePage</name>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="313"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="322"/>
         <source>Followers</source>
         <extracomment>Will show as: &quot;35 Followers&quot;</extracomment>
         <translation>Seuraajat</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="320"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="331"/>
         <source>Following</source>
         <extracomment>Will show as: &quot;23 Following&quot;</extracomment>
         <translation>Seuraa</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="373"/>
-        <location filename="../qml/pages/ProfilePage.qml" line="376"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="386"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="389"/>
         <source>Mention</source>
         <translation>Maininta</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="362"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="375"/>
         <source>Unfollow</source>
         <extracomment>Is a button. Keep it as short as possible.</extracomment>
         <translation>Lopeta seuraaminen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="214"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="223"/>
         <source>Conversation</source>
         <translation type="unfinished">Keskustelu</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="250"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="259"/>
         <source>Open in Browser</source>
         <translation type="unfinished">Avaa selaimessa</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="273"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="282"/>
         <source>Reload</source>
         <translation type="unfinished">Lataa uudelleen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="306"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="315"/>
         <source>Posts</source>
         <extracomment>Will show as: &quot;115 Posts&quot;</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="344"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="357"/>
         <source>Joined %1</source>
         <extracomment>Below the about text. Will show as: &quot;Joined 2022&quot;</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="346"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="359"/>
         <source>Follows you</source>
         <extracomment>Below the about text, when this account follows the user</extracomment>
         <translation type="unfinished">Seuraa sinua</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="364"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="377"/>
         <source>Requested</source>
         <extracomment>Is a button. Keep it as short as possible.</extracomment>
         <translation>Pyydetty</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="366"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="379"/>
         <source>Follow</source>
         <extracomment>Is a button. Keep it as short as possible.</extracomment>
         <translation>Seuraa</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="505"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="518"/>
         <source>No posts yet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="267"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="276"/>
         <source>Unmute</source>
         <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Poista mykistys</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="269"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="278"/>
         <source>Mute</source>
         <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Mykistä</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="258"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="267"/>
         <source>Unblock</source>
         <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Poista estäminen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="260"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="269"/>
         <source>Block</source>
         <extracomment>In the pulley menu of a profile</extracomment>
         <translation>Estä</translation>
