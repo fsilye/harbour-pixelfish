@@ -929,10 +929,6 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         <translation>Follow #%1</translation>
     </message>
     <message>
-        <source>New post</source>
-        <translation>New post</translation>
-    </message>
-    <message>
         <source>All</source>
         <extracomment>Tabs in Notifications: all of them, comments and mentions, new followers</extracomment>
         <translation>All</translation>

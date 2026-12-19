@@ -14,8 +14,7 @@ SilicaListView {
     // REFACTOR this is an issue that stems from mixing search in with List views
     // using list type should also help
     // Tag search mode: set on the search result views (#tag and word
-    // searches both render a tag timeline). Exposes "Follow #tag" and
-    // hides the "New post" / "Open in Browser" menu items.
+    // searches both render a tag timeline). Exposes "Follow #tag".
     property bool isTagSearch: false
     // Whether the current account follows the tag shown by this timeline
     property bool tagFollowing: false
@@ -234,13 +233,7 @@ SilicaListView {
                     }
                 }
             }
-            MenuItem {
-                text: qsTr("New post")
-                    visible: !myList.isTagSearch
-                onClicked: {
-                    pageStack.push(Qt.resolvedUrl("../NewPostPage.qml"))
-                }
-            }
+            // No New post here: the + button on the main page makes one
     /*
      * only makes sense on conversation page
             MenuItem {

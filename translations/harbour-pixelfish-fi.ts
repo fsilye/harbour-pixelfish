@@ -1097,71 +1097,66 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
 <context>
     <name>MyList</name>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="136"/>
+        <location filename="../qml/pages/components/MyList.qml" line="135"/>
         <source>All</source>
         <extracomment>Tabs in Notifications: all of them, comments and mentions, new followers</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="136"/>
+        <location filename="../qml/pages/components/MyList.qml" line="135"/>
         <source>Comments</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="136"/>
+        <location filename="../qml/pages/components/MyList.qml" line="135"/>
         <source>Followers</source>
         <translation type="unfinished">Seuraajat</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="170"/>
+        <location filename="../qml/pages/components/MyList.qml" line="169"/>
         <source>Today</source>
         <extracomment>Heading in Notifications</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="172"/>
+        <location filename="../qml/pages/components/MyList.qml" line="171"/>
         <source>This week</source>
         <extracomment>Heading in Notifications</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="174"/>
+        <location filename="../qml/pages/components/MyList.qml" line="173"/>
         <source>Earlier</source>
         <extracomment>Heading in Notifications</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="195"/>
+        <location filename="../qml/pages/components/MyList.qml" line="194"/>
         <source>Nothing found</source>
         <translation>Ei tuloksia</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="207"/>
+        <location filename="../qml/pages/components/MyList.qml" line="206"/>
         <source>Settings</source>
         <translation>Asetukset</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="213"/>
+        <location filename="../qml/pages/components/MyList.qml" line="212"/>
         <source>My Profile</source>
         <translation>Oma profiili</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="238"/>
-        <source>New post</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/components/MyList.qml" line="255"/>
+        <location filename="../qml/pages/components/MyList.qml" line="248"/>
         <source>Reload</source>
         <translation>Lataa uudelleen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="264"/>
+        <location filename="../qml/pages/components/MyList.qml" line="257"/>
         <source>Unfollow #%1</source>
         <translation>Lopeta seuraaminen #%1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="265"/>
+        <location filename="../qml/pages/components/MyList.qml" line="258"/>
         <source>Follow #%1</source>
         <translation>Seuraa #%1</translation>
     </message>
@@ -2190,17 +2185,17 @@ Button in a follow request. Keep it short</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="168"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="170"/>
         <source>Account</source>
         <translation>Tili</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="243"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="245"/>
         <source>Add Account</source>
         <translation>Lisää tili</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="259"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="261"/>
         <source>Authorize this app to access your Pixelfed account</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2263,42 +2258,42 @@ Button in a follow request. Keep it short</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="198"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="200"/>
         <source>Logging out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="216"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="218"/>
         <source>Log out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="268"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="270"/>
         <source>Press and hold an account to log out.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="280"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="282"/>
         <source>Account on the server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="308"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="310"/>
         <source>Logging out removes %1 from PixelFish only. To take away PixelFish&apos;s access, or to deactivate or delete the account, use your server&apos;s settings in the web browser.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="315"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="317"/>
         <source>App access</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="322"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="324"/>
         <source>Deactivate account</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="330"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="332"/>
         <source>Delete account</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2529,14 +2524,14 @@ Button in a follow request. Keep it short</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/TootActionMenu.qml" line="283"/>
-        <location filename="../qml/pages/components/TootActionMenu.qml" line="286"/>
+        <location filename="../qml/pages/components/TootActionMenu.qml" line="285"/>
+        <location filename="../qml/pages/components/TootActionMenu.qml" line="288"/>
         <source>Edit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/TootActionMenu.qml" line="310"/>
-        <location filename="../qml/pages/components/TootActionMenu.qml" line="314"/>
+        <location filename="../qml/pages/components/TootActionMenu.qml" line="312"/>
+        <location filename="../qml/pages/components/TootActionMenu.qml" line="316"/>
         <source>Mention</source>
         <translation type="unfinished">Maininta</translation>
     </message>

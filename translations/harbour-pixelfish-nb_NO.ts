@@ -929,10 +929,6 @@ Pixelfed er et fritt, åpent og reklamefritt nettverk for å dele bilder. Det er
         <translation>Følg #%1</translation>
     </message>
     <message>
-        <source>New post</source>
-        <translation>Ny post</translation>
-    </message>
-    <message>
         <source>All</source>
         <extracomment>Tabs in Notifications: all of them, comments and mentions, new followers</extracomment>
         <translation>Alle</translation>

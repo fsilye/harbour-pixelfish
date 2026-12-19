@@ -20,7 +20,7 @@ Page {
         description: qsTr("Hashtag")
         clip: true
         mdl: ListModel {}
-        // Follow or Unfollow #tag in the pulley menu, and no New post
+        // Follow or Unfollow #tag in the pulley menu
         isTagSearch: true
         type: "timelines/tag/" + encodeURIComponent(hashtagPage.tag)
         vars: {}

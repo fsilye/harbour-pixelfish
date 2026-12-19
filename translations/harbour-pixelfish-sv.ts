@@ -927,10 +927,6 @@ Pixelfed is a free, open-source and ad-free network for sharing photos. It is de
         <translation>Följ #%1</translation>
     </message>
     <message>
-        <source>New post</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>All</source>
         <extracomment>Tabs in Notifications: all of them, comments and mentions, new followers</extracomment>
         <translation type="unfinished"></translation>
