@@ -66,29 +66,18 @@ Item {
             }
         }
 
-        // The name and the username, to the right of the avatar. On a
-        // banner image they have a dark back, to be read on any picture
-        Rectangle {
-            id: nameBack
-            visible: bgImage.status === Image.Ready
-            anchors {
-                left: nameColumn.left
-                leftMargin: -Theme.paddingMedium
-                verticalCenter: nameColumn.verticalCenter
-            }
-            width: Math.min(nameColumn.width, Math.max(profileTitle.contentWidth, profileDescription.contentWidth)) + 2 * Theme.paddingMedium
-            height: nameColumn.height + 2 * Theme.paddingSmall
-            radius: Theme.paddingSmall
-            color: Theme.rgba("black", 0.45)
-        }
+        // The name and the username, to the right of the avatar, straight
+        // on the banner. On a banner image the text is white with a slight
+        // shadow, to be read on any picture
+        readonly property bool onImage: bgImage.status === Image.Ready
 
         Column {
             id: nameColumn
             anchors {
                 left: avatarImage.right
-                leftMargin: Theme.paddingLarge + Theme.paddingMedium
+                leftMargin: Theme.paddingLarge
                 right: parent.right
-                rightMargin: Theme.horizontalPageMargin + Theme.paddingMedium
+                rightMargin: Theme.horizontalPageMargin
                 verticalCenter: parent.verticalCenter
             }
 
@@ -98,7 +87,9 @@ Item {
                 textFormat: Text.StyledText
                 font.pixelSize: Theme.fontSizeLarge
                 font.family: Theme.fontFamilyHeading
-                color: nameBack.visible ? "white" : Theme.highlightColor
+                color: banner.onImage ? "white" : Theme.highlightColor
+                style: banner.onImage ? Text.Raised : Text.Normal
+                styleColor: Qt.rgba(0, 0, 0, 0.6)
                 truncationMode: TruncationMode.Fade
                 width: parent.width
             }
@@ -107,7 +98,9 @@ Item {
                 id: profileDescription
                 text: "@" + description
                 font.pixelSize: Theme.fontSizeSmall
-                color: nameBack.visible ? Qt.rgba(1, 1, 1, 0.8) : Theme.secondaryHighlightColor
+                color: banner.onImage ? Qt.rgba(1, 1, 1, 0.85) : Theme.secondaryHighlightColor
+                style: banner.onImage ? Text.Raised : Text.Normal
+                styleColor: Qt.rgba(0, 0, 0, 0.6)
                 truncationMode: TruncationMode.Fade
                 width: parent.width
             }
