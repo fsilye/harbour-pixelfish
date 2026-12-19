@@ -3,157 +3,78 @@ import Sailfish.Silica 1.0
 import "components"
 import "../lib/API.js" as Logic
 
-// Shown once, after the first login: who made PixelFish, and accounts to follow
+// Shown once, after the first login: Starter Kits from the server (when it
+// has them), a word for Tooter (Mastodon), and Get started.
+// When the server has Starter Kits picked by its staff (Pixelfed 0.16,
+// GET /api/v1.2/starter-kits/welcome), they come first, each with Follow all.
+// Get started then tells the server the welcome is seen
+// (POST /api/v1.2/starter-kits/welcome/seen).
 Page {
     id: welcomePage
 
     allowedOrientations: Orientation.All
 
-    // The host of the user's own server, e.g. "fosstodon.org"
-    readonly property string ownHost: {
-        var instance = Logic.api ? Logic.api.getConfig("instance") : ""
-        return String(instance || "").split("//").pop().split("/")[0].toLowerCase()
-    }
-    // The domain in the server's handles, e.g. "babb.no" for a server on
-    // mastodon.babb.no. Often the same as ownHost
-    property string ownDomain: ""
-    // The user's own account, which has no follow button
-    property string myId: ""
+    // The Starter Kits the server's staff picked for new people
+    ListModel { id: kitsModel }
 
-    // acct is "name" for accounts on the user's own server
-    function sameAccount(acct, handle) {
-        acct = String(acct || "").toLowerCase()
-        handle = String(handle || "").toLowerCase()
-        if (acct.indexOf("@") !== -1) return acct === handle
-        return handle === acct + "@" + ownHost || (ownDomain !== "" && handle === acct + "@" + ownDomain)
-    }
-
-    // The handle domain of the user's server, then the accounts
-    function loadDomain(done) {
-        Logic.api.get("v2/instance", [], function(data) {
-            if (data && data.domain) ownDomain = String(data.domain).toLowerCase()
-            done()
-        }, function() {
-            // Servers without v2 (e.g. older Mastodon, Pleroma)
-            Logic.api.get("instance", [], function(data) {
-                if (data && data.uri) ownDomain = String(data.uri).split("//").pop().split("/")[0].toLowerCase()
-                done()
-            }, done)
-        })
-    }
-
-    function addPeople(mdl, people) {
-        people.forEach(function(p) {
-            mdl.append({ handle: p[0], displayName: p[1], acct: p[0], accountId: "", avatar: "", header: "",
-                         note: "", url: "", locked: false, bot: false, followers: 0, following: 0,
-                         statuses: 0, state: "loading", busy: false })
-        })
-    }
-
-    // The account as the user's server knows it, by its handle
-    function findAccount(mdl, index) {
-        var handle = mdl.get(index).handle
-        Logic.api.get("v2/search", [
-                          { name: "q", data: encodeURIComponent("@" + handle) },
-                          { name: "resolve", data: "true" },
-                          { name: "type", data: "accounts" },
-                          { name: "limit", data: "5" }
-                      ], function(data) {
-            var found = null
-            var accounts = data && data.accounts ? data.accounts : []
-            for (var i = 0; i < accounts.length && !found; i++)
-                if (sameAccount(accounts[i].acct, handle)) found = accounts[i]
-            if (!found) {
-                mdl.setProperty(index, "state", "missing")
-                return
+    function loadKits() {
+        Logic.api.get("v1.2/starter-kits/welcome", [], function(data) {
+            var list = data && data.data ? data.data : []
+            kitsModel.clear()
+            for (var i = 0; i < list.length; i++) {
+                if (!list[i] || !list[i].id) continue
+                var row = Logic.starterKitRow(list[i])
+                row.followAllCount = list[i].follow_all_count || 0
+                // Follow all is done when there is nobody left to follow
+                row.done = row.followAllCount === 0
+                row.busy = false
+                kitsModel.append(row)
             }
-            mdl.set(index, {
-                accountId: String(found.id),
-                displayName: found.display_name || found.username,
-                acct: found.acct,
-                avatar: found.avatar || "",
-                header: found.header || "",
-                note: found.note || "",
-                url: found.url || "",
-                locked: found.locked === true,
-                bot: found.bot === true,
-                followers: found.followers_count || 0,
-                following: found.following_count || 0,
-                statuses: found.statuses_count || 0,
-                state: "loaded"
-            })
-            loadRelationship(mdl, index)
         }, function() {
-            mdl.setProperty(index, "state", "missing")
+            // Servers without Starter Kits: the page is as before
+            kitsModel.clear()
         })
     }
 
-    function loadRelationship(mdl, index) {
-        Logic.api.get("accounts/relationships", [{ name: "id[]", data: mdl.get(index).accountId }], function(data) {
-            var r = data && data.length ? data[0] : null
-            if (r) mdl.setProperty(index, "state", followState(r))
-        })
-    }
-
-    function followState(r) {
-        return r && r.following ? "following" : (r && r.requested ? "requested" : "loaded")
-    }
-
-    function isMe(accountId) {
-        return !!(accountId && myId && accountId === myId)
-    }
-
-    function toggleFollow(mdl, index) {
-        var row = mdl.get(index)
-        var unfollow = row.state === "following" || row.state === "requested"
-        mdl.setProperty(index, "busy", true)
-        Logic.api.post("accounts/" + row.accountId + (unfollow ? "/unfollow" : "/follow"), {}, function(r) {
-            mdl.setProperty(index, "busy", false)
-            mdl.setProperty(index, "state", followState(r))
+    function followKit(index) {
+        var kit = kitsModel.get(index)
+        kitsModel.setProperty(index, "busy", true)
+        Logic.api.post("v1.2/starter-kits/" + kit.kitId + "/follow-all", {}, function(r) {
+            kitsModel.setProperty(index, "busy", false)
+            kitsModel.setProperty(index, "done", true)
+            var n = (r && r.followed ? r.followed.length : 0) + (r && r.requested ? r.requested.length : 0)
+            banner.showText(r && r.limit_reached
+                            //: Follow all stopped at the server's limit of accounts one may follow
+                            ? qsTr("You follow as many accounts as your server allows")
+                            //: After Follow all in a Starter Kit
+                            : qsTr("You now follow %n people", "", n))
         }, function() {
-            mdl.setProperty(index, "busy", false)
-            banner.showText(qsTr("Could not follow %1").arg("@" + row.handle))
+            kitsModel.setProperty(index, "busy", false)
+            //: Follow all in a Starter Kit failed
+            banner.showText(qsTr("Could not follow everyone"))
         })
     }
 
-    function openProfile(mdl, index) {
-        var row = mdl.get(index)
-        if (row.state === "missing" || row.state === "loading") return
-        pageStack.push(Qt.resolvedUrl("ProfilePage.qml"), {
-                           "display_name": row.displayName,
-                           "username": row.acct,
-                           "user_id": row.accountId,
-                           "profileImage": row.avatar,
-                           "profileBackground": row.header,
-                           "note": row.note,
-                           "url": row.url,
-                           "followers_count": row.followers,
-                           "following_count": row.following,
-                           "statuses_count": row.statuses,
-                           "locked": row.locked,
-                           "bot": row.bot
+    function openKit(index) {
+        var k = kitsModel.get(index)
+        pageStack.push(Qt.resolvedUrl("StarterKitPage.qml"), {
+                           "kitId": k.kitId,
+                           "kitName": k.name,
+                           "itemCount": k.itemCount,
+                           "covers": k.covers === "" ? [] : k.covers.split("\n"),
+                           "faces": k.faces === "" ? [] : k.faces.split("\n")
                        })
     }
 
-    ListModel { id: developers }
-    ListModel { id: tooterPeople }
-    ListModel { id: others }
+    // Get started: the server is told the welcome is seen, so its web page
+    // does not show the same kits again
+    function getStarted() {
+        if (kitsModel.count > 0) Logic.api.post("v1.2/starter-kits/welcome/seen", {}, function() {}, function() {})
+        pageStack.pop()
+    }
 
     Component.onCompleted: {
-        addPeople(developers, [["frankps@babb.no", "frankps"]])
-        addPeople(tooterPeople, [["poetaster@mastodon.gamedev.place", "poetaster"],
-                                 ["molan@fosstodon.org", "molan"]])
-        addPeople(others, [["pixelfed@pixelfed.social", "Pixelfed"],
-                           ["jolla@techhub.social", "Jolla"]])
-        if (!Logic.api) return
-        Logic.api.get("accounts/verify_credentials", [], function(me) {
-            if (me && me.id) myId = String(me.id)
-        })
-        loadDomain(function() {
-            for (var i = 0; i < developers.count; i++) findAccount(developers, i)
-            for (var t = 0; t < tooterPeople.count; t++) findAccount(tooterPeople, t)
-            for (var j = 0; j < others.count; j++) findAccount(others, j)
-        })
+        if (Logic.api) loadKits()
     }
 
     // The elephant of the cover, in the bottom right corner
@@ -214,36 +135,123 @@ Page {
                 wrapMode: Text.Wrap
             }
 
-            SectionHeader { text: qsTr("PixelFish is developed by") }
+            // Starter Kits from the server, when it has picked some
+            SectionHeader {
+                visible: kitsModel.count > 0
+                //: Welcome page: heading above the server's Starter Kits
+                text: qsTr("Get started with people to follow")
+            }
+            Label {
+                visible: kitsModel.count > 0
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                //: Welcome page: the Starter Kits below are chosen by the server's staff
+                text: qsTr("Starter Kits picked by your server")
+                font.pixelSize: Theme.fontSizeExtraSmall
+                color: Theme.secondaryHighlightColor
+                wrapMode: Text.Wrap
+            }
 
             Repeater {
-                model: developers
-                delegate: PersonRow {
-                    me: isMe(model.accountId)
-                    onProfileClicked: openProfile(developers, index)
-                    onFollowClicked: toggleFollow(developers, index)
+                model: kitsModel
+                delegate: BackgroundItem {
+                    id: kitItem
+                    width: column.width
+                    height: kitCover.height + Theme.paddingMedium
+                    onClicked: openKit(index)
+
+                    KitCover {
+                        id: kitCover
+                        x: Theme.horizontalPageMargin
+                        anchors.verticalCenter: parent.verticalCenter
+                        height: Theme.itemSizeLarge * 1.2
+                        width: height * 1.45
+                        faceSize: Theme.iconSizeSmall
+                        covers: model.covers === "" ? [] : model.covers.split("\n")
+                        faces: model.faces === "" ? [] : model.faces.split("\n")
+                        dimmed: kitItem.highlighted
+                    }
+                    Column {
+                        anchors {
+                            left: kitCover.right
+                            leftMargin: Theme.paddingLarge
+                            right: parent.right
+                            rightMargin: Theme.horizontalPageMargin
+                            verticalCenter: parent.verticalCenter
+                        }
+                        spacing: Theme.paddingSmall
+                        Label {
+                            width: parent.width
+                            text: model.name
+                            font.bold: true
+                            truncationMode: TruncationMode.Fade
+                            color: kitItem.highlighted ? Theme.highlightColor : Theme.primaryColor
+                        }
+                        Label {
+                            width: parent.width
+                            //: Who made a Starter Kit, and how many people are in it
+                            text: (model.acct !== "" ? qsTr("by %1").arg("@" + model.acct) + " · " : "")
+                                  + qsTr("%n people", "", model.itemCount)
+                            font.pixelSize: Theme.fontSizeExtraSmall
+                            color: Theme.secondaryHighlightColor
+                            truncationMode: TruncationMode.Fade
+                        }
+                        Button {
+                            preferredWidth: Theme.buttonWidthSmall
+                            enabled: !model.done && !model.busy
+                            text: model.done ? qsTr("Following ✓")
+                                             //: Follows everyone in a Starter Kit one does not follow yet
+                                             : qsTr("Follow all %1").arg(model.followAllCount)
+                            onClicked: followKit(index)
+                        }
+                    }
                 }
             }
 
-            SectionHeader { text: qsTr("Built on Tooter by") }
-
-            Repeater {
-                model: tooterPeople
-                delegate: PersonRow {
-                    me: isMe(model.accountId)
-                    onProfileClicked: openProfile(tooterPeople, index)
-                    onFollowClicked: toggleFollow(tooterPeople, index)
+            BackgroundItem {
+                visible: kitsModel.count > 0
+                width: parent.width
+                height: Theme.itemSizeExtraSmall
+                onClicked: pageStack.push(Qt.resolvedUrl("StarterKitsPage.qml"))
+                Label {
+                    anchors { right: parent.right; rightMargin: Theme.horizontalPageMargin; verticalCenter: parent.verticalCenter }
+                    //: Welcome page: opens the page with all Starter Kits
+                    text: qsTr("See all Starter Kits") + " ›"
+                    font.pixelSize: Theme.fontSizeSmall
+                    color: parent.down ? Theme.highlightColor : Theme.secondaryHighlightColor
                 }
             }
 
-            SectionHeader { text: qsTr("Follow also") }
+            // Tooter, for Mastodon: a tap opens its page on OpenRepos
+            BackgroundItem {
+                width: parent.width
+                height: tooterRow.height + 2 * Theme.paddingMedium
+                onClicked: Qt.openUrlExternally("https://openrepos.net/content/molan/tooter-v")
 
-            Repeater {
-                model: others
-                delegate: PersonRow {
-                    me: isMe(model.accountId)
-                    onProfileClicked: openProfile(others, index)
-                    onFollowClicked: toggleFollow(others, index)
+                Row {
+                    id: tooterRow
+                    x: Theme.horizontalPageMargin
+                    width: parent.width - 2 * Theme.horizontalPageMargin
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: Theme.paddingLarge
+
+                    Image {
+                        id: tooterIcon
+                        source: "../images/tooter.png"
+                        width: Theme.iconSizeLarge
+                        height: width
+                        sourceSize.width: width
+                        sourceSize.height: height
+                        anchors.verticalCenter: parent.verticalCenter
+                    }
+                    Label {
+                        width: parent.width - tooterIcon.width - parent.spacing
+                        anchors.verticalCenter: parent.verticalCenter
+                        //: Welcome page, beside Tooter's icon
+                        text: qsTr("We recommend Tooter as your Mastodon client.")
+                        wrapMode: Text.Wrap
+                        color: parent.parent.down ? Theme.highlightColor : Theme.primaryColor
+                    }
                 }
             }
 
@@ -253,7 +261,7 @@ Page {
                 anchors.horizontalCenter: parent.horizontalCenter
                 preferredWidth: Theme.buttonWidthLarge
                 text: qsTr("Get started")
-                onClicked: pageStack.pop()
+                onClicked: getStarted()
             }
         }
 

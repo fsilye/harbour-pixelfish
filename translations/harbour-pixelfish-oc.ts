@@ -119,10 +119,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>The page shown after the first login, with the people behind PixelFish and accounts to follow.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Built on Tooter</source>
         <translation type="unfinished"></translation>
     </message>
@@ -140,6 +136,10 @@
     </message>
     <message>
         <source>Tooter: Norwegian Translation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The page shown after the first login, with Starter Kits from your server.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1517,21 +1517,6 @@ Button in a follow request. Keep it short</extracomment>
     </message>
 </context>
 <context>
-    <name>PersonRow</name>
-    <message>
-        <source>Following ✓</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Requested</source>
-        <translation>Demanda</translation>
-    </message>
-    <message>
-        <source>Follow</source>
-        <translation>Seguir</translation>
-    </message>
-</context>
-<context>
     <name>PhotoBlock</name>
     <message>
         <source>Sensitive content. Tap to show.</source>
@@ -2316,15 +2301,7 @@ Button in a follow request. Keep it short</extracomment>
 <context>
     <name>WelcomePage</name>
     <message>
-        <source>Follow also</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Get started</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Could not follow %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2336,11 +2313,62 @@ Button in a follow request. Keep it short</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>PixelFish is developed by</source>
+        <source>You follow as many accounts as your server allows</source>
+        <extracomment>Follow all stopped at the server&apos;s limit of accounts one may follow</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>You now follow %n people</source>
+        <extracomment>After Follow all in a Starter Kit</extracomment>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Could not follow everyone</source>
+        <extracomment>Follow all in a Starter Kit failed</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Built on Tooter by</source>
+        <source>Get started with people to follow</source>
+        <extracomment>Welcome page: heading above the server&apos;s Starter Kits</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Starter Kits picked by your server</source>
+        <extracomment>Welcome page: the Starter Kits below are chosen by the server&apos;s staff</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>by %1</source>
+        <extracomment>Who made a Starter Kit, and how many people are in it</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n people</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Following ✓</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Follow all %1</source>
+        <extracomment>Follows everyone in a Starter Kit one does not follow yet</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>See all Starter Kits</source>
+        <extracomment>Welcome page: opens the page with all Starter Kits</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>We recommend Tooter as your Mastodon client.</source>
+        <extracomment>Welcome page, beside Tooter&apos;s icon</extracomment>
         <translation type="unfinished"></translation>
     </message>
 </context>

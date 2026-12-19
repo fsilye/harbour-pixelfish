@@ -4,7 +4,7 @@ Name:       harbour-pixelfish
 %define __provides_exclude_from ^%{_datadir}/.*$
 
 Summary:    PixelFish, a Pixelfed client
-Version:    0.10.0
+Version:    0.10.1
 Release:    1
 Group:      Qt/Qt
 License:    GPLv3

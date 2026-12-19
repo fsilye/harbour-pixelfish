@@ -34,27 +34,7 @@ Page {
 
     // A row of the list from a kit as the server sends it
     function kitRow(k, ownerAcct) {
-        var hide = k.sensitive === true || k.sensitive_by_staff === true
-        var covers = []
-        var list = k.covers || []
-        for (var i = 0; !hide && i < list.length && covers.length < 3; i++) {
-            if (!list[i] || list[i].sensitive) continue
-            var u = list[i].preview_url || list[i].url
-            if (u) covers.push(String(u))
-        }
-        var faces = []
-        var f = k.faces || []
-        for (var j = 0; j < f.length && faces.length < 4; j++)
-            if (f[j] && f[j].avatar) faces.push(String(f[j].avatar))
-        return {
-            "kitId": String(k.id),
-            "name": k.name || "",
-            "acct": k.account && k.account.acct ? String(k.account.acct) : (ownerAcct || ""),
-            "itemCount": k.item_count || 0,
-            "covers": covers.join("\n"),
-            "faces": faces.join("\n"),
-            "sensitive": hide
-        }
+        return Logic.starterKitRow(k, ownerAcct)
     }
 
     function checkServer() {

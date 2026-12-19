@@ -55,7 +55,7 @@ AboutPageBase {
     extraSections: [
         InfoSection {
             title: qsTr("Welcome")
-            text: qsTr("The page shown after the first login, with the people behind PixelFish and accounts to follow.")
+            text: qsTr("The page shown after the first login, with Starter Kits from your server.")
             buttons: [
                 InfoButton {
                     text: qsTr("Show the welcome page")

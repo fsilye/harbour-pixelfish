@@ -90,7 +90,6 @@ DISTFILES += qml/harbour-pixelfish.qml \
     qml/pages/PublishPage.qml \
     qml/pages/components/AltTextDialog.qml \
     qml/pages/components/PrivacyNote.qml \
-    qml/pages/components/PersonRow.qml \
     qml/pages/components/HashtagList.qml \
     qml/pages/components/ProfileStat.qml \
     qml/pages/components/NotificationRow.qml \
@@ -107,6 +106,7 @@ DISTFILES += qml/harbour-pixelfish.qml \
     qml/images/icon-m-bookmark \
     qml/images/icon-m-emoji.svg \
     qml/images/icon-m-profile.svg \
+    qml/images/tooter.png \
     qml/images/icon-l-profile.svg \
     qml/lib/API.js \
     qml/lib/Mastodon.js \

@@ -119,10 +119,6 @@
         <translation>PixelFish er en Pixelfed-klient for Sailfish OS, bygd på Tooter.</translation>
     </message>
     <message>
-        <source>The page shown after the first login, with the people behind PixelFish and accounts to follow.</source>
-        <translation>Siden som vises etter første innlogging, med folkene bak PixelFish og kontoer å følge.</translation>
-    </message>
-    <message>
         <source>Built on Tooter</source>
         <translation>Bygd på Tooter</translation>
     </message>
@@ -141,6 +137,10 @@
     <message>
         <source>Tooter: Norwegian Translation</source>
         <translation>Tooter: norsk oversettelse</translation>
+    </message>
+    <message>
+        <source>The page shown after the first login, with Starter Kits from your server.</source>
+        <translation>Siden som vises etter første innlogging, med Starter Kits fra serveren din.</translation>
     </message>
 </context>
 <context>
@@ -1519,21 +1519,6 @@ Button in a follow request. Keep it short</extracomment>
     </message>
 </context>
 <context>
-    <name>PersonRow</name>
-    <message>
-        <source>Following ✓</source>
-        <translation>Følger ✓</translation>
-    </message>
-    <message>
-        <source>Requested</source>
-        <translation>Forespurt</translation>
-    </message>
-    <message>
-        <source>Follow</source>
-        <translation>Følg</translation>
-    </message>
-</context>
-<context>
     <name>PhotoBlock</name>
     <message>
         <source>Sensitive content. Tap to show.</source>
@@ -2318,16 +2303,8 @@ Button in a follow request. Keep it short</extracomment>
 <context>
     <name>WelcomePage</name>
     <message>
-        <source>Follow also</source>
-        <translation>Følg også</translation>
-    </message>
-    <message>
         <source>Get started</source>
         <translation>Kom i gang</translation>
-    </message>
-    <message>
-        <source>Could not follow %1</source>
-        <translation>Kunne ikke følge %1</translation>
     </message>
     <message>
         <source>Welcome to Pixelfed and the Fediverse</source>
@@ -2338,12 +2315,63 @@ Button in a follow request. Keep it short</extracomment>
         <translation>Takk for at du valgte å bruke PixelFish.</translation>
     </message>
     <message>
-        <source>PixelFish is developed by</source>
-        <translation>PixelFish er utviklet av</translation>
+        <source>You follow as many accounts as your server allows</source>
+        <extracomment>Follow all stopped at the server&apos;s limit of accounts one may follow</extracomment>
+        <translation>Du følger så mange kontoer som serveren din tillater</translation>
+    </message>
+    <message numerus="yes">
+        <source>You now follow %n people</source>
+        <extracomment>After Follow all in a Starter Kit</extracomment>
+        <translation>
+            <numerusform>Du følger nå %n person</numerusform>
+            <numerusform>Du følger nå %n personer</numerusform>
+        </translation>
     </message>
     <message>
-        <source>Built on Tooter by</source>
-        <translation>Bygd på Tooter av</translation>
+        <source>Could not follow everyone</source>
+        <extracomment>Follow all in a Starter Kit failed</extracomment>
+        <translation>Kunne ikke følge alle</translation>
+    </message>
+    <message>
+        <source>Get started with people to follow</source>
+        <extracomment>Welcome page: heading above the server&apos;s Starter Kits</extracomment>
+        <translation>Kom i gang med folk å følge</translation>
+    </message>
+    <message>
+        <source>Starter Kits picked by your server</source>
+        <extracomment>Welcome page: the Starter Kits below are chosen by the server&apos;s staff</extracomment>
+        <translation>Starter Kits valgt ut av serveren din</translation>
+    </message>
+    <message>
+        <source>by %1</source>
+        <extracomment>Who made a Starter Kit, and how many people are in it</extracomment>
+        <translation>av %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n people</source>
+        <translation>
+            <numerusform>%n person</numerusform>
+            <numerusform>%n personer</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Following ✓</source>
+        <translation>Følger ✓</translation>
+    </message>
+    <message>
+        <source>Follow all %1</source>
+        <extracomment>Follows everyone in a Starter Kit one does not follow yet</extracomment>
+        <translation>Følg alle %1</translation>
+    </message>
+    <message>
+        <source>See all Starter Kits</source>
+        <extracomment>Welcome page: opens the page with all Starter Kits</extracomment>
+        <translation>Se alle Starter Kits</translation>
+    </message>
+    <message>
+        <source>We recommend Tooter as your Mastodon client.</source>
+        <extracomment>Welcome page, beside Tooter&apos;s icon</extracomment>
+        <translation>Vi anbefaler Tooter som din Mastodon-klient.</translation>
     </message>
 </context>
 <context>
